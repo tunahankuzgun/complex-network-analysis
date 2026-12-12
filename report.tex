@@ -1,0 +1,1096 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{0.4em}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{gray!6},
+  captionpos=b
+}
+
+\newcommand{\rb}{r\&b}
+
+\title{\textbf{A Complex-Network Analysis of Spotify Songs}\\[0.3em]
+\large From sonic similarity to genre structure and network robustness}
+\author{Course project report}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report models a corpus of Spotify songs as a complex network. Each song is a
+node, and two songs are connected when their nine audio features place them close
+together in a standardised feature space. A mutual $k$-nearest-neighbour rule
+($k=10$) turns the 2{,}500-song stratified sample into a sparse, weighted graph.
+The resulting network is sparse and highly clustered, shows a pronounced
+small-world signature ($\sigma \approx 76$), and has a positive but weakly
+genre-aligned community structure (AMI $\approx 0.10$, ARI $\approx 0.06$).
+Centrality is essentially unrelated to popularity, degree and genre
+assortativity are positive, and the network is robust to random removal but
+fragile to targeted removal of high-degree hubs. Together, the results suggest
+that the nine audio features capture a genuine ``sonic landscape'' that only
+partly coincides with the human-assigned genre labels.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+The goal of this project is to treat a music catalogue as a complex system and
+to ask structural questions about it. Songs are not independent objects: they
+share tempo, energy, danceability and other measurable properties, and those
+similarities form a network. Representing the catalogue as a graph lets us use
+standard complex-network tools --- degree distributions, clustering, path
+lengths, centrality, community detection, assortativity and percolation --- to
+describe the ``sonic landscape'' and to test how well it matches the genres that
+humans assign to songs.
+
+The report is organised around the pipeline in \texttt{src/}:
+
+\begin{enumerate}[label=\textbf{Phase \arabic*.},leftmargin=6.2em]
+  \item load and clean the raw Spotify data;
+  \item draw a stratified 2{,}500-song sample;
+  \item build a mutual $k$-nearest-neighbour similarity graph;
+  \item describe the network (degree distribution, clustering, paths,
+        small-world-ness, Erd\H{o}s--R\'enyi comparison);
+  \item compute and interpret six centrality measures;
+  \item detect communities and compare them with genre labels;
+  \item measure assortativity and robustness under random failure and targeted
+        attack;
+  \item test how sensitive the conclusions are to the choice of $k$.
+\end{enumerate}
+
+The analysis combines the figures in \texttt{figures/}, the result tables in
+\texttt{data/}, and the terminal transcript in
+\texttt{data/complex network presentation.txt}. Key excerpts of that transcript
+are reproduced in Appendix~\ref{app:terminal}.
+
+\subsection{Key findings at a glance}
+
+\begin{itemize}
+  \item The sampled network has 2{,}500 nodes and 7{,}229 edges; 2{,}436 nodes
+        (97.4\%) lie in one giant component.
+  \item It is strongly small-world: clustering is about 130 times that of a
+        matched Erd\H{o}s--R\'enyi graph, while average path length is less than
+        twice as long ($\sigma \approx 76$).
+  \item Degree is bounded by construction ($0 \le k \le 10$), so the usual
+        power-law-versus-exponential question is only weakly identifiable.
+  \item Centralities are highly correlated with each other but essentially
+        uncorrelated with \texttt{track\_popularity}.
+  \item Communities carry weak but real genre information (AMI $=0.104$,
+        ARI $=0.058$); EDM and rap are recovered best, latin and pop worst.
+  \item Degree assortativity is positive ($r=0.402$) and genre assortativity is
+        modest ($r=0.225$).
+  \item The network is robust to random failure but fragile to targeted attack:
+        removing the highest-degree songs destroys the giant component much
+        sooner than removing songs at random.
+\end{itemize}
+
+%=====================================================================
+\section{Data}
+%=====================================================================
+
+\subsection{Source and cleaning}
+
+The data are the TidyTuesday Spotify Songs dataset (originally collected with
+the \texttt{spotifyr} package). The raw file has 32{,}833 track entries and 23
+columns. Phase~1 deduplicates tracks by \texttt{track\_id} (keeping each track's
+most common genre label), drops the four rows with a missing track name or
+artist, and keeps the nine audio features used to define similarity. The cleaned
+data contain \textbf{28{,}356 unique tracks} across six genres.
+
+\begin{table}[H]
+  \centering
+  \caption{Genre composition of the full cleaned data and of the stratified
+  2{,}500-song sample. The sample preserves the full-data proportions almost
+  exactly.}
+  \label{tab:genres}
+  \begin{tabular}{lrrr}
+    \toprule
+    Genre & Full count & Full share & Sample count \\
+    \midrule
+    EDM   & 5{,}378 & 0.1897 & 474 \\
+    Rap   & 5{,}068 & 0.1787 & 447 \\
+    \rb   & 4{,}635 & 0.1635 & 409 \\
+    Pop   & 4{,}544 & 0.1602 & 401 \\
+    Latin & 4{,}429 & 0.1562 & 390 \\
+    Rock  & 4{,}302 & 0.1517 & 379 \\
+    \midrule
+    Total & 28{,}356 & 1.0000 & 2{,}500 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The nine audio features}
+
+Similarity is computed from \texttt{danceability}, \texttt{energy},
+\texttt{loudness}, \texttt{speechiness}, \texttt{acousticness},
+\texttt{instrumentalness}, \texttt{liveness}, \texttt{valence} and
+\texttt{tempo}. These live on very different scales (tempo is roughly
+0--200 BPM while most others are 0--1), so Phase~3 z-scores them with a
+\texttt{StandardScaler} before measuring distances. Without standardisation,
+tempo would dominate every Euclidean distance.
+
+%=====================================================================
+\section{Methodology: building the graph}
+%=====================================================================
+
+\subsection{From features to a $k$-nearest-neighbour graph}
+
+Each song becomes a point in nine-dimensional standardised feature space.
+For every song the pipeline finds its $k+1$ nearest neighbours by Euclidean
+distance and drops the self-match. The extra neighbour is requested because a
+song is always its own nearest neighbour; the code removes it by index rather
+than blindly slicing the first column, because exact duplicate songs can tie at
+distance zero and push the self-match off position zero.
+
+The edge rule is the important design choice:
+
+\begin{itemize}
+  \item \textbf{Mutual $k$NN} (\texttt{MUTUAL = True}). An edge is kept only if
+        both songs choose each other. This produces a cleaner, less
+        hub-dominated graph with denser local clusters, at the cost of
+        disconnecting some songs. Those isolated nodes are why later phases use
+        the giant component for path-based metrics.
+  \item \textbf{Union $k$NN} would keep an edge if either side chose the other.
+        It gives higher degree but lets a few central songs attach to many
+        others.
+\end{itemize}
+
+Each edge stores two numbers derived from the same Euclidean distance $d$:
+\[
+  \text{weight} = \frac{1}{1+d} \in (0,1],
+  \qquad
+  \text{distance} = d .
+\]
+The weight is a monotone decreasing similarity (identical songs give 1.0,
+$d=1$ gives 0.5, $d=5$ gives about 0.17), while the raw distance is kept because
+betweenness, closeness and the Kamada--Kawai layout treat shorter paths as
+stronger connections.
+
+A sparse $k$NN graph only represents the closest relationships: long-range
+sonic similarities are never edges. This is a deliberate trade-off between a
+dense similarity matrix and a graph that is cheap to analyse.
+
+\subsection{Graph construction settings}
+
+\begin{table}[H]
+  \centering
+  \caption{Main graph-construction parameters.}
+  \label{tab:construction}
+  \begin{tabular}{ll}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Sample size & 2{,}500 (stratified by genre) \\
+    Features & 9 audio features, z-scored \\
+    Neighbour rule & mutual $k$-nearest neighbours \\
+    $k$ & 10 \\
+    Edge weight & $1/(1+d)$, $d$ = Euclidean distance \\
+    Result & 2{,}500 nodes, 7{,}229 edges \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Phase~3 reports 2{,}500 nodes, 7{,}229 edges, degree min 0 / max 10 / mean 5.78,
+49 connected components, 39 isolated nodes, and a giant component of 2{,}436
+nodes (97.4\% of the graph). Figure~\ref{fig:overview} shows the whole network
+coloured by genre.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{network_overview.png}
+  \caption{The song-similarity network. Nodes are songs, coloured by genre;
+  edges are coloured by similarity. EDM forms a visually distinct island while
+  pop, rock, latin and \rb{} overlap heavily in the centre.}
+  \label{fig:overview}
+\end{figure}
+
+%=====================================================================
+\section{Network structure}
+%=====================================================================
+
+\subsection{Basic statistics}
+
+\begin{table}[H]
+  \centering
+  \caption{Basic structural statistics of the full graph and of the giant
+  component (giant used for path-based metrics).}
+  \label{tab:basic}
+  \begin{tabular}{lr}
+    \toprule
+    Quantity & Value \\
+    \midrule
+    Nodes & 2{,}500 \\
+    Edges & 7{,}229 \\
+    Density & 0.002314 \\
+    Connected components & 49 \\
+    Giant component size & 2{,}436 (97.44\%) \\
+    Average clustering (full graph) & 0.2810 \\
+    Transitivity (full graph) & 0.3013 \\
+    Giant average path length & 7.8800 \\
+    Giant diameter & 20 \\
+    Giant average clustering & 0.2871 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The graph is sparse (density about 0.0023) yet highly clustered: roughly 28\% of
+a node's neighbour pairs are also connected, against a random-graph expectation
+near 0.2\%. At the same time the giant component is navigable: two songs are on
+average about eight similarity hops apart and never more than twenty.
+
+\subsection{Degree distribution and its fit}
+
+Because the graph is a mutual 10-nearest-neighbour graph, degree is capped at
+$k=10$ by construction. The observed positive-degree support is 1--10, with mode
+7 and 39 isolates. Phase~4 fits a discrete power law and an exponential and
+compares them by log-likelihood ratio.
+
+\begin{table}[H]
+  \centering
+  \caption{Degree-distribution fit results (\texttt{data/degree\_fit\_results.csv}).}
+  \label{tab:degreefit}
+  \begin{tabular}{lr}
+    \toprule
+    Quantity & Value \\
+    \midrule
+    Positive-degree nodes used & 2{,}461 \\
+    Power-law $\alpha$ & 11.2373 \\
+    Power-law $x_{\min}$ & 9 \\
+    Nodes in tail ($k \ge x_{\min}$) & 442 (18\% of 2{,}461) \\
+    KS distance & 0.4869 \\
+    Exponential $\lambda$ & 1.2809 \\
+    Log-likelihood ratio $R$ & $-12.9379$ \\
+    LR $p$-value & $6.77\times 10^{-39}$ \\
+    Preferred model & exponential \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The fit prefers an exponential, but the more honest reading is that
+\emph{neither} model is a good description. Both assume an unbounded,
+monotonically decaying tail; here the distribution is truncated at 10 and peaked
+at 7. The large $\alpha=11.24$ is a symptom of fitting only the last few degree
+values, and the KS routine pushes $x_{\min}$ up to 9. The LR test is therefore
+descriptive evidence, not proof of a generating process. This is exactly what one
+expects from a $k$NN graph: the degree bound is a design constraint, not a
+property of the music.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{degree_distribution_fit.png}
+    \caption{Complementary CDF with power-law and exponential fits.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{er_degree_distribution.png}
+    \caption{Degree distribution against a matched Erd\H{o}s--R\'enyi graph.}
+  \end{subfigure}
+  \caption{Degree structure. The empirical distribution is peaked and bounded by
+  $k=10$, unlike the broad Poisson-like spread of a random graph with the same
+  density.}
+  \label{fig:degree}
+\end{figure}
+
+\subsection{Small-world structure}
+
+Phase~4 compares the giant component with Erd\H{o}s--R\'enyi $G(n,m)$ graphs
+that have the same number of nodes and edges, averaged over ten random draws.
+
+\begin{table}[H]
+  \centering
+  \caption{Small-world comparison on the giant component.}
+  \label{tab:smallworld}
+  \begin{tabular}{lrr}
+    \toprule
+    Quantity & Real network & Random graph \\
+    \midrule
+    Average clustering $C$ & 0.2871 & 0.0022 \\
+    Average path length $L$ & 7.8800 & 4.5859 \\
+    Small-world coefficient $\sigma=(C/C_{\text{rand}})/(L/L_{\text{rand}})$
+      & \multicolumn{2}{c}{$76.26$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Clustering is about $0.2871/0.0022 \approx 130$ times the random baseline,
+whereas path length is only $7.88/4.59 \approx 1.7$ times longer. A
+$\sigma \gg 1$ of this size is the classic Watts--Strogatz signature: tight local
+neighbourhoods embedded in a globally short network.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{er_comparison_metrics.png}
+  \caption{Clustering and average path length of the real network versus a
+  matched Erd\H{o}s--R\'enyi graph. Clustering is two orders of magnitude larger;
+  path length is only modestly longer.}
+  \label{fig:er}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{centrality_layout_degree_centrality.png}
+  \caption{Giant-component layout coloured and sized by degree centrality.
+  Structurally central songs sit in the dense core rather than only in one
+  genre region.}
+  \label{fig:layouts}
+\end{figure}
+
+%=====================================================================
+\section{Centrality and popularity}
+%=====================================================================
+
+Phase~5 computes six centrality measures: degree centrality, strength (weighted
+degree), betweenness, closeness, eigenvector centrality and PageRank. The full
+per-song table is \texttt{data/centrality\_scores.csv} (2{,}500 rows).
+
+\begin{table}[H]
+  \centering
+  \caption{Highest-ranked song for each centrality measure (from the Phase~5
+  terminal output).}
+  \label{tab:topsongs}
+  \begin{tabular}{lll}
+    \toprule
+    Measure & Top song & Value \\
+    \midrule
+    Degree & Still Learning --- Halsey [EDM] & 0.0040 \\
+    Strength & We Found Love --- Rihanna [EDM] & 6.4161 \\
+    Betweenness & Calibrator --- Bellecour [EDM] & 0.0684 \\
+    Closeness & Just A Stranger --- Kali Uchis [\rb{}] & 0.1539 \\
+    Eigenvector & Nothing Else --- Joe Stone remix [EDM] & 0.2455 \\
+    PageRank & Electric Energy --- R3SPAWN [EDM] & 0.0008 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The high-betweenness song sits on many shortest paths, while the high-strength
+and high-eigenvector songs are not necessarily the most popular tracks. This is
+the first hint that structural prominence and commercial popularity are
+different things.
+
+\subsection{Centrality is essentially uncorrelated with popularity}
+
+\begin{table}[H]
+  \centering
+  \caption{Correlation of each centrality with \texttt{track\_popularity}
+  (Pearson and Spearman, with $p$-values). Only closeness is statistically
+  significant, and even then the effect is tiny.}
+  \label{tab:popcorr}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Metric & Pearson $r$ & Pearson $p$ & Spearman $r$ & Spearman $p$ \\
+    \midrule
+    Degree centrality       & 0.0259 & 0.1952 & 0.0270 & 0.1776 \\
+    Strength                & 0.0310 & 0.1217 & 0.0346 & 0.0839 \\
+    Betweenness centrality  & 0.0107 & 0.5927 & 0.0360 & 0.0720 \\
+    Closeness centrality    & 0.0779 & 0.0001 & 0.0937 & 0.0000 \\
+    Eigenvector centrality  & 0.0270 & 0.1773 & 0.0724 & 0.0003 \\
+    PageRank                & 0.0173 & 0.3860 & 0.0179 & 0.3712 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All correlations are below $0.10$. Even the significant closeness result
+explains less than 1\% of the variance ($R^2 \approx 0.006$). Within individual
+genres the picture is the same: the only non-trivial values are closeness for
+EDM ($r=0.136$, $p=0.0029$) and pop ($r=0.119$, $p=0.0169$), still small. The
+practical conclusion is that popularity is driven by factors outside the
+similarity structure --- artist fame, marketing, playlist placement --- rather
+than by being a ``typical'' song with many similar neighbours.
+The complete by-genre table is
+\texttt{data/centrality\_popularity\_corr\_by\_genre.csv}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{centrality_vs_popularity.png}
+  \caption{Every centrality against \texttt{track\_popularity}. No systematic
+  trend is visible.}
+  \label{fig:centvspop}
+\end{figure}
+
+\subsection{Centralities agree with each other}
+
+\begin{table}[H]
+  \centering
+  \caption{Pearson correlation matrix of the six centralities and popularity
+  (\texttt{data/centrality\_correlation\_pearson.csv}). Deg = degree,
+  Str = strength, Betw = betweenness, Close = closeness, Eigen = eigenvector,
+  PR = PageRank, Pop = popularity.}
+  \label{tab:corrmatrix}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+     & Deg & Str & Betw & Close & Eigen & PR & Pop \\
+    \midrule
+    Deg   & 1.000 & 0.959 & 0.411 & 0.543 & 0.222 & 0.925 & 0.026 \\
+    Str   & 0.959 & 1.000 & 0.416 & 0.642 & 0.344 & 0.843 & 0.031 \\
+    Betw  & 0.411 & 0.416 & 1.000 & 0.352 & 0.087 & 0.406 & 0.011 \\
+    Close & 0.543 & 0.642 & 0.352 & 1.000 & 0.265 & 0.372 & 0.078 \\
+    Eigen & 0.222 & 0.344 & 0.087 & 0.265 & 1.000 & 0.144 & 0.027 \\
+    PR    & 0.925 & 0.843 & 0.406 & 0.372 & 0.144 & 1.000 & 0.017 \\
+    Pop   & 0.026 & 0.031 & 0.011 & 0.078 & 0.027 & 0.017 & 1.000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Degree, strength and PageRank are nearly redundant (Pearson $r=0.96$ and
+$0.93$), and closeness and eigenvector centrality are strongly rank-correlated
+(Spearman $r=0.94$). Betweenness is the most distinct measure, which is why it
+occasionally highlights different songs. The correlation heatmaps are in
+Figure~\ref{fig:corrheat}.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{centrality_correlation_pearson.png}
+    \caption{Pearson.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{centrality_correlation_spearman.png}
+    \caption{Spearman.}
+  \end{subfigure}
+  \caption{Correlation structure of the centralities.}
+  \label{fig:corrheat}
+\end{figure}
+
+\subsection{Centrality by genre}
+
+\begin{table}[H]
+  \centering
+  \caption{Mean centrality by genre (\texttt{data/centrality\_by\_genre.csv}).
+  Values are on their natural scales.}
+  \label{tab:bygenre}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Genre & Degree & Strength & Betweenness & Closeness & Eigenvector & PageRank & Popularity \\
+    \midrule
+    EDM   & 0.00239 & 2.9782 & 0.00352 & 0.1105 & 0.00861 & 0.000407 & 32.57 \\
+    Latin & 0.00233 & 2.8292 & 0.00271 & 0.1152 & 0.00583 & 0.000398 & 43.80 \\
+    Pop   & 0.00248 & 3.1063 & 0.00288 & 0.1177 & 0.00801 & 0.000412 & 42.82 \\
+    \rb   & 0.00231 & 2.6725 & 0.00272 & 0.1102 & 0.00142 & 0.000399 & 36.73 \\
+    Rap   & 0.00214 & 2.3501 & 0.00225 & 0.1038 & 0.00140 & 0.000391 & 41.92 \\
+    Rock  & 0.00225 & 2.7072 & 0.00223 & 0.1095 & 0.00181 & 0.000393 & 41.26 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Pop and EDM have the highest mean strength and eigenvector centrality, while rap
+has the lowest. Mean popularity is highest for latin and pop and lowest for EDM,
+so the genre with the strongest internal similarity is not the most popular one
+on average.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{centrality_histograms.png}
+  \caption{Distributions of all six centrality measures. All are strongly
+  right-skewed.}
+  \label{fig:hist}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{centrality_by_genre_violin.png}
+  \caption{Centrality distributions by genre.}
+  \label{fig:bygenre}
+\end{figure}
+
+%=====================================================================
+\section{Community structure and genre}
+\label{sec:community}
+%=====================================================================
+
+\subsection{Louvain communities}
+
+Phase~6 runs Louvain community detection on the weighted graph. Louvain
+initially finds 68 communities; very small ones (six nodes or fewer) are then
+merged into the large community they share the most edge weight with. Small
+disconnected pieces have no large neighbour and are pooled into a single
+``misc'' community. The cleanup takes the partition from 68 to 22 communities
+while leaving modularity essentially unchanged ($0.7956 \to 0.7956$); the 57-node
+misc group is the pooled leftovers. Merging matters because purity is
+mechanically inflated by many tiny, trivially pure clusters.
+
+\subsection{How well do communities match genres?}
+
+Different metrics answer different questions. NMI measures shared information,
+AMI and ARI correct for chance, homogeneity asks whether each community is
+genre-pure, completeness asks whether each genre stays in one community, and
+purity/assignment accuracy measure the best many-to-one and one-to-one mappings.
+The chance-corrected numbers (AMI, ARI) are the honest ones here.
+
+\begin{table}[H]
+  \centering
+  \caption{Community--genre agreement after merging small communities.}
+  \label{tab:communitymetrics}
+  \begin{tabular}{lr}
+    \toprule
+    Metric & Value \\
+    \midrule
+    NMI & 0.112 \\
+    AMI & 0.104 \\
+    ARI & 0.058 \\
+    Homogeneity & 0.148 \\
+    Completeness & 0.090 \\
+    V-measure & 0.112 \\
+    Purity (many-to-one) & 0.382 \\
+    Assignment accuracy (one-to-one) & 0.168 \\
+    Majority-class baseline & 0.190 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The agreement is weak but real. AMI $\approx 0.10$ and ARI $\approx 0.06$ mean
+the communities carry some genre signal but are far from being genre-defined.
+Homogeneity (0.148) exceeds completeness (0.090): a community tends to lean
+towards one genre, but each genre is scattered across many communities. Purity
+(0.382) is about twice the 0.190 ``always predict EDM'' baseline, but it is
+inflated by having 22 clusters, which is exactly why AMI/ARI are the fair
+comparison.
+
+\begin{table}[H]
+  \centering
+  \caption{Confusion matrix of communities against genres (rows = true genre,
+  columns = community majority genre). Correct = 956 / 2{,}500 = 0.3824.}
+  \label{tab:confusion}
+  \small
+  \begin{tabular}{lrrrrrr|r}
+    \toprule
+    True $\backslash$ Pred & EDM & Latin & Pop & \rb{} & Rap & Rock & Recall \\
+    \midrule
+    EDM   & 317 & 11  & 24 & 22  & 68  & 32  & 0.669 \\
+    Latin & 65  & 34  & 24 & 69  & 148 & 50  & 0.087 \\
+    Pop   & 114 & 29  & 33 & 62  & 91  & 72  & 0.082 \\
+    \rb   & 30  & 19  & 27 & 114 & 149 & 70  & 0.279 \\
+    Rap   & 37  & 9   & 25 & 42  & 316 & 18  & 0.707 \\
+    Rock  & 126 & 22  & 1  & 55  & 33  & 142 & 0.375 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+EDM and rap are recovered best (recall 0.67 and 0.71); latin and pop are worst
+(0.087 and 0.082) and are absorbed into rap/EDM communities. This matches the
+visual impression from Figure~\ref{fig:overview}: EDM is a coherent sonic island,
+while pop, rock, latin and \rb{} share a broad central region.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{community_vs_genre.png}
+  \caption{Left: network coloured by detected community. Right: the same nodes
+  coloured by true genre. Communities are visible but do not align one-to-one
+  with genres.}
+  \label{fig:community}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{community_genre_contingency.png}
+  \caption{Row-normalised community $\times$ genre contingency heatmap.}
+  \label{fig:contingency}
+\end{figure}
+
+%=====================================================================
+\section{Assortativity and robustness}
+%=====================================================================
+
+\subsection{Assortativity}
+
+Assortativity measures whether similar nodes preferentially connect.
+
+\begin{table}[H]
+  \centering
+  \caption{Assortativity coefficients.}
+  \label{tab:assort}
+  \begin{tabular}{lr}
+    \toprule
+    Type & Coefficient \\
+    \midrule
+    Degree assortativity & 0.4019 \\
+    Genre assortativity & 0.2245 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Degree assortativity is clearly positive: well-connected songs tend to connect
+to other well-connected songs. Genre assortativity is positive but modest: songs
+of the same genre are more likely to be neighbours than chance would suggest, but
+the effect is far from the near-1 values a purely genre-segregated graph would
+produce. This is consistent with the weak community--genre agreement above.
+
+\subsection{Robustness: random failure versus targeted attack}
+
+Phase~7 simulates two removal processes. In the \emph{random failure} scenario,
+nodes are removed in random order and the curve is averaged over ten trials. In
+the \emph{targeted attack} scenario, the current highest-degree node is removed
+at each step (an adaptive attack). At each checkpoint the code records the size
+of the giant connected component as a fraction of the original node count, and
+periodically the giant-component diameter. The critical fraction $f_c$ is the
+removed-node fraction at which a curve first falls below a threshold,
+interpolated between checkpoints.
+
+To keep the run tractable, the diameter is approximated with NetworkX's 2-sweep
+lower bound and sampled every 100 node removals rather than at every checkpoint.
+Giant-component \emph{size} is still recorded at every checkpoint. All simulation
+results are cached in \texttt{data/cache/}, so reruns are instant and the
+parameters (including the diameter settings) form part of the cache key.
+
+\begin{table}[H]
+  \centering
+  \caption{Critical fractions $f_c$ under three definitions of ``destroyed''.
+  All values are fractions of nodes removed. Giant size thresholds are expressed
+  as fractions of the original $N=2{,}500$.}
+  \label{tab:fc}
+  \begin{tabular}{lrrr}
+    \toprule
+    Attack & giant $\le 1\%\,N$ & giant $\le 50\%\,N$ & diameter $\le 50\%$ \\
+    \midrule
+    Random failure  & 0.815 (81.5\%) & 0.440 (44.0\%) & 0.823 (82.3\%) \\
+    Targeted attack & 0.444 (44.4\%) & 0.343 (34.3\%) & 0.485 (48.5\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The contrast is the expected one for a heterogeneous network. Random removal
+leaves the giant component largely intact for a long time: half the connected
+core survives until about 44\% of nodes are gone, and the giant is effectively
+destroyed only around 82\%. Targeted removal is much more efficient: half the
+core is gone after 34\% of nodes, and the giant collapses to 1\% after 44\%.
+A small set of high-degree, hub-like songs is therefore structurally
+load-bearing. This ``robust to random failure, fragile to targeted attack''
+pattern is the same signature seen in the internet, power grids and other
+real-world networks.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{robustness.png}
+  \caption{Giant-component size versus fraction of nodes removed. Random failure
+  (blue) is a slow decline; targeted attack (red) collapses much earlier.}
+  \label{fig:robustness}
+\end{figure}
+
+%=====================================================================
+\section{Sensitivity to $k$}
+%=====================================================================
+
+Phase~8 rebuilds the graph for $k=5,8,10,12,15$ to check that the conclusions do
+not depend on the arbitrary choice $k=10$.
+
+\begin{table}[H]
+  \centering
+  \caption{Basic statistics for different $k$ (\texttt{data/k\_comparison\_stats.csv}).}
+  \label{tab:kstats}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{rrrrrrrrrrrr}
+    \toprule
+    $k$ & Nodes & Edges & Density & Mean deg. & Max deg. & Isolates & Comps &
+    Giant frac. & Avg. clust. & Transitivity & Giant path \\
+    \midrule
+    5  & 2500 & 3481  & 0.001114 & 2.7848 & 5  & 187 & 232 & 0.8732 & 0.1943 & 0.2500 & 14.2739 \\
+    8  & 2500 & 5736  & 0.001836 & 4.5888 & 8  & 70  & 88  & 0.9552 & 0.2573 & 0.2839 & 9.0714 \\
+    10 & 2500 & 7229  & 0.002314 & 5.7832 & 10 & 39  & 49  & 0.9744 & 0.2810 & 0.3013 & 7.8800 \\
+    12 & 2500 & 8754  & 0.002802 & 7.0032 & 12 & 26  & 34  & 0.9816 & 0.2982 & 0.3134 & 7.0125 \\
+    15 & 2500 & 11060 & 0.003541 & 8.8480 & 15 & 14  & 16  & 0.9928 & 0.3125 & 0.3236 & 6.2500 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+As $k$ grows, the graph gains edges and becomes better connected: isolates and
+components fall, the giant component approaches 100\%, clustering rises and path
+length falls. The qualitative small-world picture is stable across the whole
+range, so $k=10$ is a reasonable middle ground rather than a special value.
+
+\begin{table}[H]
+  \centering
+  \caption{Louvain communities versus genre for selected $k$
+  (\texttt{data/k\_community\_summary.csv}). These are the raw (unmerged)
+  partitions, so the $k=10$ row differs from the merged partition in
+  Section~\ref{sec:community}.}
+  \label{tab:kcomm}
+  \begin{tabular}{rrrrrr}
+    \toprule
+    $k$ & Communities & Communities $\ge 15$ & Modularity & NMI & ARI \\
+    \midrule
+    5  & 271 & 41 & 0.8888 & 0.1548 & 0.0251 \\
+    10 & 68  & 20 & 0.7956 & 0.1250 & 0.0580 \\
+    15 & 33  & 17 & 0.7479 & 0.1147 & 0.0579 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Smaller $k$ produces many small, highly modular communities and a slightly
+higher NMI, but the ARI is actually lower at $k=5$ because those tiny
+communities are not chance-corrected evidence of genre agreement. Across
+$k=10$--$15$ the genre agreement is stable at NMI about 0.11--0.12 and ARI
+about 0.058. The weak-alignment conclusion is therefore robust to $k$.
+
+\subsection{Inside the communities}
+
+\begin{table}[H]
+  \centering
+  \caption{Within-community summary for communities with at least 15 nodes
+  (aggregated from \texttt{data/within\_community\_stats.csv}).}
+  \label{tab:within}
+  \begin{tabular}{rrrrrrrr}
+    \toprule
+    $k$ & Communities & Nodes & Median size [min--max] & Mean density &
+    Mean clustering & Mean dom. genre share & Mean \#genres \\
+    \midrule
+    5  & 41 & 2{,}199 & 46 [15--110]   & 0.064 & 0.253 & 0.417 & 5.61 \\
+    10 & 20 & 2{,}436 & 106.5 [51--243] & 0.051 & 0.383 & 0.370 & 5.90 \\
+    15 & 17 & 2{,}477 & 121 [59--310]  & 0.061 & 0.436 & 0.387 & 6.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Internal density is low (0.05--0.06) even though clustering inside communities
+is much higher than the whole-graph value. Every large community contains songs
+from all six genres, and the mean dominant-genre share is only 0.37--0.42. The
+largest communities are not genre enclaves; they are sonically coherent regions
+that cut across genre boundaries. This is the community-level version of the
+same finding as the confusion matrix.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{k_comparison_stats.png}
+  \caption{Basic network statistics as a function of $k$.}
+  \label{fig:kstats}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{k_community_networks.png}
+  \caption{Networks for $k=5,10,15$ coloured by detected community.}
+  \label{fig:knet}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{within_community_stats.png}
+  \caption{Internal density and clustering of the largest communities for
+  $k=5,10,15$.}
+  \label{fig:within}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+\subsection{What the network says about music}
+
+Three results fit together. First, the graph is strongly clustered and
+small-world: songs form tight sonic neighbourhoods, yet the whole catalogue is
+navigable in about eight hops. Second, those neighbourhoods only loosely match
+genre: communities are real and stable, but a community typically mixes all six
+genres, and chance-corrected agreement is around 0.06--0.10. Third, structural
+position is unrelated to popularity. Taken together, these findings suggest that
+genres are partly cultural and marketing categories layered on top of a
+continuous sonic space, rather than natural partitions of the audio features.
+
+EDM is the exception that proves the rule: it is the one genre that is both
+visually separable and well recovered by clustering, because its audio profile
+(high energy, four-on-the-floor tempo, low acousticness) is distinctive. Rap is
+also comparatively well recovered, likely because speechiness and energy set it
+apart. Latin, pop, rock and \rb{} overlap much more.
+
+\subsection{Robustness interpretation}
+
+The percolation results show a heterogeneous degree structure: a minority of
+songs are important connectors. This has a practical reading. Randomly losing
+songs (or, by analogy, randomly missing data) barely damages the catalogue's
+connectivity, whereas losing the hub songs disconnects it quickly. Any
+downstream task that depends on global connectivity --- recommendation, path-based
+similarity, clustering --- should therefore be careful about hub quality, because
+those nodes carry disproportionate structural weight.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{The degree bound is a design choice.} A mutual 10-NN graph
+        cannot produce a scale-free degree distribution. Statements about
+        power laws are therefore weak, as Phase~4 explicitly notes.
+  \item \textbf{The sample is 2{,}500 of 28{,}356 tracks.} Stratification
+        preserves genre proportions, but rare subgenres and long-tail artists are
+        underrepresented.
+  \item \textbf{Similarity is Euclidean in nine standardized features.} This
+        ignores timbre, lyrics, rhythm patterns and cultural context, and it
+        weights all nine features equally by construction.
+  \item \textbf{Genre is a single label.} Songs can belong to several genres;
+        the analysis treats the playlist genre as ground truth.
+  \item \textbf{Diameter in Phase~7 is approximate.} It is a 2-sweep lower bound
+        sampled every 100 removals. The giant-size curve, which drives the main
+        conclusions, uses every checkpoint and is unaffected.
+  \item \textbf{Louvain is stochastic.} Reported partitions use a fixed seed;
+        exact community boundaries can vary between runs.
+\end{itemize}
+
+%=====================================================================
+\section{Reproducibility and file manifest}
+%=====================================================================
+
+\subsection{Running the pipeline}
+
+\begin{lstlisting}[language=bash,caption={Pipeline commands.}]
+pip install -r requirements.txt
+python src/phase1_load_and_clean.py
+python src/phase2_sample.py
+python src/phase3_build_network.py
+python src/phase4_descriptive_stats.py
+python src/phase4b_visualize_network.py
+python src/phase5_centrality.py
+python src/phase6_community_detection.py
+python src/phase7_assortativity_robustness.py
+python src/phase8_k_sensitivity.py
+\end{lstlisting}
+
+Each script reads the previous step's output from \texttt{data/} and writes its
+own tables there and its figures to \texttt{figures/}. Phase~7 additionally
+caches its two percolation results as pickles in \texttt{data/cache/}; pass
+\texttt{--force} to recompute them.
+
+\subsection{Result tables}
+
+\begin{table}[H]
+  \centering
+  \caption{CSV outputs and what they contain.}
+  \label{tab:csvs}
+  \small
+  \begin{tabular}{p{0.42\linewidth}p{0.5\linewidth}}
+    \toprule
+    File & Contents \\
+    \midrule
+    \texttt{data/sampled\_tracks.csv} & 2{,}500 sampled songs with audio features. \\
+    \texttt{data/centrality\_scores.csv} & 2{,}500 rows, all six centralities plus popularity. \\
+    \texttt{data/centrality\_by\_genre.csv} & Mean centrality and popularity per genre. \\
+    \texttt{data/centrality\_correlation\_pearson.csv} & Pearson matrix of centralities and popularity. \\
+    \texttt{data/centrality\_correlation\_spearman.csv} & Spearman version of the same matrix. \\
+    \texttt{data/centrality\_popularity\_corr\_by\_genre.csv} & Per-genre centrality--popularity correlations. \\
+    \texttt{data/degree\_fit\_results.csv} & Power-law/exponential fit statistics. \\
+    \texttt{data/community\_assignments.csv} & 2{,}500 rows, Louvain community per song. \\
+    \texttt{data/k\_comparison\_stats.csv} & Basic stats for $k=5,8,10,12,15$. \\
+    \texttt{data/k\_community\_summary.csv} & Louvain modularity/NMI/ARI by $k$. \\
+    \texttt{data/within\_community\_stats.csv} & Per-community size, density, clustering, genre mix. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Figures}
+
+All figures referenced in this report live in \texttt{figures/}:
+\texttt{network\_overview.png}, \texttt{degree\_distribution\_fit.png},
+\texttt{er\_degree\_distribution.png}, \texttt{er\_comparison\_metrics.png},
+\texttt{centrality\_histograms.png},
+\texttt{centrality\_vs\_popularity.png},
+\texttt{centrality\_correlation\_pearson.png},
+\texttt{centrality\_correlation\_spearman.png},
+\texttt{centrality\_by\_genre\_violin.png},
+\texttt{centrality\_layout\_degree\_centrality.png},
+\texttt{community\_vs\_genre.png},
+\texttt{community\_genre\_contingency.png}, \texttt{robustness.png},
+\texttt{k\_comparison\_stats.png}, \texttt{k\_community\_networks.png} and
+\texttt{within\_community\_stats.png}. Per-centrality network layouts are
+stored as \texttt{centrality\_layout\_*.png}.
+
+%=====================================================================
+\appendix
+\section{Selected terminal outputs}
+\label{app:terminal}
+%=====================================================================
+
+The full transcript is in \texttt{data/complex network presentation.txt}. The
+excerpts below reproduce the numbers used in the report.
+
+\subsection{Phases 1--3: data and graph}
+
+\begin{lstlisting}
+Shape: (28356, 15)
+Unique tracks: 28356
+Genre counts:
+ edm      5378
+ rap      5068
+ r&b      4635
+ pop      4544
+ latin    4429
+ rock     4302
+
+mutual=True, k=10
+Nodes: 2500
+Edges: 7229
+Degree: min=0 max=10 mean=5.78
+Number of connected components: 49
+Giant component size: 2436 (97.4% of nodes)
+Isolated nodes: 39
+\end{lstlisting}
+
+\subsection{Phase 4: structure and degree fit}
+
+\begin{lstlisting}
+=== Basic stats (full graph) ===
+n_nodes: 2500
+n_edges: 7229
+density: 0.0023142056822729093
+n_components: 49
+giant_component_size: 2436
+giant_component_fraction: 0.9744
+average_clustering_full: 0.28097460317460315
+transitivity_full: 0.3012578763673842
+
+=== Degree-distribution fit: power law vs exponential ===
+Positive-degree nodes used : 2461
+Power-law alpha            : 11.2373
+Power-law xmin             : 9
+Nodes in tail (k >= xmin)  : 442
+KS distance                : 0.4869
+Exponential lambda         : 1.2809
+Log-likelihood ratio R     : -12.9379
+LR p-value                 : 0.0000
+Preferred model            : exponential
+
+=== Path-based stats (giant component only) ===
+giant_avg_path_length: 7.88003526837344
+giant_diameter: 20
+giant_avg_clustering: 0.2871250032580082
+
+=== Small-world comparison (giant component vs random graphs) ===
+C_real: 0.2871
+L_real: 7.8800
+C_random: 0.0022
+L_random: 4.5859
+sigma: 76.2555
+\end{lstlisting}
+
+\subsection{Phase 5: centrality versus popularity}
+
+\begin{lstlisting}
+=== Correlation with track_popularity ===
+                metric  pearson_r  pearson_p  spearman_r  spearman_p
+     degree_centrality   0.025914   0.195226    0.026975    0.177561
+              strength   0.030962   0.121692    0.034573    0.083932
+betweenness_centrality   0.010704   0.592692    0.035992    0.071972
+  closeness_centrality   0.077945   0.000096    0.093698    0.000003
+eigenvector_centrality   0.026992   0.177275    0.072444    0.000289
+              pagerank   0.017346   0.385967    0.017892    0.371214
+\end{lstlisting}
+
+\subsection{Phase 6: communities versus genre}
+
+\begin{lstlisting}
+NMI 0.112   AMI 0.104   ARI 0.058
+Homogeneity 0.148   Completeness 0.090   V-measure 0.112
+
+Purity (many-to-one)       0.382   FP=1544  FN=1544
+Assignment acc (one-to-one) 0.168   FP=2079  FN=2079
+Confusion matrix (correct = 956 / 2500 = 0.3824):
+true \ pred   edm  latin  pop  r&b  rap  rock
+edm           317    11    24   22   68   32
+latin          65    34    24   69  148   50
+pop           114    29    33   62   91   72
+r&b            30    19    27  114  149   70
+rap            37     9    25   42  316   18
+rock          126    22     1   55   33  142
+\end{lstlisting}
+
+\subsection{Phase 7: assortativity and robustness}
+
+\begin{lstlisting}
+=== Assortativity ===
+degree_assortativity: 0.4019
+genre_assortativity: 0.2245
+
+=== Critical fraction fc, several definitions (N = 2500 nodes) ===
+Attacks remove NODES, so fc = fraction of nodes removed.
+Diameter = approximate 2-sweep lower bound, sampled every 100 removals.
+
+Attack                giant<=1% N    giant<=50% N       diam<=50%
+Random failure    0.815  ( 81.5%) 0.440  ( 44.0%) 0.823  ( 82.3%)
+Targeted attack   0.444  ( 44.4%) 0.343  ( 34.3%) 0.485  ( 48.5%)
+\end{lstlisting}
+
+\subsection{Phase 8: $k$-sensitivity}
+
+\begin{lstlisting}
+Building k=5...
+  edges=3481  clustering=0.194  components=232  path=14.27
+Building k=8...
+  edges=5736  clustering=0.257  components=88  path=9.07
+Building k=10...
+  edges=7229  clustering=0.281  components=49  path=7.88
+Building k=12...
+  edges=8754  clustering=0.298  components=34  path=7.01
+Building k=15...
+  edges=11060  clustering=0.313  components=16  path=6.25
+
+Communities for k=5...
+  communities=271  modularity=0.889  NMI=0.155  ARI=0.025
+Communities for k=10...
+  communities=68  modularity=0.796  NMI=0.125  ARI=0.058
+Communities for k=15...
+  communities=33  modularity=0.748  NMI=0.115  ARI=0.058
+\end{lstlisting}
+
+%=====================================================================
+\begin{thebibliography}{9}
+%=====================================================================
+
+\bibitem{watts1998}
+D.~J. Watts and S.~H. Strogatz.
+\newblock Collective dynamics of `small-world' networks.
+\newblock \emph{Nature}, 393:440--442, 1998.
+
+\bibitem{barabasi1999}
+A.-L. Barab\'asi and R.~Albert.
+\newblock Emergence of scaling in random networks.
+\newblock \emph{Science}, 286:509--512, 1999.
+
+\bibitem{blondel2008}
+V.~D. Blondel, J.-L. Guillaume, R.~Lambiotte, and E.~Lefebvre.
+\newblock Fast unfolding of communities in large networks.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment},
+  P10008, 2008.
+
+\bibitem{alstott2014}
+J.~Alstott, E.~Bullmore, and D.~Plenz.
+\newblock powerlaw: A Python package for analysis of heavy-tailed distributions.
+\newblock \emph{PLoS ONE}, 9(1):e85777, 2014.
+
+\bibitem{hagberg2008}
+A.~A. Hagberg, D.~A. Schult, and P.~J. Swart.
+\newblock Exploring network structure, dynamics, and function using NetworkX.
+\newblock In \emph{Proceedings of the 7th Python in Science Conference}, 2008.
+
+\end{thebibliography}
+
+\end{document}

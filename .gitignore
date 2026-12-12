@@ -17,3 +17,6 @@ Thumbs.db
 
 # Internal working notes, not part of the published project
 notes/
+
+# Phase 7 simulation cache (regenerate with the script, or --force)
+data/cache/

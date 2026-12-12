@@ -60,6 +60,19 @@ python src/phase8_k_sensitivity.py
 Each script reads the previous step's output from `data/` and writes its own
 outputs there, plus any figures to `figures/`.
 
+Phase 7's attack simulations are the slow part. By default they use an
+approximate (2-sweep) diameter, sampled every 100 node removals, and their
+results are pickled to `data/cache/` the first time they run and reused
+afterwards. Pass `--force` to recompute them:
+
+```bash
+python src/phase7_assortativity_robustness.py --force
+```
+
+Set `TRACK_DIAMETER = False` to skip the diameter column, `USE_APPROX_DIAMETER
+= False` for exact diameters, or change `DIAMETER_STEP` to sample more/less
+often. All of these are part of the cache key.
+
 ## Extra figures
 
 | Figure | What it shows |

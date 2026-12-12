@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from networkx.algorithms.community import louvain_communities, modularity
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
-import phase3_build_network as net
+import src.phase3_build_network as net
 
 K_VALUES = [5, 8, 10, 12, 15]
 COMMUNITY_K_VALUES = [5, 10, 15]
@@ -132,7 +132,7 @@ def plot_community_networks(graphs: dict, community_sets: dict, path: str = "fig
                 colors.append("#d0d0d0")
             else:
                 colors.append(cmap(cid % 20))
-        pos = nx.spring_layout(G, seed=SEED, k=0.55, iterations=40)
+        pos = nx.kamada_kawai_layout(G)
         weights = [float(data.get("weight", 0.0)) for _, _, data in G.edges(data=True)]
         nx.draw_networkx_edges(
             G, pos, ax=ax, edge_color=weights, edge_cmap=plt.cm.YlOrRd,

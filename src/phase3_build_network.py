@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
-import phase1_load_and_clean as clean_module
+import src.phase1_load_and_clean as clean_module
 
 K = 10  # number of nearest neighbors per song
 MUTUAL = True  # True = mutual kNN (edge only if both songs list each other), False = union kNN

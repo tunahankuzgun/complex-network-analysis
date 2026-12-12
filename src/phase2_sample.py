@@ -8,7 +8,7 @@ matches the full dataset's genre mix. Fixed random seed for reproducibility.
 
 import pandas as pd
 
-import phase1_load_and_clean as clean_module
+import src.phase1_load_and_clean as clean_module
 
 SAMPLE_SIZE = 2500
 RANDOM_SEED = 6

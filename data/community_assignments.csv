@@ -3,7 +3,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3lVW4iUtV7XxZXAER3Z3Ry,Alive (Remix),Hillsong Young & Free,edm,progressive electro house,4
 07VwdDnNr05uJGgpM1IG40,Ice,Ecko,rap,trap,0
 0r0UDwngm74U5ccMQ9gMBM,007,Be Vis,rap,trap,0
-5UVcgBRW78CCcKCopEGAST,Make It Happen,Mariah Carey,r&b,new jack swing,18
+5UVcgBRW78CCcKCopEGAST,Make It Happen,Mariah Carey,r&b,new jack swing,19
 2gHCys9k2MuEWXNnPvzWmb,Coming Home,Citna,latin,tropical,12
 22Fwimjd0oaL06eU7Aura4,Hottest in the City,Ty Dolla $ign,r&b,urban contemporary,17
 463j73X5yU9FdnoI0XaU9k,You're All I've Got Tonight,The Cars,rock,classic rock,5
@@ -54,7 +54,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 46X8c9qJzpBLYcos3OX0CE,The Zone,The Weeknd,r&b,urban contemporary,6
 7u5Q1iDGYPuqaqWhvxz20D,Paul Scholes,Black Josh,r&b,hip pop,0
 3NGT0Td7H4Is1qrlDQJxma,Check Yo Self - Remix,Ice Cube,rap,southern hip hop,0
-0gV0Ogr3400hgZrWOG7Di1,Deja Vu (Initial D),Tsuko G.,pop,post-teen pop,29
+0gV0Ogr3400hgZrWOG7Di1,Deja Vu (Initial D),Tsuko G.,pop,post-teen pop,18
 7K1Hhe0egwniG88z2XdUYb,Infiel,Santa Fe Klan,rap,hip hop,10
 1DJ0I0XNq2j0NRJyQgqtXt,Is This How the End Comes,Jaw,edm,electro house,1
 6BwCkzxd3h6eA5xqOUZzUY,Leaves covered by snow,No Spirit,rap,hip hop,16
@@ -80,7 +80,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5ynWvN3bQymHVThxutO4hG,Bad Girlfriend,Theory of a Deadman,rock,hard rock,9
 447yWcDPg1ddgcHBLGpJC0,Better Not (feat. Wafia),Louis The Child,edm,pop edm,15
 78zC6abUHZ9ntpqLXMqrmo,THat Part,ScHoolboy Q,rap,southern hip hop,17
-4KwdTyM84QdRDJMhHmogcW,Solo for so Long,It's Philip Marlon,rap,hip hop,30
+4KwdTyM84QdRDJMhHmogcW,Solo for so Long,It's Philip Marlon,rap,hip hop,18
 3298yRJKPcCndQdNiTZKIo,Sweet Caroline,Neil Diamond,latin,latin hip hop,11
 572GZR0RxFrZjpPXokLvXW,Brother,Urbano,edm,progressive electro house,1
 0xJLcjd0gaZct43xG1UlXS,Butterflies and Hurricanes,Muse,rock,permanent wave,6
@@ -88,8 +88,8 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0Ujdl5Aq2yWfaPGkN4It0N,Steam Roller,Paul Ritch,edm,progressive electro house,1
 2k6pJDKXsWs3luhS23Xdd7,Red Virgin Soil,Agnes Obel,pop,indie poptimism,16
 1r5J8bYOWq1Dal5jMQ06WX,Yellow Bird,Pretty Lights,latin,tropical,1
-2E0fhpXbNfksy2mdjm57bf,Salute,Little Mix,edm,pop edm,19
-7FoW7q7uZGOHlGi9w5mUxN,608,Ghostofblu,rap,gangster rap,28
+2E0fhpXbNfksy2mdjm57bf,Salute,Little Mix,edm,pop edm,20
+7FoW7q7uZGOHlGi9w5mUxN,608,Ghostofblu,rap,gangster rap,18
 5izGeTxueiFX1UPFGohY9w,Addicted To Love,Robert Palmer,rock,album rock,8
 19Ym5Sg0YyOCa6ao21bdoG,Gypsy,Fleetwood Mac,rock,classic rock,12
 0hMNAUx9fFBdYQRO5FoQvL,Let It Rain,Eric Clapton,rock,album rock,12
@@ -129,7 +129,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4675yUu8AUbE72T94BkLCD,Beautiful,Snoop Dogg,rap,southern hip hop,0
 5EV4bGHxVN0kHpcAFvgnTt,"Dance, Baby!",boy pablo,pop,indie poptimism,12
 7K7MUBCnzgBAvMVW2RTWNs,Body (feat. brando),Loud Luxury,pop,dance pop,14
-5AE2hxwqJCaYqGDXTjLYu4,Old School Kind Of Love,Leela James,r&b,new jack swing,18
+5AE2hxwqJCaYqGDXTjLYu4,Old School Kind Of Love,Leela James,r&b,new jack swing,19
 075NNuZU6IxC7Us3L7ylep,Guardia Civil,Reda Rwena,rap,gangster rap,13
 3n3LOZwehbW5YNTOaujHTH,"Timberlan'd Up (feat. Royce Da 5'9"")",Apollo Brown,r&b,hip pop,0
 4HZ4jOG7Rdzxpk1dDJBEot,Take It All,Sawyer Fredericks,pop,indie poptimism,7
@@ -145,7 +145,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7f2d3p6nzGFR6874f0E7E7,Pressure,Seth Hills,edm,electro house,1
 6tX2IID6sgoBSBHaIi7wwd,ALT.COLOUR,Blanke,edm,electro house,1
 1Jmqubf9kGkWeYQXQKImL5,People Are Strange,The Doors,rock,classic rock,8
-4TF7GGsPSvuFEZujlrouSb,Lights Out - 2008 Remastered Version,UFO,rock,hard rock,21
+4TF7GGsPSvuFEZujlrouSb,Lights Out - 2008 Remastered Version,UFO,rock,hard rock,18
 7ycWLEP1GsNjVvcjawXz3z,Praise The Lord (Da Shine) (feat. Skepta),A$AP Rocky,rap,hip hop,0
 1zQPmA4n3euo6UEV4R4col,I'm on Fire,The DeLorean Sisters,r&b,hip pop,8
 7wrBlgNqYBAC5yFfO4fnYb,Don't Close Your Eyes,Kix,rock,hard rock,6
@@ -156,12 +156,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5TA9c4Jv04XnnYBvVOFYcT,Here to Stay,Korn,rock,hard rock,1
 1Dx8rIZaXzZPvUQRF2j9hB,Sweet Lady,Tyrese,r&b,urban contemporary,5
 3CbG6pxtFrh0ZMX0AYOwT2,Slow,Tobi,rap,trap,8
-0GCh3K0s5opTzyU1mpdsSU,I'll Whip Ya Head Boy,50 Cent,rap,gangster rap,19
+0GCh3K0s5opTzyU1mpdsSU,I'll Whip Ya Head Boy,50 Cent,rap,gangster rap,20
 6pGMEaR9abfB03jcoFSQID,Make 'Em Say Uhh - Edit,Master P,rap,gangster rap,2
 6MMLr5UnPXkZp5kJHBDPxO,Keep On Waiting,Napkey,pop,indie poptimism,10
 7o92cBTVVzDsDwmtToWU0m,El Chapo - feat. Skrillex,The Game,r&b,urban contemporary,7
 6BwClo5W3VvTzJv8bvZXDD,Something Real,Armin van Buuren,edm,big room,4
-3EirtNjVMXgkR3zbrdE2FD,Innocence,Quentyn,pop,electropop,19
+3EirtNjVMXgkR3zbrdE2FD,Innocence,Quentyn,pop,electropop,20
 58TvareCLSfzfN8WFWbaWK,Yesterday,Mary Mary,r&b,urban contemporary,6
 5UKKau8AB449VK4xnWLg0B,Un Minutito,Aleman,rap,trap,10
 6pMliTILbMMQJVFvru12DX,Give U My Heart (feat. Toni Braxton),Babyface,r&b,new jack swing,12
@@ -181,14 +181,14 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5UMcKPOLRvFVhZdVM29U8X,They're Playing Our Song,Trinere,latin,latin hip hop,1
 6EH4t79u6Qv9cPeSnowYlu,No More Mr. Nice Guy,Alice Cooper,rock,hard rock,12
 1vbe9sh7U9vdMceAhitWr2,Can You Stand The Rain,New Edition,r&b,urban contemporary,11
-66TSoVnJ1P9Tyok03zUlTr,What Is Hip?,Tower Of Power,r&b,urban contemporary,18
+66TSoVnJ1P9Tyok03zUlTr,What Is Hip?,Tower Of Power,r&b,urban contemporary,19
 12LU5Tp6xEaJ8qMdaLO4MW,Neon,Frida Sundemo,pop,indie poptimism,11
 6P3QCCBOx9mMGCKr2RAZgc,24/7ers,Colin Cooper,edm,big room,12
 6V0z6kSiT9rL4xwPF7HD8k,Back to Bass,Dj Electrocimatic,edm,electro house,1
 4SKqOHKYU5pgHr5UiVKiQN,Backpack,gizmo,rap,gangster rap,13
-0YEsfwQpG7ofdIiHWA0dHi,All I Ever Need,Austin Mahone,pop,post-teen pop,18
+0YEsfwQpG7ofdIiHWA0dHi,All I Ever Need,Austin Mahone,pop,post-teen pop,19
 7JGjgJOUPjyc35carv8hoh,Um Pôr do Sol Na Praia,Silva,latin,tropical,10
-6XDHl7h9blHE6fVvjh8KdX,Belong,TENDER,pop,indie poptimism,22
+6XDHl7h9blHE6fVvjh8KdX,Belong,TENDER,pop,indie poptimism,18
 58ENoZ4jRR0tnHPagOwYqk,We Don't Talk Anymore - Attom Remix,Charlie Puth,latin,tropical,15
 2IQpgTBCsRuOtGNu9iRzaH,With Me,Vic Roz,edm,electro house,10
 2157DbQsErKQN45iOPETHc,Libriana,Crod,r&b,hip pop,8
@@ -207,7 +207,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5maiCdBRKITzSbx4mdyy8r,Where Is the Love (Wave Remix),Alex Martura,edm,pop edm,8
 5TyW3W9NrJA38Pk3sdWq7F,Merengue Que Aloca,Wilfrido Vargas,latin,tropical,2
 0K0WsAaCm3wQeAJcPkbm7q,Right Here Right Now (Neon) - Extended Mix,Sander van Doorn,edm,big room,14
-28ilcqErfNjitJ7T3byHoX,Peaceful Forest,The Sleep Specialist,latin,tropical,31
+28ilcqErfNjitJ7T3byHoX,Peaceful Forest,The Sleep Specialist,latin,tropical,18
 6XeMrBUyR2aNGI93l9Z27u,Somebody Out There,Lost Kings,pop,dance pop,15
 0x0tb8cZvOrJLeTr2GSH1T,Good Vibes,Alberto Dimeo,edm,progressive electro house,1
 76Hg3cHgtpIXBKxkKVpV8w,Drop It - Radio Edit,Qulinez,edm,progressive electro house,1
@@ -218,10 +218,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3JWcQsVAWM0OaFJHent1Vo,I.O.U.,Freeeze,latin,latin hip hop,14
 52Y5nYBQgqawttJxxtUv1e,Insomnia - King Arthur Remix,Daya,pop,dance pop,5
 7vHshinTU8161w69EPbabY,Younger - Kygo Remix,Seinabo Sey,latin,tropical,10
-7nJ40UNjFW1SD9jDMajM1H,Choleros,TREN LOKOTE,rap,gangster rap,32
+7nJ40UNjFW1SD9jDMajM1H,Choleros,TREN LOKOTE,rap,gangster rap,18
 004s3t0ONYlzxII9PLgU6z,I Feel Alive,Steady Rollin,rock,hard rock,3
 2eSAEd4El60OeatNib90TT,Bring Back That Leroy Brown - Remastered 2011,Queen,rock,album rock,8
-4nI5Ep2zQKDjJl4Sol94af,"Try Everything - From ""Zootopia"" Soundtrack",Shakira,pop,indie poptimism,18
+4nI5Ep2zQKDjJl4Sol94af,"Try Everything - From ""Zootopia"" Soundtrack",Shakira,pop,indie poptimism,19
 0IBSKqWL16eHHqXl6HoPWy,Me Llevas Más Alto,DJ PV,latin,latin hip hop,14
 4yM1BPrWCJcD3QyrpD7d6l,Mind Reader,Jaden Dixon,r&b,hip pop,17
 203t5YqpCFmIdxj8hIotxo,Fantasy - Felix Jaehn Remix,Alina Baraz,latin,tropical,3
@@ -244,13 +244,13 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6Yy9Kw5fmv5mrniagxVagb,By My Side,Orrin,latin,latin pop,6
 1sCFWpd0s45YlB3WLDX0D4,One Night of Karma,Tetengo,edm,electro house,1
 2qacsajvpSVl00advUfKk6,Torrent,Sidney Samson & Martin Garrix,edm,big room,1
-5Nkb9ux4VIUED4tjG1Z3KS,Que Bien Te Ves,Rauw Alejandro,rap,trap,18
+5Nkb9ux4VIUED4tjG1Z3KS,Que Bien Te Ves,Rauw Alejandro,rap,trap,19
 5msW0VgKGq8KhJ7wBtMb1V,De tus ojos - Versión Carlos Jean,Vanesa Martín,latin,latin pop,2
 3Xi5SYx5pOqte5tLKHEmPb,Bone Saw,gizmo,rap,gangster rap,0
 2x0sSVweABWBCS1nLYSyyd,Пидарасия,Yarmak,rap,gangster rap,13
 70RMVzexrIvYJiFEnuGymb,Deliverance,Bubba Sparxxx,rap,southern hip hop,13
 4LFAONzsrPH6nIJXC7qIbm,Put It On Me,Ja Rule,r&b,hip pop,2
-2ZbFPXkcaYPq3tu1mLJkjk,Instant Karma! (We All Shine On),John Lennon,rock,album rock,33
+2ZbFPXkcaYPq3tu1mLJkjk,Instant Karma! (We All Shine On),John Lennon,rock,album rock,18
 6yxa2fz2J8cwCRcwqFPSjC,Your Love,Carta,edm,big room,1
 4n7bEvIWiO1nCSJzOJgnK5,Apache Anthem,Wolfpack,edm,big room,1
 3sEi2Xhz7iZKQ6TGf8Mkte,Playing with Fire - Ingi Bauer Radio Mix,Nordstorm,latin,tropical,5
@@ -297,7 +297,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2528tHFeJZpm2xutrKFNIb,Rockin' All Over The World,Status Quo,rock,hard rock,1
 3v9jcDkIrJtjzJyQV9LJmW,Helluva - Extended Mix,Brotherhood Creed,r&b,new jack swing,5
 1TYt5etb427hvOod3EKJA5,Can't Stop,After 7,r&b,new jack swing,12
-6Qn5zhYkTa37e91HC1D7lb,Whatever It Takes,Imagine Dragons,pop,post-teen pop,18
+6Qn5zhYkTa37e91HC1D7lb,Whatever It Takes,Imagine Dragons,pop,post-teen pop,19
 4QH6uRewEzm7J8QxO4EiTh,Ella - Remix,Pitizion,latin,latin pop,0
 2mbvrGn1yJJdImnRPljeJ3,Is She,Tori Templet,pop,indie poptimism,0
 1sjE9VTx9Glb1Znahf2xbd,Dust,Van Hunt,r&b,neo soul,9
@@ -323,12 +323,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 37HlozQACAXm12NSaZIxF7,No Games,Rick Ross,rap,gangster rap,14
 2P2Y7WPjcjFdlu80Ek3PbW,Me Diz,MTK,r&b,hip pop,8
 7pttadWh6YEfKqA5udf0VO,Latino Lingo (Latin Lingo) - Spanish Edit,Cypress Hill,latin,latin hip hop,0
-2ggqfj97qyiORmXoVFzP5j,Andromeda,Ghostemane,rap,gangster rap,34
+2ggqfj97qyiORmXoVFzP5j,Andromeda,Ghostemane,rap,gangster rap,18
 3YCxqkIRn0PY8sC7AAGghF,Got It,Block Scholars,rap,gangster rap,0
 6hSD8X3O97Lsqnnm9rKPdv,Pomarańczowe Niebo,BLACHA,rap,trap,0
 5liA2MK82OeOqSpcjLpkkn,Upside Down - Pisk Remix - Radio Edit,Wolfgang Lohr,edm,electro house,1
 2VWbHHhWnMzKWPUs4IEEW9,God's Plan,Drake,rap,gangster rap,13
-7afSN5zhUhkbpRFpYKYztK,The Reason,Hoobastank,rock,album rock,19
+7afSN5zhUhkbpRFpYKYztK,The Reason,Hoobastank,rock,album rock,20
 098tAg0yjz9ds5oys4MAPG,All In My Head,Tori Kelly,r&b,urban contemporary,17
 3FmSuz3ElwIPfqWoMWOzpq,Dangerous,No Friends,pop,indie poptimism,17
 6kjlvJLh2DBsSQtqVzFh8I,Immigrant Song - 1990 Remaster,Led Zeppelin,rock,hard rock,1
@@ -345,7 +345,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2mm880PaxmvSkhMwecfo7N,Forever Numb,Skilla O.P.,r&b,hip pop,12
 0qaxZEuCk8w5gl3yMeeCHj,Sin Maquillaje,El Nene la Amenazzy,latin,latin pop,2
 1XSxcjQ2SfYj1fcAxbaLS1,Blac Chyna,Lambo Anlo,rap,trap,10
-1Mi6uegC4pRxQZw1CB5Fk9,Can It Be All So Simple / Intermission,Wu-Tang Clan,rap,southern hip hop,20
+1Mi6uegC4pRxQZw1CB5Fk9,Can It Be All So Simple / Intermission,Wu-Tang Clan,rap,southern hip hop,21
 20pJKlNIU3J1CrvhBr1kQ8,La Ocasión,DJ Luian,rap,trap,5
 3WefHNGtjexZvi66ZEx9u4,Hurts Like Hell (feat. Offset),Madison Beer,pop,post-teen pop,0
 6wBFBvGb0McH66mjLvMcyU,Keep It Mello,Marshmello,edm,big room,4
@@ -353,9 +353,9 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1m8WpLYXEiNVZchsWEcCSy,Come Through and Chill (feat. J. Cole & Salaam Remi),Miguel,r&b,urban contemporary,13
 07KHJvlYBeQVqrmifTEqEp,Dream On,Aerosmith,rock,classic rock,6
 1hqvNLAmwGTh8p3wReZIhV,Never Going Back Again,Fleetwood Mac,rock,album rock,16
-0FigU3fBZd8gtBYR3XUx5e,Fade All My Life,Unlike Pluto,edm,progressive electro house,19
+0FigU3fBZd8gtBYR3XUx5e,Fade All My Life,Unlike Pluto,edm,progressive electro house,20
 5Zjge6yCThuBMdnJdOBp9A,Easy Breezy,chelmico,pop,dance pop,9
-7MirWQBco3ZiuwvcdYaNSe,중독 Overdose,EXO-K,edm,pop edm,25
+7MirWQBco3ZiuwvcdYaNSe,중독 Overdose,EXO-K,edm,pop edm,18
 7FLQuyyCaIrBRqNt5l83U4,Reforget,Lauv,latin,tropical,11
 6ElANRiS4S25oIn361o8Ye,Trend,Sidhu Moose Wala,rap,hip hop,2
 3NkjZjZJLoiH03E70qs8xe,To The Sun,Deniz Koyu,edm,progressive electro house,1
@@ -394,7 +394,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5uMuhoTn8OvnqX3Tf9sbE8,Torn,Campsite Dream,latin,tropical,10
 7yzbimr8WVyAtBX3Eg6UL9,Hallelujah,Leonard Cohen,rock,permanent wave,11
 1hMFIOaHdvpWK7XI80Wx4d,Tennessee Whiskey,Chris Stapleton,rock,classic rock,6
-1ivuWgxFQb2xzxVNSlB1hF,DJ Turn It Up,Yellow Claw,rap,trap,35
+1ivuWgxFQb2xzxVNSlB1hF,DJ Turn It Up,Yellow Claw,rap,trap,18
 0PO1YxbnvzYayge7GgQFQ2,Better Together,Koosen,rap,hip hop,16
 4l0O19WwpjzbDGkdFtkQ6W,Vacia Sin Mi,Ozuna,latin,latin hip hop,2
 5FHGdR2grg8WZIKr7CExs3,Runaway (U & I) - Dillon Francis Remix,Galantis,rap,trap,4
@@ -403,7 +403,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3jnNfBLGt0smjllDHueAi7,Pop Song,Perfume Genius,r&b,hip pop,6
 7KW3XQV5Or5CF57MYVj5h4,Party For One,Carly Rae Jepsen,pop,dance pop,17
 00hdjyXt6MohKnCyDmhxOL,Una Vaina Loca,Fuego,latin,latin pop,14
-3aLWuWKHaTV4Ok7LKvXRYn,Let Me Hold You (Turn Me On),Cheat Codes,pop,electropop,19
+3aLWuWKHaTV4Ok7LKvXRYn,Let Me Hold You (Turn Me On),Cheat Codes,pop,electropop,20
 6UqRGwjwYL0stXbaodTxwo,Seve - Radio Edit,Tez Cadey,latin,tropical,10
 1EKfW3pjgfLpnsYMZR9xVe,The Way She Loves Him (Live from Cinemusic),Shannon LaBrie,r&b,neo soul,11
 4n4SbofFYMvEFGwhSNlule,The Killing,Zero Theorem,rock,hard rock,3
@@ -425,7 +425,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3EuU1VWTQsxlXttEFvif0C,The Kick,Maurice West,edm,progressive electro house,2
 1zUz9l0UbmB6Y3ie7AZTaG,In This Place - Kizuna Version,Thelma Aoyama,pop,dance pop,3
 7jHJ2MzIKO1kIMxGamKRKn,16,Highly Suspect,latin,latin hip hop,4
-3PXFeaY00P1xAFCTnxZwiD,Peninsula,Flughand,rap,hip hop,36
+3PXFeaY00P1xAFCTnxZwiD,Peninsula,Flughand,rap,hip hop,18
 6N5iZk1MiuTZXUaGCwYe6u,Where Would I Be,Deonna Martin,r&b,neo soul,7
 5dg7bnBMVAEtXHkF4UZQlu,Yo Quiero Bailar,Ivy Queen,latin,reggaeton,7
 5FVd6KXrgO9B3JPmC8OPst,Do I Wanna Know?,Arctic Monkeys,rock,permanent wave,6
@@ -435,12 +435,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2a1o6ZejUi8U3wzzOtCOYw,Danza Kuduro,Don Omar,latin,latin pop,13
 6nxlHmpBJYicXHC0mvcKOm,Cat Scratch Fever,Ted Nugent,rock,hard rock,9
 448PQRAGjaaYQ5Vkt6hn8U,The Sound Of E - Jorn van Deynhoven Remix,Ultra Shock,edm,big room,1
-1fYDO47fgeLO85sXY8GZsO,Talent (You Got It All),Whistle,r&b,new jack swing,37
+1fYDO47fgeLO85sXY8GZsO,Talent (You Got It All),Whistle,r&b,new jack swing,18
 38rNt0OPkjbENjk6Z1dKBc,Dysfunktional Family,KXNG Crooked,r&b,new jack swing,0
 0iCt0wDnoMe4Eg9Cy2zwqc,Firme Hina,Proper Dos,latin,latin hip hop,0
 4dBI72rgkmG0gTzswyBTzz,Sweet Thing - 1999 Remaster,Van Morrison,rock,album rock,6
 40F7OAth7dEziY0Uyx5I2k,South Side,"50 Cent, DJ Whoo Kid",rap,gangster rap,2
-496MA7l7OJ0oQtfSKHqvXH,I Gotta Clean Up,Marvin Sease,rap,southern hip hop,18
+496MA7l7OJ0oQtfSKHqvXH,I Gotta Clean Up,Marvin Sease,rap,southern hip hop,19
 2OErSh4oVVAUll0vHxdr6p,Bigmouth Strikes Again - 2011 Remaster,The Smiths,rock,permanent wave,3
 54yCP5dfn4uvU5h37aE8f4,Out Of Your Mind (feat. Swae Lee & Chris Brown),French Montana,latin,latin pop,7
 4TdhjtQllxEjOcpgrnlRZr,Igual o Peor,Gigolo Y La Exce,latin,reggaeton,0
@@ -455,7 +455,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1nbMkRhfldXcmCyB83x8lK,Take On Me,a-ha,pop,electropop,4
 4TQeNHx85xcP9YRkvJC6K1,Walkin' On The Sun,Smash Mouth,rock,permanent wave,9
 5SwEgzUFDHwpWHKrbnP32Z,Youth feat. Khalid,Shawn Mendes,pop,post-teen pop,10
-60jkNKC1ALVYGyPTrhGWul,Sirena,Lionel Ferro,edm,pop edm,18
+60jkNKC1ALVYGyPTrhGWul,Sirena,Lionel Ferro,edm,pop edm,19
 1Hpe55FfvUHQF9rAT9iXB5,Alone Again,Alyssa Reid,edm,pop edm,7
 09nssae4OveYZLhXI1wYQX,Genie in a Bottle,Campsite Dream,latin,tropical,5
 0PfPMNgMQP3vdF6aZU7Gv0,Ау,Gamora,rap,gangster rap,2
@@ -471,7 +471,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3xHC9yugYtjibz2908Mch5,Tear Da Club Up '97,Three 6 Mafia,rap,southern hip hop,2
 7sqnI7oQSdaA12yXYKmjZR,Princesa - Ao Vivo,Nego do Borel,edm,pop edm,2
 7AbKYW44T87KRuHGQeD1U3,Kobol - Original Mix,Efrén Atienza,edm,electro house,1
-7goH985cO5l8scNvaYOmT3,Bad Religion,Motörhead,rock,hard rock,19
+7goH985cO5l8scNvaYOmT3,Bad Religion,Motörhead,rock,hard rock,20
 3TnhQSRwT3AVMdXw5JPq0x,Nena Maldicion (feat. Lenny Tavarez),Paulo Londra,latin,reggaeton,17
 5Y4nAJYenoA15vWtRJllMP,meditate minds,digitalluc,rap,hip hop,16
 1iSDUrzhWu3Sq51zbwyO4d,Dracarys,Deorro,edm,progressive electro house,4
@@ -506,7 +506,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7nHmJXlyr4AIotI84ZnVFP,Kind of Blue,Hellberg,edm,pop edm,8
 1kiEueR1jHSW2dD4LSD6X0,Smash the Funk,GRiZ,pop,electropop,1
 1jQfgl9WRle7D8a3GXLwaD,Transform (feat. Charlotte Day Wilson),Daniel Caesar,r&b,neo soul,6
-7x6cBmHXwdS1EGwVx4silu,Only Us,Paperwhite,pop,indie poptimism,19
+7x6cBmHXwdS1EGwVx4silu,Only Us,Paperwhite,pop,indie poptimism,20
 3DGTyRTrReFYlNQrevIQP7,Sugar,Fickle Friends,pop,indie poptimism,9
 75UNZ7tjYzsoTMgmpWdzw6,"pers0na2 - feat. Gemitaiz, Madman",tha Supreme,rap,trap,9
 6bffRphpayegEeBZBh9TV9,Pieces,Hil St. Soul,r&b,neo soul,5
@@ -517,7 +517,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1mwyZ0ujGAsSRImtDC7pac,Bold,Greenish,edm,big room,6
 6H4EbYO8f2Tc0ijzJ0tqZm,Summer Of '69,Bryan Adams,rock,hard rock,9
 0SkpjIqhANcC2QQu8DIuwG,Listen To What The Man Said - Remastered 2014,Wings,rock,album rock,5
-2oiQ1M5GwGBKsPz1cRTWoG,Seelenschmerz,Blutengel,pop,electropop,38
+2oiQ1M5GwGBKsPz1cRTWoG,Seelenschmerz,Blutengel,pop,electropop,18
 5W0vgRE9B23TZDj5B7pRUO,broken - Cash Cash Remix,lovelytheband,edm,pop edm,4
 6wkTnl4q7qznX2JG0ZDlkg,Bridges,.Sinh,rap,hip hop,16
 0CmIALzGn4vHIHJG4n3Q4z,At Last - Single Version,Etta James,r&b,urban contemporary,11
@@ -528,10 +528,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6TwfdLbaxTKzQi3AgsZNzx,Daylight,Maroon 5,edm,pop edm,4
 3asFGFY3uLjMDmML1p0tYm,Savior,Rise Against,rock,hard rock,7
 5dYaElq0nua2omNCimEapq,Birthday,JP Cooper,r&b,urban contemporary,15
-5qQf5CL5g0MBV4wqNes6f8,Follow Me,Levianth,rap,trap,39
+5qQf5CL5g0MBV4wqNes6f8,Follow Me,Levianth,rap,trap,18
 2oGgraHvZukQ8DSYivYF4C,Pressure,EBEN,rap,trap,4
 38juUluQHYJdEnYuHazKXE,Heaven - MTV Unplugged Version,Bryan Adams,latin,latin pop,13
-4XhrowM5IKGCRrY2HzYBH3,All I Do Is Think of You,Troop,r&b,new jack swing,19
+4XhrowM5IKGCRrY2HzYBH3,All I Do Is Think of You,Troop,r&b,new jack swing,20
 3FzKPS0oVknVlCW3PhxIHl,Debaser,Pixies,rock,permanent wave,1
 4k8EevES7UPGwTwPdQyEDB,Crush - Silvio Luz Remix,Andrew Mathers,latin,latin hip hop,1
 1bKbpgewqgeSEz5VhdG5Fb,Big Fool,Levi Belle,r&b,urban contemporary,0
@@ -539,22 +539,22 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3ZxfehzRtB3oJcBuxWXFZQ,It's Your Thing,The Isley Brothers,r&b,urban contemporary,4
 3IkLIde5nKEm06EklU9qzX,Something Shiny - Radio Edit,Tom Noize,edm,electro house,3
 1uDrIgjVtFsrrWWctCxoBL,Grown Up,Danny Brown,pop,dance pop,0
-2iA8mMAiIVeIazjs8D7vaA,Real Love,Inga-Dingo,rock,permanent wave,19
-3JyvSSU0VnlMUsQckyEVfX,Darkside,grandson,pop,indie poptimism,19
+2iA8mMAiIVeIazjs8D7vaA,Real Love,Inga-Dingo,rock,permanent wave,20
+3JyvSSU0VnlMUsQckyEVfX,Darkside,grandson,pop,indie poptimism,20
 2sGmT34Yii7lrcrtxC4Pkt,Sola,"Héctor ""El Father""",latin,reggaeton,13
-7oK04GdOZr7uU3ccbZCOr6,Rest Easy,Cozy Collective,rap,hip hop,23
+7oK04GdOZr7uU3ccbZCOr6,Rest Easy,Cozy Collective,rap,hip hop,18
 26T9IOS6Bi9iOUjKkcZsZo,Tiburon,Proyecto Uno,latin,tropical,9
 4OOuZMDLHw37tWy9XJu3F7,Teo Torriatte (Let Us Cling Together) - 2011 Mix,Queen,rock,album rock,11
-6LwKnTZmR2Y6ciMQgW6Nd1,3 Lil' Putos,Cypress Hill,latin,latin hip hop,24
+6LwKnTZmR2Y6ciMQgW6Nd1,3 Lil' Putos,Cypress Hill,latin,latin hip hop,18
 6U6UoE9LfZjeM6esvEdgCP,La Plaga (Digitally Remastered Remix),Tha Mexakinz,latin,latin hip hop,0
 2MrmBl3qmsA26YPvaiSvmW,Bloodline,Northlane,rock,hard rock,1
-7KksdXBhdufqWDxGxyt4I7,no14 - feat. Dani Faiv,tha Supreme,rap,trap,18
+7KksdXBhdufqWDxGxyt4I7,no14 - feat. Dani Faiv,tha Supreme,rap,trap,19
 7L605WhF5EGf34ggj87yK6,You And Me,Lifehouse,rock,permanent wave,6
 1lHfoSaHIh9dLpFAFCppoO,Yellow Brick Road,Xavi,edm,progressive electro house,8
 3gyGarXAYgTgJIIp97DjTt,On Our Own - With Rap,Bobby Brown,r&b,new jack swing,7
 5qjdDjPPhb1obzkX3vrjUI,Space & Time,VNV Nation,pop,electropop,9
 0R7DSnSibvuE4PEHqUayqf,Es un Secreto,Plan B,latin,reggaeton,15
-46FMLH8rqFGY4UOGuSSxbY,Жизнь пацанская,StaFFord63,rap,gangster rap,20
+46FMLH8rqFGY4UOGuSSxbY,Жизнь пацанская,StaFFord63,rap,gangster rap,21
 69yzJe7xXyaTnhAP77Z5sd,Revolution - Deep In Jersey Mix,Harry Romero,edm,electro house,1
 2k6oLQC0nAw99WL1euDWdG,PAPI,Isabela Merced,latin,latin pop,0
 2mHchPRtQWet3iIS3jANr1,God Save The Queen,Sex Pistols,rock,permanent wave,4
@@ -574,7 +574,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4uCRg4dM7mnDvJgdTm5pBB,Asesino de Acesinos,Cartel De Santa,rap,gangster rap,2
 7qoR80YEhHwOuKx075tuUu,Million Bucks - Violet Days Remix,Smallpools,pop,indie poptimism,15
 7GMszPpwzW9Yehj9Ox2QLD,Rainman,Tymek,rap,trap,2
-3XtJwOJQroFfY98WJwzzep,Mogę dziś umierać,White 2115,rap,trap,18
+3XtJwOJQroFfY98WJwzzep,Mogę dziś umierać,White 2115,rap,trap,19
 5VlYmXVnGycwv2eaDpyS5Q,what happened,jayover,pop,dance pop,17
 7ztN8tfXYaC8LBRyLZJLA1,Limousine,Enzo Dong,rap,trap,7
 7gsnOUqQD5rm2QhsnbTEpy,Caile,"Tito ""El Bambino""",latin,reggaeton,7
@@ -597,7 +597,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3oJhrJ2XZzgSiIRq2O1n1I,Flirtin' w / Forever,Wayne Brady,latin,latin pop,17
 0UhN4cli0233V387JkcQYY,"Loca People (What the F**k!"") - Radio Edit",Sak Noel,latin,latin hip hop,0
 41QhRnFDdhMLtR8tmnolbr,WALLS,Kings of Leon,rock,permanent wave,16
-6zpGlMguCiKeoUMMe4NUce,Motorcycle Cop,Power Glove,pop,electropop,24
+6zpGlMguCiKeoUMMe4NUce,Motorcycle Cop,Power Glove,pop,electropop,18
 3z9GkS39JLiYHGUqeeKZ6E,Nada,vicrossor,latin,tropical,11
 3feSwo9dMR0sbvdPU02xbh,If You Wouldn't Mind,2nd Exit,r&b,neo soul,10
 4BYl0dM7AAx8FeUCAvIK7w,Pray,The Erised,pop,indie poptimism,6
@@ -612,8 +612,8 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7gUMShP1l20tC0xf17Zplk,Ride Like the Wind,Christopher Cross,rock,classic rock,8
 27Z1opuTMIEItuX9Gc0MBu,But Not Tonight,Depeche Mode,rock,permanent wave,11
 4kAJawkLZj4Q7N5521ofP6,With Or Without You - Remastered,U2,rock,permanent wave,6
-5A0aUvnfAEcmUx3hoXjI8R,I'm So Into You,SWV,r&b,new jack swing,18
-5yfwJb6E2vlnWqxicBY2yj,I Used to Love Someone,Anthony Hamilton,r&b,neo soul,19
+5A0aUvnfAEcmUx3hoXjI8R,I'm So Into You,SWV,r&b,new jack swing,19
+5yfwJb6E2vlnWqxicBY2yj,I Used to Love Someone,Anthony Hamilton,r&b,neo soul,20
 5YTMV11r6H8eeKuHghbBql,Te Quiero Pa´Mi,Don Omar,latin,latin hip hop,7
 1tq4UL9BB7BHuT6eorlX3X,All This Time,Deorro,pop,dance pop,2
 4JwOG0JBh7HEJIlZb9OXSn,Beast,Vicetone vs Nico Vega,edm,progressive electro house,3
@@ -622,7 +622,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3KeiwsmA8ATkmuQSWyEh46,Presente,Control Machete,rap,gangster rap,7
 2y6B3sGYAiHzZYqs1AmQ1e,Breathless,Dave Knud,edm,electro house,1
 6BbINUfGabVyiNFJpQXn3x,Wicked,Future,rap,southern hip hop,3
-7mpdWGRFeoww1AR1qz0T5v,Japanese Garden,Katashi Kaitō,rap,hip hop,22
+7mpdWGRFeoww1AR1qz0T5v,Japanese Garden,Katashi Kaitō,rap,hip hop,18
 2scANFae26sIF97RtQFb7h,A Storm On A Summers Day,Full Crate,r&b,urban contemporary,11
 0g6NSuyHTmz4DLwoGt5Fil,Sharpness,Jamie Woon,r&b,neo soul,0
 3ebXMykcMXOcLeJ9xZ17XH,Scared to Be Lonely,Martin Garrix,pop,dance pop,6
@@ -632,14 +632,14 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1YaVmBh7EAeR54FIjuFcb5,Naturally,Selena Gomez & The Scene,pop,post-teen pop,9
 2VBYFWgwIlJjyzidPTHQqp,Gucci Rock N Rolla (feat. Rivers Cuomo & KYLE),Snakehips,pop,indie poptimism,13
 45iX8CSw3DW9rLYQek5rF4,I'm In The Mood - East 87th Street Mix,CeCe Peniston,r&b,new jack swing,12
-3VerYSeA9fDRLDCpb9JzSW,Dance With Me,Dirty Honkers,edm,electro house,18
+3VerYSeA9fDRLDCpb9JzSW,Dance With Me,Dirty Honkers,edm,electro house,19
 42k1KeBehAd83lrGt1okiC,Loca,Shakira,latin,latin hip hop,8
 5WfhXulggG0c6WoVeMPA8N,Shake It Off,Taylor Swift,pop,electropop,2
 0KPiSFlz5OUCgw7nwvhYWe,"Only You (feat. WizKid, Offset & J Balvin)",Metro Boomin,r&b,urban contemporary,0
 4P0EVqfv3bAlghLra4ueOv,Cada Dia Que Pasa,Guayacán Orquesta,latin,tropical,7
-5ptH9OIrv5HW9s6BGjr7Np,Dixie Chicken,Little Feat,rock,classic rock,40
+5ptH9OIrv5HW9s6BGjr7Np,Dixie Chicken,Little Feat,rock,classic rock,18
 2tmoma6St8qZqkkxNJl6SB,Feel It,Charlie Who?,edm,electro house,4
-2WsEw27UpTg43WQiVbVeYB,Ain't Right,Isak Dahling,edm,pop edm,19
+2WsEw27UpTg43WQiVbVeYB,Ain't Right,Isak Dahling,edm,pop edm,20
 0DJBgfyaAlT7T0i0YAuzrS,Blaze It up (feat. Sparkz),The Mouse Outfit,r&b,neo soul,0
 1SV5ys0BGnN6aEsbS7prwt,I don’t wanna do,SARM,pop,dance pop,2
 5acfbEvjbcGY4t4sWak31n,Whatever You Want,Lighter Shade Of Brown,latin,latin hip hop,0
@@ -649,7 +649,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4rBl0asdNK9Qq7PB8S4VIU,Gangland,Manuellsen,rap,gangster rap,2
 104AXyQtDAHKtSGn2gnpcR,Uuh Mama,Willy Paul,latin,latin pop,0
 0pVE0otGuUr9ya4T3p8A19,Halfway There,ROZES,pop,indie poptimism,3
-20I6sIOMTCkB6w7ryavxtO,Call Me Maybe,Carly Rae Jepsen,pop,post-teen pop,18
+20I6sIOMTCkB6w7ryavxtO,Call Me Maybe,Carly Rae Jepsen,pop,post-teen pop,19
 6PVSQQNEAZP0bHSiMAH2bB,Batshit - Ilkay Sencan Remix,Sofi Tukker,edm,electro house,3
 16DhvbuyvJob4Q9GHNYu2n,She Hates Me,Puddle Of Mudd,rock,permanent wave,3
 3UmtRRyDBhjHzaMpG351F0,Need Somebody,Xuitcasecity,r&b,hip pop,13
@@ -657,7 +657,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 62d06HzJFX4rtnv39L4uUI,É o Trem,MC Maneirinho,rap,trap,0
 5ngSlq8HPaVvz9NNam2zih,Think About You,N-Chased,latin,tropical,14
 2bHpNAMEsB3Wc00y87JTdn,In The Face Of Evil,Magic Sword,pop,electropop,4
-30UA08ePK3varU1cNX2Owt,Amantes - Versión Salsa,Greeicy,latin,tropical,18
+30UA08ePK3varU1cNX2Owt,Amantes - Versión Salsa,Greeicy,latin,tropical,19
 3eGBESLT08agei7veoLLlz,Straight Outta Compton - Extended Mix / Edit,N.W.A.,rap,gangster rap,2
 69qjqHUZYRt04eZMLKyqoZ,Get Low - Original Mix,Dillon Francis,edm,big room,1
 7hzY0LHz8KdEr1PowHhbdu,Shake Your Groove Thing,Peaches & Herb,r&b,urban contemporary,8
@@ -667,7 +667,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2VsIWeVLvZfWGpB1yOPXun,Small Time,Lil' Troy,rap,southern hip hop,0
 5XUNFwRuBVEwL3ilsNSIfT,Solo Dance - Club Mix,Martin Jensen,edm,electro house,17
 7vwkKw2Xd7Pks1X712Au0T,Remember the Name (feat. Styles of Beyond),Fort Minor,rap,gangster rap,7
-5sZ49nuYd2lMeiYCI7UfN0,Move On,Faye Meana,r&b,neo soul,41
+5sZ49nuYd2lMeiYCI7UfN0,Move On,Faye Meana,r&b,neo soul,18
 2s0bT20ssz6hqrzOOL8iQN,Sally (That Girl),Gucci Crew II,rap,southern hip hop,0
 4qGH2sCkmVt8nJuKaUXucl,Hummin' To Myself,Pisk,edm,electro house,1
 2gwkD6igEhQbDQegRCcdoB,Suge,DaBaby,rap,hip hop,0
@@ -675,7 +675,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 60BtUdWzbKtpcXacm07m6b,Animal,Upchurch,rap,southern hip hop,4
 6lwxNGjvD1pFlXyNI2h9aH,2 MUCH (feat. 24hrs) (feat. 24hrs),Flosstradamus,rap,trap,4
 6bN4G05NL8UuY0EOergP6F,Surra de Bunda - Gregor Salto and Sidney Samson Remix,As Tequileiras do Funk,latin,latin hip hop,0
-7eRJlwG9XYXWX4aeBn871R,Reach This High - Frère Jack Remix,Yose,edm,electro house,18
+7eRJlwG9XYXWX4aeBn871R,Reach This High - Frère Jack Remix,Yose,edm,electro house,19
 5eYwDBLucWfWI5KsV7oYX2,Mary Jane's Last Dance,Tom Petty and the Heartbreakers,rap,southern hip hop,3
 1Xunvmk47Mju6oZlgzm2Ty,Burbons And Lacs,Master P,rap,southern hip hop,17
 4BPJpGU3OHQVxMYnY2vBLZ,I'm Good,Anfa Rose,rap,gangster rap,2
@@ -691,28 +691,28 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 15Do6dBAo047mXWPRqChtS,Boo Boo'n,Scarface,rap,southern hip hop,0
 4qjLvvBh5ZeKEPyShKRf06,Narcissist (feat. The 1975),No Rome,pop,indie poptimism,6
 5GoaMYsGRwJa1kHT2WL6Hw,Search and Destroy,All Good Things,rap,southern hip hop,4
-5BHfKRD3LTxFz1tX8AH0DN,Black Hole Sun,Soundgarden,rock,classic rock,19
-4rNhyXX37nvNkRnoD2Gff5,Ugly,Scoo8y Smack,rock,hard rock,19
+5BHfKRD3LTxFz1tX8AH0DN,Black Hole Sun,Soundgarden,rock,classic rock,20
+4rNhyXX37nvNkRnoD2Gff5,Ugly,Scoo8y Smack,rock,hard rock,20
 6YCpiKFtSIIxbuB80QoY1W,Save Me,Momo Soundz,edm,pop edm,9
 2dpQ5MOgkbZOC7JZdguPrq,On & On,Lonely in the Rain,edm,electro house,6
 0Ov8gsuiq17EPY3uKMGx4t,Alright (Song of the Sunrise),Lisa McClendon,r&b,neo soul,6
 0NgtsllfAuvDGUts5g8EKT,Waves,Alborn,rock,classic rock,4
 7pFRhCj70NUNZG4xMDEQj8,Soul Mates,Jazzinuf,rap,hip hop,13
 1BVTXeq3Hv4K1QamHvrt6A,"Front, Back & Side to Side",UGK,rap,southern hip hop,2
-7FxzgizJRGTQ3fxUqfvljg,Bad Bad News,Leon Bridges,r&b,neo soul,18
+7FxzgizJRGTQ3fxUqfvljg,Bad Bad News,Leon Bridges,r&b,neo soul,19
 0n0eMsX7WgEtc7dlscbuKU,Fly Away,Lenny Kravitz,rock,hard rock,3
 2Vptb1uGay69Ql4B5NnGok,Heat Of The Moment - Remix,After 7,r&b,new jack swing,5
 11eZcwcvI7xWKVIRwopBpB,Younger Days,Loreno Mayer,edm,progressive electro house,3
 2sKDXzkpDYJZCP810LQ1Sg,Maggie May,Rod Stewart,rock,classic rock,10
-7btm8gdGvpuRg3ElLZDbKw,Crazy,Alex McArtor,rock,classic rock,19
+7btm8gdGvpuRg3ElLZDbKw,Crazy,Alex McArtor,rock,classic rock,20
 65NwOZqoXny4JxqAPlfxRF,Psycho (feat. Ty Dolla $ign),Post Malone,r&b,hip pop,10
 1vg19ggPSDALJKVdzvEvl3,Back In The Days,Coeo,edm,progressive electro house,1
 0FGdaZ3XAL4Jw6v1rqUcmk,Strange Love - Original Mix,Dusty Buddha Child,edm,electro house,1
 3Lp8Xd2K7TwlY32SPvXkvF,Lonely,Noah Cyrus,pop,post-teen pop,8
 18XhpMPsd4oeX6lQETPeaU,Azul Oro,Populous,pop,indie poptimism,2
 7Jwe4iWB1G6c7TE7fRedrm,Animals - Radio Edit,Martin Garrix,edm,electro house,1
-09QZAEmdbq28OaNyqTOEvY,Icky Thump,The White Stripes,rock,permanent wave,19
-2y4lAQpi5VTNLu2ldeTdUH,We Can't Stop,Miley Cyrus,pop,dance pop,19
+09QZAEmdbq28OaNyqTOEvY,Icky Thump,The White Stripes,rock,permanent wave,20
+2y4lAQpi5VTNLu2ldeTdUH,We Can't Stop,Miley Cyrus,pop,dance pop,20
 3IB6XJvP4GlaUl1TOBeVoO,Party City,Charlotte Rose Benjamin,pop,indie poptimism,10
 174UISK3l7VRbigEHxEev7,Can't You See (feat. The Notorious B.I.G.),Total,r&b,urban contemporary,8
 1JI1aWSSzl56FP4dxAsB4M,Who the Fuck Is H.P. Baxxter?,H.P. Baxxter,edm,progressive electro house,1
@@ -740,7 +740,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 58HtLMKqU6MOr3cw0P6QEm,"It's On - From ""Camp Rock 2: The Final Jam""",Demi Lovato,pop,post-teen pop,2
 1PuaKKWGYgscPXNnqdBi37,Deeper Still,Incognito,r&b,neo soul,10
 1YGLN0PqxzmWd0GnioPmfq,Move Your Body,Roldan Law,edm,big room,1
-7uQWtaM6QwPLVTnw2xEXhw,Dark Beat - Original Murk Mix Radio Edit,Oscar G & Ralph Falcon,edm,progressive electro house,18
+7uQWtaM6QwPLVTnw2xEXhw,Dark Beat - Original Murk Mix Radio Edit,Oscar G & Ralph Falcon,edm,progressive electro house,19
 2QClgxYcgxxDD7EqOe1c3X,No Money - Dillon Francis Remix,Galantis,edm,pop edm,14
 604YDMoWJXE4xXYnlMjm6R,Domino Line,CASIOPEA,rock,album rock,1
 73xVeCpXubWTt4okmGRZQ6,Stop,RetroVision,edm,electro house,3
@@ -751,9 +751,9 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1bki22ZoLCkqb0QIJ5PtJF,China Girl - 1999 Remaster,David Bowie,rock,permanent wave,12
 1f6DVTZxkjVpecZ2JzilHg,Walking Down The Road,JGS,rock,hard rock,0
 1eduDdsjMO7Or4EXnMf2iS,How Do You Want It,2Pac,rap,southern hip hop,7
-62pLjWF5RRPQg3mPCLDwf7,숙녀 (淑女) Lady,Yubin,r&b,neo soul,25
+62pLjWF5RRPQg3mPCLDwf7,숙녀 (淑女) Lady,Yubin,r&b,neo soul,18
 0wmzw4EVXp2XrOC47r6IOK,Hasta Morir,Caifanes,rock,album rock,6
-4kJsFdyo6y8l1UR5mDMmjN,Devotion (feat. Shawnee Taylor) - Amine Edge & DANCE Remix,Erick Morillo,edm,progressive electro house,18
+4kJsFdyo6y8l1UR5mDMmjN,Devotion (feat. Shawnee Taylor) - Amine Edge & DANCE Remix,Erick Morillo,edm,progressive electro house,19
 7KPr0YxECy4Q1k2F17Sa0Q,Memories (feat. Kid Cudi),David Guetta,rap,southern hip hop,2
 2Vig1N0eNlrkY2XyYJdH6H,Nothing Else (When I Think Of You) - Steff da Campo Remix,Joe Stone,edm,electro house,14
 4ZxH5B7JMRjNbHRm47AzUy,"Where You Are, Pt. 2 (Is Where I Wanna Be)",Donell Jones,r&b,neo soul,11
@@ -778,7 +778,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0jgXVGgqgU5ugcsR0J5mbo,Looking for Today,Black Sabbath,rock,hard rock,12
 3NXrGwbbnIDrd955fReQQq,Escribo Rap Con R de Revolución,Portavoz,latin,latin hip hop,0
 18DfMhEx4ddoreHrvZDF6Q,The Power of Love,Jennifer Rush,rock,hard rock,6
-3fbzKcWaLyY4ZNhnyhuBDP,Barrel Roll,Feed Me,edm,electro house,20
+3fbzKcWaLyY4ZNhnyhuBDP,Barrel Roll,Feed Me,edm,electro house,21
 5h1ujfTQFhPyfdb39bOd27,Cover Girls,Hitimpulse,edm,pop edm,6
 1JhORTF6h6N2lpb3lLWeqv,She's In Parties,Bauhaus,rock,permanent wave,6
 5mW2TMTLAlnTqY2uIwHrC9,Daylight - Extended,Kid Massive,edm,progressive electro house,17
@@ -811,10 +811,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4q7wdKi7TnNdx4zA9MVLP7,The Boys of Summer,Front Country,r&b,hip pop,16
 6CZMoeVOAlu0ew2DA0Vh5h,I Love Rock & Roll,Ken Clayton,pop,electropop,13
 2UXfcIiYWyIvKBlHyNQlsD,Colors,Tritonal,edm,pop edm,3
-2z7jgiPYYpJN2jkwcFzg3F,Bells At Midnight - Radio Edit,Thomas Newson,edm,progressive electro house,26
+2z7jgiPYYpJN2jkwcFzg3F,Bells At Midnight - Radio Edit,Thomas Newson,edm,progressive electro house,18
 0jdeEv8NTDoB2uetW1wXPO,Giving You The Benefit,Pebbles,r&b,new jack swing,12
 3Q69IS4SzCvFCWkPd7o7Ny,I Talk to the Wind,Steve Hackett,rock,album rock,3
-330XSiXMe9wHbE8Fy4gPth,Tequila Sunrise (featuring Barron Ricks),Cypress Hill,latin,latin hip hop,20
+330XSiXMe9wHbE8Fy4gPth,Tequila Sunrise (featuring Barron Ricks),Cypress Hill,latin,latin hip hop,21
 0l3spI1eHvv7iyMRSeOgJZ,Camara Roll,Leebrian,rap,trap,8
 3Ci6uIZmFwpCdt9J4Ozj9F,Contento,Shelow Shaq,latin,tropical,7
 6hecXwh6EZHcl6rZyJftKQ,Overtime,Chris Brown,r&b,urban contemporary,7
@@ -822,18 +822,18 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4yFh5okeS2u5iO5vAsBsHc,Bossa & People,El Kuelgue,latin,tropical,10
 59A6lBd9QmcD8rQTZPj1xD,Dying for You (feat. Alex Aris),Otto Knows,pop,indie poptimism,10
 1stV66277oZEXpVilOxJu4,Magic,KSHMR,edm,big room,3
-1QDsm9dZ4IETeluYNER6rX,Everyday & Everynight - Straight Pass,Yvette Michele,r&b,new jack swing,18
+1QDsm9dZ4IETeluYNER6rX,Everyday & Everynight - Straight Pass,Yvette Michele,r&b,new jack swing,19
 4g3XrQGKjKcXp3FWFFS6zU,Decision,Jorge Gill,rap,hip hop,2
 2gtEGntMPE9byfiTa2pRpr,Sound Of Letting Go (feat. Chris Willis),David Guetta,edm,progressive electro house,4
 2MQ23MqDI0N9IVy8iaZddc,Catch Me (I'm Falling),Pretty Poison,latin,latin hip hop,12
 6NJ5Q5QujNwwsst5mdSEfF,Die Happy,DREAMERS,pop,indie poptimism,3
 4fqNDb0QJ7j7xln6IvJFdz,Now That We Found Love,Heavy D & The Boyz,r&b,new jack swing,14
 7sycKW6BGv7eTXVdtWkqom,Los Awesome,ScHoolboy Q,rap,southern hip hop,0
-2DnJjbjNTV9Nd5NOa1KGba,You're so Vain,Carly Simon,rock,album rock,18
+2DnJjbjNTV9Nd5NOa1KGba,You're so Vain,Carly Simon,rock,album rock,19
 0240T0gP9w6xEgIciBrfVF,Talk Is Cheap,Nick Murphy / Chet Faker,pop,indie poptimism,0
 58qmrrvUkA09szrox83VDp,Árabe,Papichamp,latin,latin hip hop,2
 4wBuczTEAgIJ0Ce9IFIEsd,Wait for Me,CTZNJ,pop,dance pop,6
-5hzYEPlHm5nHEGCvQJg6QG,Your Soul,Hippie Sabotage,pop,indie poptimism,19
+5hzYEPlHm5nHEGCvQJg6QG,Your Soul,Hippie Sabotage,pop,indie poptimism,20
 7MJTU6jULOZPAdlu8SPAfo,Shake A Lil' Somethin' (Original Street Mix Nasty),2 LIVE CREW,rap,southern hip hop,5
 0v0QP9W6P1WSVQjH4mTGgo,Destination,DubVision,edm,big room,14
 0mAGeks6ns4FZWBPkjD9HR,La Mujer Perfecta,KURT,rock,permanent wave,10
@@ -843,7 +843,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5RqdUkvsV4BOXpFd5zbXFt,Métele Sazón,Luny Tunes,latin,reggaeton,8
 68rdZO4AcPakdi2zaS7kPI,I'm Not Part of Me,Cloud Nothings,pop,dance pop,1
 5tAa8Uaqr4VvA3693mbIhU,Ruin My Life,Zara Larsson,pop,dance pop,10
-4qoikTP7LVRTkoCaNj8rgG,Slow Hands,Interpol,rock,permanent wave,21
+4qoikTP7LVRTkoCaNj8rgG,Slow Hands,Interpol,rock,permanent wave,18
 0Vh90yDfWgrYRIGM7ZgWdO,Aeta,LaCrème,edm,big room,1
 3tN1pfXv2SfSEWM5x46qAh,Gangsta B,Master P,rap,southern hip hop,0
 6nwAubYnLGl7F7cDuOoVLp,Quiet Storm,Mobb Deep,rap,gangster rap,13
@@ -852,7 +852,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0vIx1UujIOIF512NlNDm5k,Caile,"Tito ""El Bambino""",latin,reggaeton,7
 4WMhD2aaKegdm7qjyo4mxw,Revell,Smoke Trees,rap,hip hop,16
 7r8djM5aN8op9n6TOK7VXM,Город дорог,Basta,rap,gangster rap,2
-53go1N9BsonRPi3H0mYJCu,Algo De Mí,Franco Masini,latin,latin pop,18
+53go1N9BsonRPi3H0mYJCu,Algo De Mí,Franco Masini,latin,latin pop,19
 2AY2vE3UPgmHPzTXUturYv,Detonao,Lautaro LR,latin,reggaeton,8
 5hWdgGVcfTeLPAiHM6EZG9,Good Vibrations,Marky Mark And The Funky Bunch,r&b,new jack swing,1
 0RVzAEJdh4VsuRIkLqmo7t,Good Morning,Green Assassin Dollar,rap,hip hop,16
@@ -886,10 +886,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1OPOkGoucSWZkpXyI1Q6Qb,Sthlm Nights,Peg Parnevik,pop,indie poptimism,2
 0DMUrG0gEPjMhn3G3hkC4r,Stupéfiant,Rim'K,r&b,urban contemporary,2
 28PYfxxCkNec7BhDuOiuNt,Timmy Turner,Doc Thor,rap,trap,2
-6Dma0t0hOe6Bd6u5YRKF3n,"No New Friends (feat. Sia, Diplo, and Labrinth)",Sia,latin,latin pop,18
+6Dma0t0hOe6Bd6u5YRKF3n,"No New Friends (feat. Sia, Diplo, and Labrinth)",Sia,latin,latin pop,19
 6v4ORMzjFcS8bfx7fSwkZD,Wait For Life,Emile Haynie,pop,indie poptimism,11
 6OCFXXVmoPFtidXA7ey1SI,Great Dane,Cosmo Pyke,r&b,neo soul,2
-1sMk0UopjQ6CCGkELtY3VK,Prodigium,Azide,rap,trap,42
+1sMk0UopjQ6CCGkELtY3VK,Prodigium,Azide,rap,trap,18
 7IIZhHNWEuql9nHqY20yqE,Ritmo Do Meu Flow (LatinVillage 2019 Anthem),D-Rashid,latin,latin hip hop,9
 1xHryy1j3leJS0gZrDPzbC,Colourblind - Radio Edit,Thomas Gold,edm,progressive electro house,3
 5zH710lFSLtkHbMkslLDjR,Crazy On You,Heart,rock,classic rock,6
@@ -898,9 +898,9 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 77150VeZyBgJ4tpkiXglQ8,Tomorrow Can Wait,David Guetta,edm,progressive electro house,3
 4Sxx1wd4nnB8ob8Zsujwrs,Shadow of the Day,Linkin Park,rock,permanent wave,6
 2FJrDD1ZvsUg9klCy4LjCj,Tenho Você,Davi,latin,tropical,10
-3FhJFkDNFoDc48O2x2gUfN,Back for Me,Electric Guest,pop,indie poptimism,18
+3FhJFkDNFoDc48O2x2gUfN,Back for Me,Electric Guest,pop,indie poptimism,19
 6yDFQ5pSSYm898mHT9J96d,E Poi Ti Penti,Alberto Urso,r&b,hip pop,10
-3pXF1nA74528Edde4of9CC,Don't,Bryson Tiller,r&b,urban contemporary,43
+3pXF1nA74528Edde4of9CC,Don't,Bryson Tiller,r&b,urban contemporary,18
 6S1IgeHxxOT9qVWnmsdGxe,Treehouse (feat. Shotty Horroh),James Arthur,r&b,urban contemporary,2
 66MsAs4nVj68t6va1lygIm,"Shut Up (feat. Duece Poppito of 24 Karatz, Trina, & Co of Tre +)",Trick Daddy,rap,southern hip hop,2
 6wYuWHJjTK6IWa1sRkhVNO,Poet With Soul - Extended,Def Jef,r&b,new jack swing,9
@@ -914,11 +914,11 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2yvjjJrWzVzA2zg4VsoEmo,La Carretera,Prince Royce,latin,tropical,8
 0eti3iRdEgUxwcIcN2N9DY,Domino - 1999 Remaster,Van Morrison,rock,album rock,8
 6ox0BtzYRNG5RmuWvHQeGE,Fight for Me,GAWVI,pop,dance pop,2
-5cdVjOTp2QPOmYlFuCtkAP,Close (feat. Steven Furtick),Tauren Wells,pop,dance pop,18
+5cdVjOTp2QPOmYlFuCtkAP,Close (feat. Steven Furtick),Tauren Wells,pop,dance pop,19
 6gTWAUYQMAQV3Cw2t5kWrx,Right and a Wrong Way,Keith Sweat,r&b,new jack swing,6
 2aNeT64y3UhZsbFpVxGUI8,Popiół (prod. Szwed),Płomień 81,rap,hip hop,13
 0vCgSsENZSvWEQpXefVdnM,No Stress,Laurent Wolf feat. Eric Carter,edm,progressive electro house,0
-6gAnYT3Eh3uEQJbfGbXjnm,Shine a Light,Travel With The Sun,rock,permanent wave,19
+6gAnYT3Eh3uEQJbfGbXjnm,Shine a Light,Travel With The Sun,rock,permanent wave,20
 0Dxpx152ZrnjJds8MRZwnu,Space,Julian Jeweil,edm,progressive electro house,1
 041OV5jS4mA4G7K6EldfzX,Whiskey,VIK,rap,hip hop,16
 3ZrYDl1qAMSc9Hoc43AeBC,My Lost Love,Jonelle,latin,latin hip hop,12
@@ -929,15 +929,15 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2xoVdRTViE0knGXzOXCqlg,Gringos,Kevu,edm,big room,4
 6pHCJmx9FXnMwEqB0LWUEH,Azul,Cristian Castro,latin,latin pop,14
 4FsRlRhDGhnbuHKVM2CCRH,Querida Maldita,Bascur,latin,latin hip hop,3
-2YKnKXUeGERi9yCLTO2C3t,I Need Love,LL Cool J,r&b,new jack swing,44
+2YKnKXUeGERi9yCLTO2C3t,I Need Love,LL Cool J,r&b,new jack swing,18
 3py7p5bZY9Wme45qQDQ0v7,Remember Me,DA Image,rap,gangster rap,2
 4StaGKzRGlYxAq1eXpsMr5,Skin - Rinzen Remix,Kidnap,pop,dance pop,17
 1Q5kgpp4pmyGqPwNBzkSrw,Roadhouse Blues,The Doors,rock,classic rock,8
-6Wi5sMyQwiCB13sDSUnFaj,Alfa & Omega,Gerstronik,latin,latin hip hop,18
+6Wi5sMyQwiCB13sDSUnFaj,Alfa & Omega,Gerstronik,latin,latin hip hop,19
 0363w3IUcO4cJMsAFLpfLY,Faith - Radio Edit,Blasterjaxx,edm,progressive electro house,14
 1fA60VsNlPkER8Hr5SN0rs,Work,Chris Lorenzo,edm,electro house,0
 4bdYtEW0Zb859oQWYjeVmC,Cara de Diablo,Midel,rap,trap,5
-0UxOYyDvZGIyI2U55ZUypo,Just Get Fly,Dj Iceman,r&b,urban contemporary,45
+0UxOYyDvZGIyI2U55ZUypo,Just Get Fly,Dj Iceman,r&b,urban contemporary,18
 09PGyODYYlVsL49N7TR914,Pedro Navaja,Rubén Blades,latin,latin hip hop,8
 7CxWLI6FDroqte3DbucNx9,Double Crown,Jelly Roll,rap,southern hip hop,5
 2JDe8jKdOcOcQm8oM4bavF,One Foot - The Captain Cuts Remix,WALK THE MOON,edm,pop edm,4
@@ -1008,14 +1008,14 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1H4idkmruFoJBg1DvUv2tY,Band On The Run - Remastered 2010,Paul McCartney,rock,classic rock,12
 29KhwCm9aTWFZzAClsbOSF,Senhor Doutor - Adam Port Edit,Quim Manuel O Espirito Santo,edm,progressive electro house,17
 3AP0eD0OkIVTIoymrJgQMH,I Don't Need No Help - Glokknine Remix,NLE Choppa,rap,gangster rap,5
-5bLrBRYR92X7CddgbVhUqc,Vamos a la Playa,Righeira,latin,latin hip hop,18
+5bLrBRYR92X7CddgbVhUqc,Vamos a la Playa,Righeira,latin,latin hip hop,19
 7d1eEz2jOjE7wPIn5LLRmc,Like A Rolling Stone - Edit,The Rolling Stones,rock,classic rock,7
 3NxAxBnK66q0ZpIWeH9xlp,L.A. Story (feat. Mike Posner),Sammy Adams,pop,indie poptimism,7
 6uSSupG4TMu3vW8QgynAB6,Startender (feat. Offset and Tyga),A Boogie Wit da Hoodie,r&b,urban contemporary,2
 5oqSr3rehtGgZyDh0LCSA7,Gotta Get Mine,MC Breed,rap,southern hip hop,0
 3kSXn1osC89W8JcPLozTzs,Stand By You,Rachel Platten,pop,indie poptimism,2
 6LoQHIo74tOzQ8EsLEkhgF,Come & Get It,Selena Gomez,edm,pop edm,7
-0k4A0wcdZLY0OSQ1ugfi3J,Paris,Kungs,edm,electro house,46
+0k4A0wcdZLY0OSQ1ugfi3J,Paris,Kungs,edm,electro house,18
 1u1DBObkLFscNCpRpXbYb9,Sweet Child O' Mine,Guns N' Roses,rock,classic rock,9
 1nSzCAvAvzJj5oIt7m90G0,24K Magic - R3hab Remix,Bruno Mars,edm,pop edm,5
 0sf12qNH5qcw8qpgymFOqD,Blinding Lights,The Weeknd,pop,dance pop,4
@@ -1038,7 +1038,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6SsP9PE7JT83QZA8kEYHVV,More Than This,Roxy Music,pop,electropop,12
 4iI2kB0pyRFZdq1BJ1ZQFv,Vuelve a Mi,Micro Tdh,rap,trap,15
 5JGW0KcKi7gJJEMSPfAZ3Y,Heartbeat,Metrush,edm,big room,4
-089tprIgsyFSOrZpugamLI,Blame,Ekali,rap,trap,19
+089tprIgsyFSOrZpugamLI,Blame,Ekali,rap,trap,20
 3hyCD76SOIQ9JpNK1hd5kl,Maria Lionza - Massivedrum Remix,Praia Del Sol,latin,latin hip hop,1
 2HL746RqBIfvVZZK0FLuXM,Lemon Wedge in the Sky,"Sarah, the Illstrumentalist",latin,tropical,1
 7EEaV81pUNKvqsTrEHGoQH,Erase The Pain,Palisades,rock,hard rock,3
@@ -1047,7 +1047,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1mxaJVle5gMi28Bjpfuwt8,With You,Foxa,latin,tropical,2
 4knqZHNHlEBBEmfETcpTyr,D.D.D,THE BOYZ,pop,dance pop,14
 3jyX56Nt8GqoN78OAZsrFQ,Breaking Free,Built By Titan,pop,indie poptimism,4
-1knipGsDFp6FBFc6aRRyjL,I Like the Way (The Kissing Game),Hi-Five,r&b,new jack swing,18
+1knipGsDFp6FBFc6aRRyjL,I Like the Way (The Kissing Game),Hi-Five,r&b,new jack swing,19
 3DYVWvPh3kGwPasp7yjahc,The Sign,Ace of Base,pop,dance pop,9
 35nsl8YiBIYw1YdNmkmhnk,Lost In The Rhythm - Original Mix,Jamie Berry,edm,electro house,1
 5KWnJWNZWmXiCYwJnMZltp,Together,Deekey,edm,big room,3
@@ -1096,8 +1096,8 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0FfLmzYvQ0mz57INerkDru,Silent (Instrumental Version),Aiyo,latin,tropical,1
 3q3pZHncNkvIWJebMeuQqQ,Hero,Christopher Wilde,pop,post-teen pop,4
 2nejvFyJeTDtMRP2nUMt0J,Abrázame Muy Fuerte,Juan Gabriel,latin,latin pop,11
-1OiXstIrdWPR7Sl4V2UhI1,Lights Out - 2008 Remastered Version,UFO,rock,hard rock,21
-5yM5T514epudM57zi4jlL0,Synchro,The Able Bodies,pop,electropop,18
+1OiXstIrdWPR7Sl4V2UhI1,Lights Out - 2008 Remastered Version,UFO,rock,hard rock,18
+5yM5T514epudM57zi4jlL0,Synchro,The Able Bodies,pop,electropop,19
 1D3ODoXHBLpdxolZRHWV1j,By Your Side,Jonas Blue,latin,tropical,14
 4j7zS5GLS1nl5TBu0CFISZ,I've Changed,Asher Knight,edm,big room,15
 2lN0R35eOsdqBnFaQ5k0rM,take me there,potsu,rap,hip hop,16
@@ -1167,7 +1167,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1FUAcAaEcPLwA4z48WbhKU,Willpower,MAVI,rap,hip hop,0
 1O259SGmDCaaAtux8bZzNE,"The Lights, The Nights - Strobe Ver.",Unwork,pop,dance pop,14
 1a7Y5p1Ie1kawhy2hV18Me,Ucieknij ze mną,Żabson,rap,trap,2
-1CRy08G60mS5jvhB27xMpS,Juliet & Romeo,Martin Solveig,pop,dance pop,18
+1CRy08G60mS5jvhB27xMpS,Juliet & Romeo,Martin Solveig,pop,dance pop,19
 40AWFoIxJs2E1I0HM9hWPE,We Come - Radio Edit,Boehm,latin,tropical,4
 3cXiUuiGpFmZ8OdAWKk8Ck,Lick It Up,KISS,rock,hard rock,5
 2YtxwlU3XKbiGWRxooaHRb,Where Are You Now,Tiny Fighter,rock,classic rock,4
@@ -1205,7 +1205,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3bleyyGEiQNGsvbbFK8u9f,El Afortunado,Septeto Acarey,latin,tropical,2
 6mYrhCAGWzTdF8QnKuchXM,If I Could Turn Back Time,Cher,pop,electropop,12
 5kB9qdehfPGdFOJ6LQJJ3J,So Much More (Wolves in Geek's Clothing Remix),Geek Boy,edm,progressive electro house,14
-2j2zJVcwS5xr60vp8tmuE0,We found another earth,Diskay,edm,electro house,47
+2j2zJVcwS5xr60vp8tmuE0,We found another earth,Diskay,edm,electro house,18
 152lZdxL1OR0ZMW6KquMif,Location,Khalid,r&b,urban contemporary,0
 4lun2dqyRS6RL59sew7CAr,slow motion,flor,pop,indie poptimism,9
 5MGeW5mHnqeJiM0NPBbkEZ,I Like Tuh,Carnage,rap,trap,2
@@ -1214,7 +1214,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0FE9t6xYkqWXU2ahLh6D8X,Shape of You,Ed Sheeran,latin,tropical,8
 3Xvu5uFWbyHd0qixrvIxxE,2PAC,BROCKHAMPTON,r&b,urban contemporary,0
 1GLzCv2crATQgyUGdN94c3,No Scrubs (feat. Jon Santana),Cappa,pop,indie poptimism,1
-17Fd6Yb7mSbinKG8LoWfFl,I Took A Pill In Ibiza - Seeb Remix,Mike Posner,latin,tropical,18
+17Fd6Yb7mSbinKG8LoWfFl,I Took A Pill In Ibiza - Seeb Remix,Mike Posner,latin,tropical,19
 3r9JScgtH2FiAQ9bwThV0U,Come Over,Estelle,r&b,neo soul,7
 0Zj9X09LIkNOUNX0I4Tet9,Dr. Feelgood,Mötley Crüe,rock,hard rock,3
 4DQTdFaGep7IsnB4duY1xM,Beat Like A Drum,Jenil,edm,big room,1
@@ -1236,7 +1236,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3tDRu7QhSQ2tV2fjK3UCXx,Language - Extended Mix,Porter Robinson,edm,progressive electro house,0
 4r5VaK6H1bq0cTGPMTN97Z,Miss You Much,Janet Jackson,r&b,new jack swing,14
 0J1mcDz3wZTdBeZ56ho8LN,Over Here Hustlin',Birdman,rap,southern hip hop,2
-0vrsZtoe8dEtuR4tbcUGsk,Cadillacs & Chevys,Jarren Benton,r&b,urban contemporary,19
+0vrsZtoe8dEtuR4tbcUGsk,Cadillacs & Chevys,Jarren Benton,r&b,urban contemporary,20
 11Fo4dAH31K7UZHGqCkCmE,I Love You,Axwell /\ Ingrosso,pop,dance pop,7
 1sQBPGypjSgEgJZvD8u8ty,Roll Some Mo,Lucky Daye,r&b,neo soul,6
 3bZCS8ThTAxMJZavYWOY1z,True Life - Vnv Nation Remix,Lights Of Euphoria,pop,electropop,1
@@ -1250,12 +1250,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3i7sqCYmXLMquLwd7IQk4g,Oh La La La (feat. Akon & J Rand) - Marco Cavax Tropical Mix,Carolina Marquez,latin,latin hip hop,8
 3YX0i8qUHRWHnZLd5Yy7WY,One Shot,Struggle Jennings,rap,southern hip hop,5
 4hXUJb211iP2iuyoh4eV44,Forever My Lady,Jodeci,r&b,new jack swing,5
-4WO5q4gmBiPJbv2xqVDADE,Entre Dos Aguas - Remastered 2014,Paco de Lucía,r&b,urban contemporary,48
+4WO5q4gmBiPJbv2xqVDADE,Entre Dos Aguas - Remastered 2014,Paco de Lucía,r&b,urban contemporary,18
 6uqTETWok9npbL4c9cuLVh,Clean up Woman,Betty Wright,r&b,urban contemporary,8
 4rDSWpAyUne0R0ahxAVPl2,SuperWave - Original Mix,Ummet Ozcan,edm,big room,1
 7BF6s1W1W9filnjQkNYasL,Wschód (lubię zapierdalać),Bedoes,rap,trap,13
 6jEDx1AuVMOrK58yydBgmA,We Don't Belong,Black Veil Brides,rock,hard rock,3
-61CXA6nMgxRc9oQDmVwNX1,Well Done,Sean C. Johnson,r&b,neo soul,49
+61CXA6nMgxRc9oQDmVwNX1,Well Done,Sean C. Johnson,r&b,neo soul,18
 6euozmIGRL6aVin2ksJEJ2,get well soon,Ariana Grande,pop,post-teen pop,8
 39JXKlaBNWl5WrXgjq7jBM,We Control The Sound,Headhunterz,edm,big room,1
 3IyPnNX142pvWx6D5CiimD,Amantes,Greeicy,latin,latin pop,15
@@ -1283,7 +1283,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 56khZQKfmdTikYbbZLgxAY,Something's Got To Give,Labrinth,r&b,urban contemporary,2
 5gBEdUKVZJgvQwNu8pIQqy,for him.,Troye Sivan,pop,indie poptimism,2
 72Q0FQQo32KJloivv5xge2,I'm the One,DJ Khaled,pop,dance pop,7
-2tVNMtgZ2CQpTx7vgcuTkL,Domenica,Coez,r&b,hip pop,18
+2tVNMtgZ2CQpTx7vgcuTkL,Domenica,Coez,r&b,hip pop,19
 0Oa9mHOnH14GZ4toWwkf4c,Good Life (with G-Eazy & Kehlani),G-Eazy,pop,electropop,2
 5UVa8Qqb9L1dVxl3jKQ5J1,Chicharrón,Guaynaa,latin,reggaeton,13
 2B4WMojjlOZ9taxVw8MkMg,TALK,Ella Collier,rap,southern hip hop,6
@@ -1306,8 +1306,8 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5PrHp3PRK78k18zrwgyxS9,Red Nation,The Game,rap,southern hip hop,13
 1BuYRMzDJXACuLLKw8UxDO,Hey Lady,Central Coast Clique,latin,latin hip hop,0
 0sVcj4tuz77RCsxGQ5XfrH,Unchained,Sôra,latin,latin pop,10
-1HA2V2EfAgJUBVOju4YfiB,Just A Stranger (feat. Steve Lacy),Kali Uchis,r&b,neo soul,18
-57ma8uG5b7nvK1ZjiZXH0f,Hikicomori,WEN,edm,pop edm,18
+1HA2V2EfAgJUBVOju4YfiB,Just A Stranger (feat. Steve Lacy),Kali Uchis,r&b,neo soul,19
+57ma8uG5b7nvK1ZjiZXH0f,Hikicomori,WEN,edm,pop edm,19
 2zdlHufpRwuVnyTTolms55,Sunday Afternoon,Oatmello,rap,hip hop,16
 2yrRiQtE34zp4EuL9DvrdZ,Jemima Surrender - Early Version/Remastered,The Band,rock,classic rock,8
 2LyZvxgFV8Fu9jXQS4uRhx,Desire Into Gold,New Medicine,rock,hard rock,4
@@ -1327,20 +1327,20 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4akREaR0fzZso8pHluNH8B,Venice,Julian Jeweil,edm,progressive electro house,1
 26Fqtv4Aa7kyd1WWGHai6A,Privilege,The Weeknd,r&b,urban contemporary,11
 2PTn4VFmNpPILrUrUfbu3D,Diamond & Gold,Lil' Troy,rap,southern hip hop,13
-7aBAo2pO8LvrN8mGba7MvA,Icky Thump,The White Stripes,rock,permanent wave,19
+7aBAo2pO8LvrN8mGba7MvA,Icky Thump,The White Stripes,rock,permanent wave,20
 15DwFznkBJir7AK9PyMyRR,17,MK,edm,electro house,14
 7oK9VyNzrYvRFo7nQEYkWN,Mr. Brightside,The Killers,rock,permanent wave,4
 5XLjIFOigk5R4oc9UUuG8M,The Set Up,Favored Nations,pop,electropop,12
 3Z9mE6hpkwil8jogHOy4Lk,Tonight I'm Gonna Rock You Tonight,Spinal Tap,rock,classic rock,12
 1Qg9jWGDkKAGZXj5v2OG59,Wait,Maroon 5,pop,electropop,17
-3XKIUb7HzIF1Vu9usunMzc,Maria Maria (feat. The Product G&B) - Radio Mix,Santana,r&b,new jack swing,18
+3XKIUb7HzIF1Vu9usunMzc,Maria Maria (feat. The Product G&B) - Radio Mix,Santana,r&b,new jack swing,19
 7aS418hRnOnYrXeyrZilwk,A Little Respect - 2009 Remastered Version,Erasure,pop,electropop,5
 3enjxX3aOAsFyaKeH1O9jO,Sound Bwoy Bureill,Smif-N-Wessun,rap,southern hip hop,2
 4MZEZz8MqVgvIMXU6AVP22,Running on Empty,Jackson Browne,rock,classic rock,3
 4ObjArCiona7v0xbZ83rUZ,Bien Loco,Nova y Jory,latin,reggaeton,2
 0B9tlo3EDwWazIPlyWpKAH,Sincera,Fred De Palma,latin,latin hip hop,7
 6yJxCltgtmGxIgKOS6ndnu,Greatest Love of All,Whitney Houston,rock,album rock,6
-5YciOakY5dB5dULkiLdCaf,Stop Crying Your Heart Out,Oasis,rock,permanent wave,19
+5YciOakY5dB5dULkiLdCaf,Stop Crying Your Heart Out,Oasis,rock,permanent wave,20
 0eo85yo2kaUvjBHOa4iQX6,Criminal,Neo Pistea,rap,trap,10
 2OnE9BINkDVzKC8ssN8M5K,I Like The Way You Work,Blackstreet,r&b,new jack swing,7
 1Y4cYXcmevXTHar02JP6nt,Descará,Yomo,latin,latin hip hop,13
@@ -1358,18 +1358,18 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6C9Hq43r5Q9TzJdytWoWYk,Away From,Caleborate,rap,hip hop,0
 3jbm6LQn2wgRPBAEFqU8Hu,Here on My Own,Swardy,edm,electro house,1
 0QbFNgjFt5kebstVXugODz,Looking for Love,Jaheim,r&b,new jack swing,10
-2fQxE0jVrjNMT9oJAXtSJR,Domino,Jessie J,pop,post-teen pop,18
+2fQxE0jVrjNMT9oJAXtSJR,Domino,Jessie J,pop,post-teen pop,19
 7e8utCy2JlSB8dRHKi49xM,Fluorescent Adolescent,Arctic Monkeys,pop,indie poptimism,9
 1RKZvaLj3UPhGjZkaIrFm7,Que Calor (feat. J Balvin & El Alfa),Major Lazer,latin,latin hip hop,5
 4EchqUKQ3qAQuRNKmeIpnf,The Kids Aren't Alright,The Offspring,rock,permanent wave,9
-3CYH422oy1cZNoo0GTG1TK,Psycho,Red Velvet,latin,latin pop,50
+3CYH422oy1cZNoo0GTG1TK,Psycho,Red Velvet,latin,latin pop,18
 57kuq3bJCohw5rUtT5H2gN,Domani vedrai (feat. Gigi),Gigi D'Alessio,r&b,hip pop,3
 1mCbwXkHJ3baG5VR9cY4TP,In My Blood,Alesso,edm,progressive electro house,4
 4ty7xlPcY95PFwOR9c3qRT,Keep On,Night Tempo,r&b,neo soul,7
 4IsnUEgEcb7epezwgWCBJn,Love Shoulda Brought You Home,Toni Braxton,r&b,new jack swing,5
 5XJJdNPkwmbUwE79gv0NxK,Gold Digger,Kanye West,rap,southern hip hop,0
 6GtPHjrFtw9uaMgDbWp0dn,Landmines,DJ DMD,rap,southern hip hop,5
-6LGwYMXXgURfaequXipzHx,You Don't Know My Name,Alicia Keys,r&b,urban contemporary,51
+6LGwYMXXgURfaequXipzHx,You Don't Know My Name,Alicia Keys,r&b,urban contemporary,18
 3UaqMekEh1kbVu2A6DwiQs,Hustlin',Rick Ross,rap,gangster rap,2
 1z1Hg7Vb0AhHDiEmnDE79l,All the Time - Don Diablo Remix,Zara Larsson,edm,big room,14
 5RfhUFcQBeonzqLRhU8gvK,Midnight Rider,The Allman Brothers Band,rap,southern hip hop,4
@@ -1400,7 +1400,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6vqQdAqNwmS87sjgiaIcK5,"Dois copos (feat. Ferrugem, MC Kevin O Chris e L7NNON)",Papatinho,rap,trap,0
 4HkJqkKtL0hRGH38d6yhJA,From the Inside,Alice Cooper,rock,hard rock,12
 6eE5LWw0DpIbTOdKwDUoE8,Secrets - Radio Edit,Tiësto,edm,electro house,4
-0Ip7uA5GfQtdToetBhcvuC,Never Getting Over You,Lost Stars,pop,indie poptimism,18
+0Ip7uA5GfQtdToetBhcvuC,Never Getting Over You,Lost Stars,pop,indie poptimism,19
 7gcp21g7ILJy0Doa1bJh0L,Real Wild Child (I'm a Wild One),Ken Clayton,pop,electropop,1
 0CAJdthKDdRjB2h8YOguN6,What You Know,T.I.,rap,southern hip hop,7
 5VGlqQANWDKJFl0MBG3sg2,Use Somebody,Kings of Leon,rock,classic rock,4
@@ -1471,12 +1471,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2BJSMvOGABRxokHKB0OI8i,Shoota (feat. Lil Uzi Vert),Playboi Carti,rap,southern hip hop,0
 3y6ugr45Zgutz2nHMKecyT,Silly of Me,8 Graves,pop,electropop,3
 4S4Mfvv03M1cHgIOJcbUCL,In My Room,Frank Ocean,r&b,hip pop,16
-0Gf8gr57EfMJk2O13HtnGb,Lose Control,Tiësto,edm,big room,52
+0Gf8gr57EfMJk2O13HtnGb,Lose Control,Tiësto,edm,big room,18
 5xWlUFdwEAOXnepPSutrPV,Dusty Snare,damaa.beats,rap,hip hop,16
 4J7CKHCF3mdL4diUsmW8lq,Under Control,Calvin Harris,edm,pop edm,4
 40AGMddDK2qtxY41J0dpjK,Mode - Jay Hardway Remix,Bingo Players,edm,electro house,17
 7sKMSfuvMyVNVwc3YhWifk,Sol de Invierno,Javiera Mena,pop,electropop,6
-23J9Dkf9HBm91mjJalvGn5,Flame of Love,Reiji Kawaguchi,pop,dance pop,18
+23J9Dkf9HBm91mjJalvGn5,Flame of Love,Reiji Kawaguchi,pop,dance pop,19
 7d6c9PjkpsKnLOGPkeeBFU,What the F**k - Funkagenda Remix,Fatboy Slim,edm,progressive electro house,1
 3fWmO8cxE3Kh6o4F8oyRSZ,Oto Moto,Disiz La Peste,r&b,urban contemporary,2
 4iD4xA4EtVhuaHZC7K5Z08,Secrets - Diplo Remix,Tiësto,rap,trap,1
@@ -1489,12 +1489,12 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7AgcqeRnfXaniwk5gJoqO4,Who's,Jacquees,r&b,neo soul,0
 2yvQ3Dz7nXZLXxhQhDvhog,Snitchfoot,Karavelo,rap,hip hop,16
 3j1fOrxmfuym91Cf9v397b,Warpaint,88rising,r&b,urban contemporary,17
-50ly1zllYjItP5APekmnuA,Udsigt,ZK,rap,hip hop,53
+50ly1zllYjItP5APekmnuA,Udsigt,ZK,rap,hip hop,18
 1eIl9qFUGihchPAfSF258T,One in a Million -奇跡の夜に-,GENERATIONS from EXILE TRIBE,pop,dance pop,9
 68Zg9JQGWw17f6W59UxXYJ,Cut the Line,Joss Stone,r&b,neo soul,0
 3tOpyEZYazChaOs0Djnr1k,Freaky,HyunA,edm,pop edm,7
 0f2zcrhhHT59aIGQvRlTZ1,One More Night,Michael Kiwanuka,r&b,neo soul,9
-14EORgkbXqIx5K4Haucmnb,Absolute Zero,Stone Sour,rock,hard rock,54
+14EORgkbXqIx5K4Haucmnb,Absolute Zero,Stone Sour,rock,hard rock,18
 3h4crsrQtBOhLrewXZ8w3D,hot girl bummer (with Khea) - Khea Remix,blackbear,latin,reggaeton,5
 40vCMTDaDwwpf7DyBlmgEj,Menage A Trois,LIZOT,edm,pop edm,14
 3bgjTKUh8AXO3UuGjcKUnN,You Dig,Hot Boys,rap,southern hip hop,0
@@ -1511,7 +1511,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0tCUHZZmlErTi6LyjdS0zU,Why You Treat Me So Bad,Club Nouveau,r&b,new jack swing,6
 610BVUQMZpmt3eROWX9ZC1,Say It,Tory Lanez,rap,hip hop,6
 4Ja9nYFkfPS7D9qiZFMUrH,Take A Sip - Dodge & Fuski Remix,Naeleck,edm,electro house,2
-6fYjH3nS3NRxBRmIXsbDtX,There's Still A Light In The House,Valley,pop,indie poptimism,19
+6fYjH3nS3NRxBRmIXsbDtX,There's Still A Light In The House,Valley,pop,indie poptimism,20
 795UnF7drJFQvRvh8gMq0Z,Get So Lost,WVLNGTH,edm,pop edm,8
 4RHlcNRXerWF5rmBe4KNUa,Shot Through the Heart,Jelly Roll,rap,southern hip hop,0
 7iN1s7xHE4ifF5povM6A48,Let It Be - Remastered 2009,The Beatles,rock,permanent wave,11
@@ -1550,7 +1550,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1MANhf0nwr6gFwsRJMeDbr,Turning Japanese - Non Stop Edit,The Vapors,rock,permanent wave,3
 2RZAEHKnwWecwUk8qVuYiM,Shit Creaks,um..,edm,pop edm,2
 5eEmVNuqo4oKDh9MDeCAmt,"It's On - From ""Camp Rock 2: The Final Jam""",Demi Lovato,pop,post-teen pop,2
-7hdApflRI6aGuwfabUZCu6,Your Car,Alexx Mack,pop,indie poptimism,19
+7hdApflRI6aGuwfabUZCu6,Your Car,Alexx Mack,pop,indie poptimism,20
 5sUlaoVcLPk2Wr695jp6dd,Bartender (feat. Akon),T-Pain,r&b,urban contemporary,6
 4J9f4lTe7j03M7j8rdqVOF,I'm Not Afraid,Jill Scott,r&b,neo soul,6
 1gYMxXXGANfGIGXDFf9Czv,We Found Love,Rihanna,latin,latin hip hop,14
@@ -1599,10 +1599,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 78eVUq3eoVxV0Mq1gIPipN,Jingle Bells,Natalie Cole,r&b,neo soul,2
 5TnWjvKZylf2NSBoEklVrP,All Keeps Falling,Bastian Steven,r&b,neo soul,5
 6VP3410weACXiPCVLKSkOb,Not Ok - Frank Walker Remix,Kygo,edm,electro house,14
-2No866hrlpKgTXcQTZ2D2b,House and the Rising Son,House Of Pain,rap,southern hip hop,18
+2No866hrlpKgTXcQTZ2D2b,House and the Rising Son,House Of Pain,rap,southern hip hop,19
 0m2BFvSyFp8eyB8aEIVS9T,Kids In America,Kim Wilde,pop,electropop,4
-4D7DNBqLovDRh4kqYEjAqR,Halbes Kilo Gold,Milonair,rap,gangster rap,19
-6xAdFwLNed6786FezhUMVS,Take On Me,Love Canon,r&b,hip pop,18
+4D7DNBqLovDRh4kqYEjAqR,Halbes Kilo Gold,Milonair,rap,gangster rap,20
+6xAdFwLNed6786FezhUMVS,Take On Me,Love Canon,r&b,hip pop,19
 26tSJX8p9FjRuXfIoCriHH,Bicken Back Being Bool - Remix,YG,rap,southern hip hop,0
 2Z9B8sd6HgEfCWqvOfhFD0,Everybody Wants You - Remastered 2002,Billy Squier,rock,classic rock,9
 1LMVGL3030W3mGmRrd2hCm,Click Click Boom,Saliva,rock,hard rock,7
@@ -1620,7 +1620,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7qjuiTw148Qqxh544oniQe,Polarised,Cosmo's Midnight,rock,permanent wave,0
 7qoyy6rBNCGN27vOEZKgbr,Say U Won't,Brasstracks,r&b,urban contemporary,1
 0lXQJKX1wPjFOwyLXAHj9z,Alone Again,ilasan,edm,electro house,1
-6gaeewGjNiQhWOUkWRSLTa,Una volta ancora (feat. Ana Mena),Fred De Palma,r&b,hip pop,18
+6gaeewGjNiQhWOUkWRSLTa,Una volta ancora (feat. Ana Mena),Fred De Palma,r&b,hip pop,19
 1lhpxZT57yw5toGJtt8fGE,Old Time Rock & Roll,Bob Seger,rock,album rock,9
 7vE3nlnirKZ21FRqhVDyxa,Ya No Más,Nacho,latin,reggaeton,2
 1BxkZE73h9BN3qwuA15TA3,Drip Too Hard,Lil Baby,rap,trap,13
@@ -1634,17 +1634,17 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 48G3g0cNjZZLwRTTcBbc1u,Echo - Original Mix,Blasterjaxx,edm,electro house,1
 5qFDMxXqSYs00jaAHtnXfE,Something New,Secret Weapons,pop,indie poptimism,7
 0B2RttXEiyXsMeQ7mMP3EI,Cruel (feat. ZAYN),Snakehips,pop,indie poptimism,4
-0fMMtO0pOYIGWfbJmrqfVJ,Anywhere,Dillon Francis,pop,indie poptimism,18
+0fMMtO0pOYIGWfbJmrqfVJ,Anywhere,Dillon Francis,pop,indie poptimism,19
 4BDb93hwHyVwWbci7CzeDE,We Were Rock and Roll,Janelle Monáe,pop,electropop,12
 2ctvdKmETyOzPb2GiJJT53,Breathe (In the Air),Pink Floyd,rock,permanent wave,16
-4s7gALAaoVZZ1vNJsEGyiJ,Psycho,Travel With The Sun,rock,permanent wave,19
+4s7gALAaoVZZ1vNJsEGyiJ,Psycho,Travel With The Sun,rock,permanent wave,20
 5yVj39dpZ4jThGXf2mEhYI,fortune cookie,B0nds,rap,hip hop,2
 7qVbgfYUPrcPcJtqZoRis3,High Hopes - filous Remix,Kodaline,pop,indie poptimism,8
 4AkCyd9Nlbt8JprQq9V6o2,All Comes Back To You,R3HAB,edm,electro house,10
 3M9WVp2rdXs4B6a2hzJQZZ,Los Viejos Rockeros Nunca Mueren - Live,Miguel Rios,rock,album rock,5
 7258lBUFSE45SJmxoJmfYk,Tired - Lemarroy Remix,Alan Walker,edm,pop edm,4
 1RF5PLN073ieWb8sLztflg,Fade Into You,Bjonr,pop,indie poptimism,4
-4HjRhkuveBRgHecVPbGTbV,Like I'm Gonna Lose You,Noah Guthrie,r&b,urban contemporary,23
+4HjRhkuveBRgHecVPbGTbV,Like I'm Gonna Lose You,Noah Guthrie,r&b,urban contemporary,18
 762UXiwEHYY97VL45sAUPR,2U,David Guetta,pop,dance pop,2
 2Yer0p7uB2lVBUAtANuuQp,Magic In The Hamptons (feat. Lil Yachty),Social House,r&b,hip pop,8
 6Pis6qeFRgoQnRLFiuuPaJ,Rebel Rebel - 2014 Remaster,David Bowie,rock,classic rock,12
@@ -1653,7 +1653,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 38TcCQZFSZ86FeAyXR9O7P,I Want Her,Keith Sweat,r&b,new jack swing,12
 6Vas6h9lB5mmeVDXdFqlQA,Freak Like Me,Adina Howard,r&b,urban contemporary,7
 4f3nDjgqXurMryYBSp0TZD,The Beginning,ONE OK ROCK,rock,album rock,4
-6YqUmoIeLNLG1YNcriOufg,What You Wanted,The Keymakers,edm,electro house,18
+6YqUmoIeLNLG1YNcriOufg,What You Wanted,The Keymakers,edm,electro house,19
 73MuQb9jIoryiOig4hDQhT,Amiga mía,Alejandro Sanz,latin,latin pop,10
 1Qo0d8zRMFYfbfmjpBecwS,Cellophané,Rim'K,r&b,urban contemporary,2
 19KOr8dUy8EFOMCfdqn6Ym,"Оттуда, где я",Scroodgee,rap,gangster rap,4
@@ -1682,7 +1682,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4VeCg1rkHHiu1utqoNNUhH,Lay It Down,8Ball & MJG,rap,southern hip hop,2
 3ORfa5ilEthp2U0TRcv7kv,Patiently Waiting,50 Cent,rap,gangster rap,13
 4L0SFtEgfg7YKbjwnwpppZ,Versatil,Némesis,latin,latin hip hop,13
-7JXLHs3JxQ0sibWrYeV1co,Bankroll,Taz,rap,gangster rap,27
+7JXLHs3JxQ0sibWrYeV1co,Bankroll,Taz,rap,gangster rap,18
 1Q3BsTZ2YrH4zooshxyhmL,Illusion,The Cranberries,rock,album rock,4
 0gYkWzRcwMTs9YXWl0Rghm,Six Feet Under The Stars,All Time Low,pop,post-teen pop,4
 4v0DontD9QPBxyqfvEZyhT,Ghetto Youth,Frenna,latin,latin hip hop,0
@@ -1690,7 +1690,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4uiV3By2AEpmrUTbfXHRHB,Someday,Mariah Carey,r&b,new jack swing,9
 7qIICzwgm3eu1Ic3ufPGJf,Thick And Thin,LANY,pop,indie poptimism,15
 63flJygRbWG473VvWiODYC,Good Enough,Bobby Brown,r&b,new jack swing,2
-4TnUKixNWMfajncgdSwFoi,Amarillo By Morning,George Strait,latin,latin hip hop,55
+4TnUKixNWMfajncgdSwFoi,Amarillo By Morning,George Strait,latin,latin hip hop,18
 2dPpQv8sCPeEaA4oz7ZjQC,Blame It on the Rain,Milli Vanilli,r&b,new jack swing,15
 0vg6ueDexrELdda2VyFlCN,Surfer Joe - Hit Version,The Surfaris,rock,hard rock,9
 5f5r2N4Lp9WoULWPH9zp2W,Can't Have Everything,Drake,rap,southern hip hop,0
@@ -1725,7 +1725,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0g5EKLgdKvNlln7TNqBByK,Middle,DJ Snake,pop,electropop,4
 4etV43Qb0OBbMcxiLDVwSo,Memoria Rota,Arcangel,rap,trap,5
 3fgcNEuhaTEF5HfOWzh3pV,Conteo - Remastered 2016,Don Omar,latin,reggaeton,0
-1553kU3XIclpbNAVzopQ2J,A Phone Call In Amsterdam,Valley,pop,indie poptimism,19
+1553kU3XIclpbNAVzopQ2J,A Phone Call In Amsterdam,Valley,pop,indie poptimism,20
 6COqcps4L8EcHsf3lloItY,Estrellita,J-King y Maximan,latin,latin pop,7
 64WGFpBr68nqhKHahymiyZ,Heaven Is Here,Influencers Worship,pop,dance pop,4
 2GRDDzw7TnGRawKSZPnKv2,West (feat. Daniel Caesar),River Tiber,r&b,neo soul,11
@@ -1753,16 +1753,16 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 3YqT6XhLAej3bRERl6ispS,"Bigger Life - Live @ Königsplatz München, 15.09.19",Michael Patrick Kelly,rock,permanent wave,3
 3EawCmFx3UyZTi5DhSe3Lv,Words To Say,WVLNGTH,edm,pop edm,2
 1w3XQHyd4stGaZmIlBU3cr,Alone,Of Virtue,rock,hard rock,7
-6sXFJCJ69nPCgQW100fY5f,Days Gone By,ANIMAL HACK,pop,dance pop,19
-0k6DnZMLoEUH8NGD5zh2SE,Ayo,Chris Brown,rap,southern hip hop,18
+6sXFJCJ69nPCgQW100fY5f,Days Gone By,ANIMAL HACK,pop,dance pop,20
+0k6DnZMLoEUH8NGD5zh2SE,Ayo,Chris Brown,rap,southern hip hop,19
 1rW6UUZRQWW34j4zCQDkfX,Bang Bang,Jessie J,pop,post-teen pop,2
-2sNhYJ2ggd9BadlTXU3Mah,The Dreamer (feat. Talib Kweli & Timan Family Choir),Anderson .Paak,r&b,urban contemporary,56
+2sNhYJ2ggd9BadlTXU3Mah,The Dreamer (feat. Talib Kweli & Timan Family Choir),Anderson .Paak,r&b,urban contemporary,18
 4cVHMHgmWgudD399ZdhQ3L,Let's Dance - 2002 Remaster,David Bowie,r&b,urban contemporary,12
 4bvuahcw0Xj29K92NKLms5,Fresh,Choice,rap,trap,13
 60CirPlTOEWOUBus7HxV3B,Radioactive,Kings of Leon,rock,permanent wave,4
-4SWHKerZ68wx0fmjtXwRRE,Drives,Sid Luscious and The Pants,pop,electropop,19
+4SWHKerZ68wx0fmjtXwRRE,Drives,Sid Luscious and The Pants,pop,electropop,20
 4XAxQKMOR9scxNT43lBGgL,My Way (ft. Alice Berg),Nicky Romero,pop,electropop,15
-3XEUVgaBwMQx5zMwS4cDO0,Mili Raahat,Raga,rap,hip hop,20
+3XEUVgaBwMQx5zMwS4cDO0,Mili Raahat,Raga,rap,hip hop,21
 68gzwxDCXwMWz4c0UU4sZG,Yo Soy Su Vida,Gloria Trevi,latin,latin pop,4
 5RcuACCOhgoc4ZH57AVCLA,Feel Like A Fool,Kali Uchis,r&b,neo soul,9
 2LGxHl5fWiCTjkRv9vIGUD,Hasta la Verdad,Javiera Mena,pop,electropop,9
@@ -1775,7 +1775,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7h9amwuFvQAqYZVaNHk6Gp,Muscle Memory,Natania,latin,tropical,15
 2pg2TiYo9Rb8KeB5JjP7jS,Sativa,Jhené Aiko,r&b,urban contemporary,5
 38m5cUBHsFhD9xsjvRNOKc,Halfway To Heaven,Panama Wedding,pop,indie poptimism,2
-4sfj0sS0eR6sq3qwCCmLNL,Coming Back,Closed Doors,latin,tropical,19
+4sfj0sS0eR6sq3qwCCmLNL,Coming Back,Closed Doors,latin,tropical,20
 1mHdnrcPMlhwFqMrsS9Kbx,Too Much Information - Laolu Remix (Edit),Dele Sosimi Afrobeat Orchestra,edm,progressive electro house,1
 3CmHSDblX5AQ1Li9QeHkvp,The Game Is Over,Rob Stepwart,edm,electro house,0
 0gbedKbKjiLj47RCTM94s5,Our Nation - Corey James Remix,Dada Life,edm,big room,4
@@ -1792,7 +1792,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7B63pF2NOplH4n9YzZ6Vph,We Zijn 1,Winne,rap,southern hip hop,5
 0Fc9QSMX6fgEBgDjUax7t7,Ruin My Life - Steve James Remix,Zara Larsson,pop,dance pop,14
 4A7E0sszYyJdFwCL9rXcC9,King Shaka,Sam Blans,latin,latin hip hop,1
-71MCTBfrjWOUJ23EkIf2fp,Forever One,MR.BLACK,edm,big room,19
+71MCTBfrjWOUJ23EkIf2fp,Forever One,MR.BLACK,edm,big room,20
 10pcZvQ4QTKeHRvTUAeHVD,Love Will Keep Us Together,Captain & Tennille,rock,classic rock,8
 3Y4XaiFXlCYBj16qf2fUn3,Electric Energy,R3SPAWN,edm,big room,1
 28fkptp3jDebDqBXAOjlG8,Amor De Feisbuk (Facebook),Danilo Parra,latin,latin pop,9
@@ -1811,21 +1811,21 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0B8B8cVRFIG1yznoQe7c9s,Setting Fires,The Chainsmokers,edm,pop edm,9
 0amRhMUb9wYrDOmSD938AQ,Tu Vida en la Mía,Marc Anthony,latin,tropical,9
 1SuznrYulmD8HMZrenI0VU,Broken,Lund,r&b,urban contemporary,17
-0It6VJoMAare1zdV2wxqZq,Undisclosed Desires,Muse,rock,permanent wave,18
+0It6VJoMAare1zdV2wxqZq,Undisclosed Desires,Muse,rock,permanent wave,19
 0PyTZ0SfwhOTyVqmOqbh6D,Captured (feat. Lucy Speakman),Galactus Jack,edm,progressive electro house,3
 7hiWfpJWJI2OK5YY6Balyb,Carried Away - Tiësto Remix,Passion Pit,edm,progressive electro house,17
 0LL3pUZ2iEL45h4rYZNhmS,Como Vos,LoNaranjaDeLaLuz,rock,hard rock,12
 4r8hRPbidDIoDPphxi78aY,I Got U,Duke Dumont,latin,tropical,4
 1lnXv40bCk2bsc07rmHt1i,Arcadia,Hardwell,edm,big room,4
-5tU9JM1v72X7oM808Am6Fq,Radar Love,Golden Earring,rock,hard rock,19
-1fVzpydMREur3ZJYTiDSgq,All I Got Is You,Deep Purple,rock,classic rock,19
+5tU9JM1v72X7oM808Am6Fq,Radar Love,Golden Earring,rock,hard rock,20
+1fVzpydMREur3ZJYTiDSgq,All I Got Is You,Deep Purple,rock,classic rock,20
 3C0nOe05EIt1390bVABLyN,On The Floor,Jennifer Lopez,pop,post-teen pop,14
 1emxi7e5EWFsJmwSKTuUDH,Honey Dove,Lee Fields & The Expressions,r&b,neo soul,6
 7hFFPcCgh0IAW2lQSm8qyg,Can We Dance,The Vamps,pop,post-teen pop,3
 0iWYUegJm3Ty16VEp69HLs,Honest - Tritonal Remix,The Chainsmokers,edm,pop edm,3
 4aYLAF6ckQ5ooGGGM7sWAa,The Unforgiven,Metallica,rock,hard rock,6
 310xF17abXDaKlq0gwv50l,Sundara,ODESZA,pop,indie poptimism,1
-3u9fHuAtjMY1RW2mZfO4Cf,Gangsta's Paradise (feat. L.V.),Coolio,r&b,hip pop,19
+3u9fHuAtjMY1RW2mZfO4Cf,Gangsta's Paradise (feat. L.V.),Coolio,r&b,hip pop,20
 4tZb7ogoZiUIuWHKxesaPG,Ven y Adorale,Mr. Don,latin,latin hip hop,9
 47Slg6LuqLaX0VodpSCvPt,Just the Way You Are,Bruno Mars,latin,latin hip hop,4
 07diX7vCl1aMtp75ebxLFA,Sex Me,H-Town,r&b,new jack swing,2
@@ -1851,7 +1851,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6eDw3SaYkrJQdU4OTUWNOf,The Buzz - Original Mix Edit,New World Sound,edm,electro house,1
 6oX9RuILbVIglevEhbg8iM,KARMA,Nimo,rap,hip hop,5
 2OWzR8QoH7KaLtiN65v32x,Hard To Say I'm Sorry,Az Yet,r&b,new jack swing,11
-38IWXVnGBxNtBoQwE51qs4,You're Simply the Best,Carl Wave,pop,electropop,57
+38IWXVnGBxNtBoQwE51qs4,You're Simply the Best,Carl Wave,pop,electropop,18
 2P91MQbaiQOfbiz9VqhqKQ,I Like Me Better,Lauv,pop,post-teen pop,0
 74O9npfj7FDvH0quYbBeQ3,On Our Own,Showtek,edm,progressive electro house,4
 4dSS4hwl81hvbfMsIogJGZ,Gotta Let Go,Hypanda,pop,dance pop,7
@@ -1866,7 +1866,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5STdMlrBf6pqWiNE7WqxSi,Many Men (Wish Death),50 Cent,rap,gangster rap,2
 5Apf3vHBoTfRBTRhrndVXO,Midnight Down Town,オメガトライブ,r&b,neo soul,8
 6zyZGBI0mUgGGjYzeNf04L,Unlove You (feat. Ne-Yo),Armin van Buuren,edm,big room,14
-3JLSv9wA8Y7e27yDVDWj3t,Badboy Sound,Diskord,edm,electro house,20
+3JLSv9wA8Y7e27yDVDWj3t,Badboy Sound,Diskord,edm,electro house,21
 4cRtsgJHnz4UaUnHGfDrxB,savacu,Wun Two,rap,hip hop,16
 0lTckeFgXaqfQRuQlRyNNP,Longing,Axian,rap,hip hop,16
 34ZngZgo8xicbt1EE8Ob8Z,Porno,Rich Music LTD,latin,reggaeton,13
@@ -1907,7 +1907,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0J67GkSvZEB43wKHX0isby,Boomerang,Lalo Ebratt,latin,reggaeton,9
 5y4761pjcksXs1hNsCmc4n,Sunshine Of Your Love,Cream,rock,album rock,8
 2XifeT4RLQS1HaqdgiXzd7,Walk Away,Tony Junior,edm,big room,14
-4cuHB56Vlh6dHycYLSzowC,ESTAR BIEN,ZOE Worship,latin,latin hip hop,18
+4cuHB56Vlh6dHycYLSzowC,ESTAR BIEN,ZOE Worship,latin,latin hip hop,19
 0blBnxZjYFjP1DsyAuBo1O,Rxdical Forever,Anonymuz,rap,gangster rap,5
 1QeWiDiPXHfRd2zbHgK5GR,Bughuul,Unaverage Gang,rap,gangster rap,13
 0TpWjIOuNMnpuRjriPbGiF,Dreamer's Ball - Remastered 2011,Queen,rock,album rock,8
@@ -1918,9 +1918,9 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7soA3JDXGprclB4x98xp2X,Stuck,The Aces,pop,indie poptimism,14
 4aebBr4JAihzJQR0CiIZJv,Hello,Adele,pop,electropop,6
 2ueKL2MWoyfg1FnBpHOfbH,You And I - Deadmau5 Remix,Medina,edm,progressive electro house,0
-6JLcz9UGiVxAmEZXlCucn5,Wobble,V.I.C.,latin,latin hip hop,58
-4qSsjDGXplb6422X2INvFW,Say Amen (Saturday Night),Panic! At The Disco,pop,post-teen pop,59
-0V9B1YARzvYkmnS3U5RuQk,Blacky Joe,P.R.O.,rock,classic rock,19
+6JLcz9UGiVxAmEZXlCucn5,Wobble,V.I.C.,latin,latin hip hop,18
+4qSsjDGXplb6422X2INvFW,Say Amen (Saturday Night),Panic! At The Disco,pop,post-teen pop,18
+0V9B1YARzvYkmnS3U5RuQk,Blacky Joe,P.R.O.,rock,classic rock,20
 0qYTZCo5Bwh1nsUFGZP3zn,Felices los 4,Maluma,latin,latin hip hop,3
 0W5M10Od3wY9GnS3MVa8x7,Auditorium,Mos Def,rap,gangster rap,13
 1kg8WVYDnes58GOJgwQVFR,Os Clínicos,MC Cabelinho,rap,trap,13
@@ -1982,13 +1982,13 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6xrov7bSdx0KxLdztHEstZ,Me Quedaré Contigo,Pitbull,latin,latin hip hop,7
 59vcfBSy2Qa9Ytg1NdG9uo,Unaware,Allen Stone,r&b,neo soul,12
 1oT20g6f8rvymheUIdFr19,Pride and Joy,Stevie Ray Vaughan,rock,classic rock,12
-59WgopKOlHZ5Bh3RDPMspq,Somebody That I Used To Know - 4FRNT Remix,Gotye,edm,pop edm,18
+59WgopKOlHZ5Bh3RDPMspq,Somebody That I Used To Know - 4FRNT Remix,Gotye,edm,pop edm,19
 2iyt4kiacKRcY93YbdnPCQ,Into the Setting Sun,Liam Davison,rock,album rock,11
 3hliI7ammMC4VmlphaL4TH,Long Long Time,Jelly Roll,rap,southern hip hop,6
 7LdaPYlRo4pq6CBt44To2H,Bouncin' Back (Bumpin' Me Against the Wall) (feat. Pharrell Williams) - Extended Version,Mystikal,rap,southern hip hop,0
 0lOe1dR2TNkJMCjIcRuw6T,Westside Story,The Game,rap,southern hip hop,0
 0SQ8yalm13UIJuebuZkQlH,Wild Wild West (feat. Gunna),Offset,r&b,urban contemporary,0
-2KH16WveTQWT6KOG9Rg6e2,Eye of the Tiger,Survivor,rock,classic rock,18
+2KH16WveTQWT6KOG9Rg6e2,Eye of the Tiger,Survivor,rock,classic rock,19
 4ocmVnBOmRFzigZrIFpEfQ,Fill Into Me,Anju,pop,indie poptimism,11
 4Q1grs5HY4n8uDIdoqYHCl,Fool's Gold,Jill Scott,r&b,neo soul,15
 4Sdp10fc5XgHxL1VaiMVYN,Inside Out - DubVision Remix,The Chainsmokers,edm,pop edm,3
@@ -1999,7 +1999,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1ZH8NFVtXb6K6zOsAnlyOF,Story Of A Lonely Guy,blink-182,pop,post-teen pop,3
 0t5eevrq8rZOIvXDkVwN2i,Smoke,Toby Green,edm,electro house,1
 5nYZAg64b6sEpukTSuuSUZ,Daffodil Lament,The Cranberries,rock,album rock,11
-4MIPNDbxVPWdLwH6A4nsiY,There's Still A Light In The House,Valley,pop,indie poptimism,19
+4MIPNDbxVPWdLwH6A4nsiY,There's Still A Light In The House,Valley,pop,indie poptimism,20
 421u5fmNyPTDlNLVexADzR,Tonight,MOTi,edm,progressive electro house,4
 2wRkBumdItthjYP9XknImg,Está Rico,Marc Anthony,latin,latin pop,0
 2APxijdVoN8AIrS1AuCMAT,Dirty South,Upchurch,rap,southern hip hop,6
@@ -2020,10 +2020,10 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1lL1jDnZTH60djVb6vKIQj,Please Mr. Please,Olivia Newton-John,rock,album rock,6
 7uRcUUmZpU4YVZFNVZnyXd,Soldier of Fortune,Deep Purple,rock,album rock,11
 3O02na9eg60QnVMTvBLml5,Rockin' with the Best,KRU172,rap,hip hop,0
-2foOeJLKSvepjHEkb4NR8N,Think About The Way,Ice Mc,pop,dance pop,18
+2foOeJLKSvepjHEkb4NR8N,Think About The Way,Ice Mc,pop,dance pop,19
 5sH7vJ3shCpWGpsHMjwkfN,Chernobyl,Unaverage Gang,rap,gangster rap,1
 3Ye4lLxSc4Sbnqc8mCxAqS,"Get Your Grind On (feat. Big Pun, Fat Joe & Freeway)",The Notorious B.I.G.,rap,gangster rap,13
-0q7oMII7kWTj1ZSX6GT6LU,Crawl Outta Love,ILLENIUM,edm,pop edm,19
+0q7oMII7kWTj1ZSX6GT6LU,Crawl Outta Love,ILLENIUM,edm,pop edm,20
 4UTdS9XCIesvyWqof7PBKd,Foda-Se a Ex,MC Cabelinho,rap,trap,8
 0sSVf7esNGPkEeCQ3Dhiv0,Happy Relationship,Troop,r&b,new jack swing,8
 2B9aYvlGefTIgKLhM6ia8t,Victory (feat. The Notorious B.I.G. & Busta Rhymes),Diddy,rap,gangster rap,13
@@ -2032,7 +2032,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 34FrYXSm9WiGCn7mT1lVuE,BeBe,Stepz,rap,hip hop,0
 7ucZwIC4XrQZf8L1yqCOGD,Fly,Prznt,rap,gangster rap,11
 5Uj0VnayJKOuP9GmmDPNOx,Untz Untz,Dimitri Vegas & Like Mike,edm,progressive electro house,1
-3kQ4N6OIC6hhFsVjn9ISR1,Ballroom Blitz,Sweet,rock,hard rock,19
+3kQ4N6OIC6hhFsVjn9ISR1,Ballroom Blitz,Sweet,rock,hard rock,20
 5cduio5YcoomK018qKCtsK,Shout At The Devil - International,Mötley Crüe,rock,hard rock,7
 6EUzZEmeWh8U2074VRu1mp,Change The World (feat. Hollyn) [David Thulin Remix],Derek Minor,edm,progressive electro house,3
 3F2We6fYbrFOsmPrJrFUE6,Uhh Ahh,Boyz II Men,r&b,new jack swing,5
@@ -2041,7 +2041,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 79GsUxLyzxgnN4I1E11dtO,Make Me Feel,Janelle Monáe,pop,electropop,5
 5w0jXRvylCbWxFrJx2H1Fl,Do You Call My Name,Ra,rock,hard rock,7
 0YPXkQthLWrhNGoKTbwCJ8,(I Just) Died In Your Arms,Cutting Crew,pop,post-teen pop,12
-3gicyfiEVMGONgzygpWjNT,Grip,Seeb,pop,post-teen pop,60
+3gicyfiEVMGONgzygpWjNT,Grip,Seeb,pop,post-teen pop,18
 1OxcIUqVmVYxT6427tbhDW,Fly Away,Lenny Kravitz,rock,hard rock,3
 4R9BnU4RNkGDgjUorQKJ2k,Electra,Alizzmatic,edm,electro house,1
 2u23s4M0ATWN9rAuJBt0sT,PIA,Frenna,latin,latin hip hop,0
@@ -2052,7 +2052,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 1bFu9dB0hOkrAWcHbbMhqR,Desde Que No Estás,Fonseca,latin,latin pop,2
 0RJJfHHtI0cSUyCzNUdBEX,Idyll,Amarok,rock,album rock,16
 1lEtudJvZNiibWzXc5m4mh,We Got That Cool (feat. Afrojack & Icona Pop) - Robert Falcon & Jordan Jay Remix,Yves V,edm,progressive electro house,14
-0nyrltZrQGAJMBZc1bYvuQ,Get Up Offa That Thing,James Brown,r&b,urban contemporary,20
+0nyrltZrQGAJMBZc1bYvuQ,Get Up Offa That Thing,James Brown,r&b,urban contemporary,21
 4CstQ0SUkl0YkoeZkIZlIx,100 Miles and Running (ft. Wale & John Lindahl),Logic,rap,hip hop,0
 1IAzD1muglOxOcPbUHs70R,Whatever You Like,T.I.,rap,hip hop,5
 6uBkcZ5xhb6mmakqu4afOV,Get Dirty,Brooke Evers,edm,electro house,5
@@ -2083,13 +2083,13 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6JDDlMJEiDiDPOeotCWUG8,Ahora que tú no me ves,Alex Ubago,latin,latin pop,15
 15zUfY9L1p7bN9JsgaTAP0,Strife,Trivium,rock,hard rock,3
 73TU1voolT9RHWGLOHyM0J,Titanium (feat. Sia) - Alesso Remix,David Guetta,edm,pop edm,1
-6QDbGdbJ57Mtkflsg42WV5,Hot for Teacher - 2015 Remaster,Van Halen,rock,classic rock,26
+6QDbGdbJ57Mtkflsg42WV5,Hot for Teacher - 2015 Remaster,Van Halen,rock,classic rock,18
 1HR4WnFOfmKR0Xk5bT3vGM,Should’ve Been Us - Lost Kings Remix,Tori Kelly,edm,pop edm,9
 6RyaV7owmVU6fzEPE17sF1,Que Tire Pa Lante,Daddy Yankee,latin,latin pop,7
 2V45e15vjLDG8FmQFaI6bf,Midnight,EADWINE,edm,big room,17
 36Z5wae28KlrJ4wL3KuGOe,Recognise,Lost Frequencies,pop,dance pop,15
 2kjdTPSRPS9mVfRlaenjsf,Mi Ex,Ñejo,latin,reggaeton,2
-7eBqSVxrzQZtK2mmgRG6lC,Murder On My Mind,YNW Melly,rap,gangster rap,18
+7eBqSVxrzQZtK2mmgRG6lC,Murder On My Mind,YNW Melly,rap,gangster rap,19
 1lCfZOuD64LR9J1woSivou,Dark Side - Shew Remix,Phoebe Ryan,edm,pop edm,3
 0kdVIAjTAkAFo7dYdciDU1,Crowd Control - Radio Edit,Dimitri Vegas & Like Mike,edm,electro house,1
 5EnCFISDzoIMWMaicJxxX9,Lovin' So Hard,Becky G,pop,post-teen pop,7
@@ -2111,7 +2111,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 4DXjfzDxkhD5eYGk03LoA6,Keep On Lovin',Cat Dealers,edm,electro house,4
 5YE9oK9hsP24Qvu31CqV2J,Open Your Eyes,DTU,latin,latin hip hop,12
 5ZmsMLLzdWDsEM5PPjvtw9,Desde,Portavoz,latin,latin hip hop,0
-1vMPOXedoeZCtHzBB2Vart,We Won't Leave You,Steve Void,edm,pop edm,19
+1vMPOXedoeZCtHzBB2Vart,We Won't Leave You,Steve Void,edm,pop edm,20
 4sh506lJZac1T4o4NqtIuS,Like I Love You,Lost Frequencies,pop,dance pop,5
 353Zbiq1nYrsuYdUQ7RrxU,Another Day,Holl & Rush,edm,electro house,14
 59CsbfwLNCAUGbBQV3Tki4,I Want It All - Remastered 2011,Queen,rock,classic rock,7
@@ -2120,7 +2120,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 57TxIrsbEN2xlRvkjYzUeD,In The Morning,Kharfi,latin,tropical,9
 6BIcjFZIVDZxNAcofRFPx4,So Gone,Monica,r&b,urban contemporary,5
 2kZQOcg3c838TB1C90pvc8,Vida de Ghetto,KLOEF TJR,rap,gangster rap,3
-2CbgPrMwa0UWUdppsOIoTR,Boogie Down Bronx,Man Parrish,latin,latin hip hop,27
+2CbgPrMwa0UWUdppsOIoTR,Boogie Down Bronx,Man Parrish,latin,latin hip hop,18
 28FGV3ORH14MYORd7s5dlU,Not Alike (feat. Royce Da 5'9),Eminem,rap,hip hop,2
 5YjxMnQx0pEdgkzwDyeXGQ,Nothing Matters,Christian Gregory,r&b,neo soul,2
 7oBW80497A8axagr4aC9U6,Finer Things,Polo G,r&b,urban contemporary,11
@@ -2141,7 +2141,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2tBtdRjNw2YYIEzj6VtQhq,Boy Oh Boy,Diplo,edm,electro house,1
 6s79kBwD44fMpRl2F7o9pE,"Hold Me, Thrill Me, Kiss Me",She & Him,r&b,neo soul,8
 20fAoPjfYltmd3K3bO7gbt,Stick Talk,Future,rap,gangster rap,2
-3UDmHZcBTQp8Iu8droNtUl,Revolution - Remastered 2009,The Beatles,rock,album rock,61
+3UDmHZcBTQp8Iu8droNtUl,Revolution - Remastered 2009,The Beatles,rock,album rock,18
 2LSt534Q45ncwgyd2sh2kK,YSL,Be Vis,rap,trap,10
 2FWbj6BQVuBwIYuQMdiQvQ,Bitter Sweet Symphony - Steve 80 Remix Edit,Nicky Starr,edm,big room,3
 3l9eg9RtisizG12a1D6nZl,Pretty Pimpin,Kurt Vile,pop,dance pop,1
@@ -2154,7 +2154,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7oeidbRS7GmtiTHY99I7uA,Thursday,Lostboycrow,pop,indie poptimism,5
 1PUwqWUz1Zz345y1s9YRv1,Shakin',Eddie Money,rock,classic rock,12
 42C5Bbb4dHwS5OFMvtGkG2,Un Veneno,C. Tangana,r&b,urban contemporary,0
-7LvtI01zEZI0AcKAvPIIUz,Dope's Gotta Hold On Me (feat. Ese Rich Roc),Spanish F.L.Y.,latin,latin hip hop,62
+7LvtI01zEZI0AcKAvPIIUz,Dope's Gotta Hold On Me (feat. Ese Rich Roc),Spanish F.L.Y.,latin,latin hip hop,18
 2vDfGmj1miRaaTD25N31bR,Tennessee Dreamin,Upchurch,rap,southern hip hop,5
 7G2Ax4k5WN0fGlQZQKWXwr,Get Away (feat. Rama Duke),Breathe Carolina,edm,electro house,3
 7ppPVLsLNfHDneQnzZmUFJ,Revolusion,Elliphant,edm,big room,2
@@ -2194,7 +2194,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0T5MzYymxrAHLn5DngipCV,Colgando en tus manos (con Marta Sánchez),Carlos Baute,latin,latin pop,8
 22wcpWIq8EUqcFoF6wD0gg,Accetto Miracoli,Tiziano Ferro,r&b,hip pop,8
 4x67awdGDlWB3eIpQdkzqE,CAPI DELLA TRAP (feat. Guè Pequeno),FSK SATELLITE,rap,trap,0
-56yBx8FsSMusloE6IiaLDR,Megalodon - Original Mix Edit,KSHMR,edm,big room,63
+56yBx8FsSMusloE6IiaLDR,Megalodon - Original Mix Edit,KSHMR,edm,big room,18
 13zjOXnLizxUVYpCuELDN6,Moonlight Shadow - The Cleric Remix,Micast,edm,big room,10
 2V37zhzoUGd0cUbK9v4bIi,Go Natalie,Father MC,r&b,new jack swing,15
 1CnRd0ZgMCb9GL72Clwwkj,Picture,KAY JAM,rock,hard rock,6
@@ -2232,14 +2232,14 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2HIoOBaKYMTOKNjmo8Nga8,The Fall,Bryce Vine,pop,indie poptimism,5
 3mRBSk7h2Vr0D0yott8VhC,Shattered Amethyst,$uicideBoy$,rap,gangster rap,5
 0atfY1ew83Ql9nNnJiD2t5,Bonita,J Balvin,latin,reggaeton,3
-6wSIhcotMYMwAwcO21uZCl,Liar - Remastered 2011,Queen,rock,album rock,19
+6wSIhcotMYMwAwcO21uZCl,Liar - Remastered 2011,Queen,rock,album rock,20
 418jgbEz7ltzIyR4EL00U2,Honey,Erykah Badu,r&b,neo soul,13
 5KmwE6KlFaQn4Une3LTrhs,Gemini Feed,BANKS,pop,indie poptimism,15
 28Wu2b54s7TPn0o8xSteeQ,Kill Em With Kindness - Felix Cartal Remix,Selena Gomez,edm,pop edm,14
 46gjYTEK7W8ZTABcglGP2f,Jumpman,Drake,rap,southern hip hop,5
 6lheVNyIjiezy9IgLfWqq6,A Million Lights - feat. Zoë Badwi [Original],Grant Smillie,edm,progressive electro house,6
 0NknHNafFWgMRaVplKqLu8,The Genesis of the Omega,Sean Price,rap,southern hip hop,5
-1JkhKUXAoNivi87ipmV3rp,Best of Me,Anthony Hamilton,r&b,neo soul,18
+1JkhKUXAoNivi87ipmV3rp,Best of Me,Anthony Hamilton,r&b,neo soul,19
 6ANCLKKUMPt0vfRdYQAqcd,Walking On The Edge,Scorpions,rock,hard rock,7
 2iGzob9G60CTwriOyUvhK3,Rude Vybez,Merdan D,latin,latin hip hop,1
 1hwJKpe0BPUsq6UUrwBWTw,Boulevard of Broken Dreams,Green Day,rock,album rock,4
@@ -2253,7 +2253,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 41th2RVnBYzhP4EQse7jAC,Neutron Dance,The Pointer Sisters,rock,album rock,12
 1RkOJtrrYNeF5DLVtx0CG4,Kobe,Chief Keef,rap,southern hip hop,5
 14KtEyr1OCJnaYzWIpRHSA,Raise Those Hands,R3HAB,edm,electro house,1
-0trjvNuATk3tEwIpXRr16m,"Broken Homes (feat. Nafe Smallz, M Huncho & Gunna)",The Plug,r&b,urban contemporary,18
+0trjvNuATk3tEwIpXRr16m,"Broken Homes (feat. Nafe Smallz, M Huncho & Gunna)",The Plug,r&b,urban contemporary,19
 0LN4wlhICj5qBXKaM960jQ,No Regular - Original Mix,TST,edm,electro house,1
 4eELDIukufoLWObmVdsnnR,It Was Always You,Michael Anthony,latin,latin hip hop,12
 5vsw7geyJhGKGHPDyEFXcJ,Boss,La Zowi,rap,trap,17
@@ -2262,7 +2262,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6kK9Z4lWFzxeINjzcr90Nr,"Me, Myself & I - Viceroy Remix",G-Eazy,pop,electropop,5
 6NMtzpDQBTOfJwMzgMX0zl,SKELETONS,Travis Scott,r&b,hip pop,3
 4yb5Z9dwnKhO9gC0AZQYDe,Boomshakalaka,Dimitri Vegas & Like Mike,latin,latin pop,7
-3seflYvRN3gmh50Iih5yMd,U Know What's Up,Donell Jones,r&b,new jack swing,18
+3seflYvRN3gmh50Iih5yMd,U Know What's Up,Donell Jones,r&b,new jack swing,19
 4C8qZRxrteBY9F8r2oZrV3,You're All I Need,White Lion,rock,hard rock,6
 63USmok1OioBzKuWGW9wAg,Nunca Es Suficiente,Los Angeles Azules,latin,latin pop,0
 6p8uFTidsF68EHK5p753gU,Maaya,Achtabahn,latin,tropical,16
@@ -2277,13 +2277,13 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5h2jt8xsUhW06rFv9HvY7N,"Through the Eyes of Love (Theme from the Motion Picture ""Ice Castles"")",Melissa Manchester,r&b,urban contemporary,11
 1ADAOmHYyKwwBbXYINniwa,The Boxer,Simon & Garfunkel,rock,permanent wave,12
 4G2WtXPgkDl0dnwzoBbBSj,4:20 PM,Bluedoom,latin,tropical,16
-6XxSMvynG2H9yYpvErIFvf,Artemis,Shadw,edm,big room,64
+6XxSMvynG2H9yYpvErIFvf,Artemis,Shadw,edm,big room,18
 5TR2ewQtnmctoiwBoPTCuM,Breath,Lucho,edm,electro house,17
 7aS6cyqiIzITFwyiOhcepj,Boom,Snoop Dogg,rap,gangster rap,2
 1k1CJlU1eAEpAbNK0TVeKD,Que Mas Pues - Remix,Sech,latin,reggaeton,0
 1HPzBInBPVJfSUDNLsTGGn,Junto Al Amanecer,J Alvarez,latin,reggaeton,2
 58q2HKrzhC3ozto2nDdN4z,I Like It,Cardi B,latin,reggaeton,5
-4igIYHF3B5VBxEafHauVo3,Fat Bottomed Girls - Remastered 2011,Queen,rock,classic rock,19
+4igIYHF3B5VBxEafHauVo3,Fat Bottomed Girls - Remastered 2011,Queen,rock,classic rock,20
 38PH0BX4W8T15k3ITRMmQM,Bandolero,Jamaika,rap,hip hop,0
 17G9G5tBsdzmKmoHIh00sX,Me Gusta - Remix,Natti Natasha,latin,latin pop,7
 6IMEaU2ZqaFP3DK4qr2Ial,See The End - Nora En Pure Remix,Above & Beyond,edm,progressive electro house,4
@@ -2323,7 +2323,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5VHkkdAWbO8QKMKHnFNotP,Bang - Tiësto Bootleg Radio Edit,3LAU,edm,electro house,3
 3Oa8vnNXStoOHLbJwwMEDP,Lips Like Sugar,Echo & the Bunnymen,rock,permanent wave,3
 5sC9NS6j4aLaFN26zCHXHe,Hortelã,JayA Luuck,rap,trap,2
-2mNr0dLMmLfkkQq4OjNQmX,Lost 蛇,October Ends,rock,hard rock,19
+2mNr0dLMmLfkkQq4OjNQmX,Lost 蛇,October Ends,rock,hard rock,20
 4dVJyyeCPEONr44NIrXvie,The Jam,Logic,rap,hip hop,2
 7yMhyRmQGv6mSD6SkfhPeF,The Let Out,Jidenna,rap,southern hip hop,2
 4LIu4EcvRwvvtHJSgwVagi,House Party,Anja Kotar,edm,pop edm,17
@@ -2337,7 +2337,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5bAkVFcWMvxfgJ03rBn38s,Land Down Under,Chachi,latin,tropical,3
 3v0ylYF51SKkgAi4PrfKTq,I'm So Sick,Flyleaf,rock,hard rock,4
 4RDKdzgdnlBcpJ1SJoXbG8,Butterfly,Weezer,rock,permanent wave,11
-64BxhMTsd59rugHkQw6I6O,Khamsa Ba2a,Oka,latin,latin pop,65
+64BxhMTsd59rugHkQw6I6O,Khamsa Ba2a,Oka,latin,latin pop,18
 5jlLBqK31dOqXECKn3jlMX,Sextasy,Swae Lee,r&b,urban contemporary,17
 6aiap0DxIpyscSAIaPp9kk,Just Another Thing (feat. Crucifix),The Lacs,rap,southern hip hop,15
 4Ew97RRUndYLVMHvgJxIaU,Crawl,TENDER,pop,indie poptimism,2
@@ -2346,7 +2346,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 04XMj0lRdOA0tROaeIgRck,Velcro Shoes,Chameleonize,r&b,neo soul,1
 3WVhkjB7Y4xFruqoCAajBb,Sue Me,Sabrina Carpenter,pop,post-teen pop,2
 1knDG6hRiyjs3d7tG4GJ2Z,The Code,The Game,rap,hip hop,0
-6GMeUoXO7Xm9q0U1OziRjq,Mayday Mayday,Bonez MC,rap,gangster rap,28
+6GMeUoXO7Xm9q0U1OziRjq,Mayday Mayday,Bonez MC,rap,gangster rap,18
 0rOAtBvCSsHDWxMlev6Bil,My Gang,Chester Nebro,rap,gangster rap,14
 4eCE7kaSrhsyTNkiZw2KKY,Merry Christmas Baby - Remastered 2006,Lou Rawls,r&b,neo soul,8
 4R7kumtHnf5SsKyPYrVO5r,Autumn Sweater,Yo La Tengo,rock,permanent wave,1
@@ -2358,7 +2358,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7M9w4C8WenlvWfNRAulZOX,Narcotic,Younotus,latin,tropical,15
 3YQ96qkxiEwTLwgu2Izcmq,Kamikaze,WALK THE MOON,pop,indie poptimism,7
 63xBnyUVKIupzjHno4wFs3,Into The Great Wide Open,Tom Petty and the Heartbreakers,rock,permanent wave,6
-4Kt9ktbH1rLPGSfc8YXpfr,Counterlight,1986 Omega Tribe,r&b,neo soul,66
+4Kt9ktbH1rLPGSfc8YXpfr,Counterlight,1986 Omega Tribe,r&b,neo soul,18
 1y6e9wIOb6FBwH13erkDwO,Cereal Killer,Geto Boys,rap,southern hip hop,0
 4vxsJyTGsAxnXWDuYseeQP,Life Time Warranty,Cyberbully Mom Club,pop,indie poptimism,16
 6piAUJJQFD8oHDUr0b7l7q,VALENTINO,24kGoldn,r&b,urban contemporary,2
@@ -2366,11 +2366,11 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2Hw578ePKAt2ilvQWWOxo8,LO'REAL,TUZZA Globale,rap,trap,0
 5Okf7KBikV8we3uqCMFjiL,Doctor Doctor - 2007 Remaster,UFO,rock,album rock,3
 3EJflwzyWYd9PIz6g8L97V,ILYSB,LANY,pop,indie poptimism,8
-6BdgtqiV3oXNqBikezwdvC,Over,Drake,rap,hip hop,19
-1A35w9OSTTVXw3c6tj6AiV,Swagga Like Us - T.I. and Jay-Z feat. Kanye West and Lil' Wayne,T.I.,rap,gangster rap,19
+6BdgtqiV3oXNqBikezwdvC,Over,Drake,rap,hip hop,20
+1A35w9OSTTVXw3c6tj6AiV,Swagga Like Us - T.I. and Jay-Z feat. Kanye West and Lil' Wayne,T.I.,rap,gangster rap,20
 0JWeXAsgB7Bz9I87hmGpB9,Hey Baby (feat. Debs's Daughter),Dimitri Vegas & Like Mike,edm,pop edm,3
 7aJMDBKnBkU4CTGqnMQpuz,Real Life - Ossian Remix,Mako,pop,indie poptimism,7
-7sXhrKHe8DyTzxDSAGq9UW,3-2-1 Pump,Redhead Kingpin,r&b,new jack swing,67
+7sXhrKHe8DyTzxDSAGq9UW,3-2-1 Pump,Redhead Kingpin,r&b,new jack swing,18
 4ATRPKNLcoyVNRoYo7QaSG,Crazy,Betty Moon,latin,latin pop,14
 38TlYe1miTAL6r1FyJj7PS,I Wanna Know - Alesso & Deniz Koyu Remix,Alesso,pop,electropop,14
 0TMGV2zMZXOILVtQLtkI3G,What Am I,Why Don't We,r&b,hip pop,4
@@ -2383,7 +2383,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2SAhbZ5QqI5Tof5DeBjGyF,Hold On We're Going Home,ASTR,pop,indie poptimism,6
 3AGOgQzp0YcPH41u9p7dOp,Glad You Came,The Wanted,latin,latin hip hop,4
 5p1o6C1wzfFUlfAUcqq8Gl,Building Chemistry,Cody Francis,pop,indie poptimism,6
-1K86gziny1mnNIisKBqzhH,who is he,Auxxk,rap,gangster rap,19
+1K86gziny1mnNIisKBqzhH,who is he,Auxxk,rap,gangster rap,20
 6PX2GtCt8YJzOQ4ulJM41k,Guarda Come Flexo 2,MamboLosco,rap,trap,17
 4xL5ytWp07oOvYRtcN4ehe,Southside,Lil Keke,rap,southern hip hop,2
 4ck5sxsVVOxOhqgaKf6RId,Corrupted by Design,Perturbator,pop,electropop,1
@@ -2393,7 +2393,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 6GXe7h7e3VTbRp8sQ7GLv6,Can't Wait,Jill Scott,r&b,neo soul,6
 6tBD4yjOf9P8rWwUlXdJFm,Have You Ever,Brandy,r&b,new jack swing,5
 4KiXDE5NqGi5v4vh2Wpfuh,Geminiana,DAY,latin,tropical,10
-7MiZjKawmXTsTNePyTfPyL,Devil Eyes,Hippie Sabotage,pop,electropop,22
+7MiZjKawmXTsTNePyTfPyL,Devil Eyes,Hippie Sabotage,pop,electropop,18
 1GbISZGgBfYuiM48ows4PU,カナディアン・ララバイ,Junko Ohashi,r&b,neo soul,12
 1b7W82wt7cFgOQQ5XVKKoN,She Hates Me,Puddle Of Mudd,rock,permanent wave,3
 60VcYHxoyOdZyFb1EaKJdN,Up On Cripple Creek - Remastered 2000,The Band,rock,album rock,2
@@ -2410,7 +2410,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2zcPV7NeGyhSZJK0WjETx7,Karma,Years & Years,pop,indie poptimism,15
 3fIBfeXyOYgGUumsk1Kjno,No Lo Pienses - Remix,Ñejo,latin,reggaeton,3
 1oew3nFNY3vMacJAsvry0S,Me And My Broken Heart,Rixton,pop,post-teen pop,2
-59YF8QFkS4I8B0kC7A6kM6,Lucid Dreams,October Ends,rock,hard rock,19
+59YF8QFkS4I8B0kC7A6kM6,Lucid Dreams,October Ends,rock,hard rock,20
 54b8qPFqYqIndfdxiLApea,Alone,Heart,rock,album rock,11
 0TBuySbBzGo4Jgc410MvJp,Who Want It,David Banner,rap,southern hip hop,2
 6hxe6A5BT0YnnZsVR5OPN4,Thirsty,Geoffroy,pop,indie poptimism,8
@@ -2421,7 +2421,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 66isKwQejW39JXw62gmu8T,F.U.D.,Alizzmatic,edm,electro house,1
 6p6TjiJHc1kJQt5dXzkdrs,"I Don't Dance - From ""High School Musical 2""/Soundtrack Version",CHAD,pop,post-teen pop,7
 5nJaS3PEpyPfaWiLxIGtRX,Virtual Diva,Don Omar,latin,reggaeton,13
-5mBGcpiLu25ERBiUb8RTBI,Quarter-Life Crisis,Judah & the Lion,pop,indie poptimism,19
+5mBGcpiLu25ERBiUb8RTBI,Quarter-Life Crisis,Judah & the Lion,pop,indie poptimism,20
 1cWD3SRnt48gFWzqTC3pWM,Disappear Here,Bad Suns,rock,permanent wave,4
 4JhYM5LvNi0eyf6ah826Dk,The Perch - 101 v2,Oddisee,r&b,hip pop,9
 44WZ7uXkOKHqzlpLtI6aXK,Higher Place - Bassjackers Remix,Dimitri Vegas & Like Mike,edm,progressive electro house,2
@@ -2439,7 +2439,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 2jQeX1fMZo5z82w3BviN5x,La Boda,Aventura,latin,reggaeton,13
 5lCuGJZNJH7x9vfwBGv5VB,Break up,Taichi Mukai,pop,dance pop,5
 2CvJWExr9lCM9XZwtIVgh3,Funk You,Tujamo,edm,progressive electro house,1
-3juYl7RDkfwMGX5a17ach5,"B.U.H.O (feat. Duki, Klave)",Midel,rap,trap,18
+3juYl7RDkfwMGX5a17ach5,"B.U.H.O (feat. Duki, Klave)",Midel,rap,trap,19
 54cWVWqgyFukgDKQYmaKM3,Stupify,Disturbed,rock,hard rock,7
 79VUYSlW3L7vPNLbQCjBoM,Wicked Game,Kendra Morris,r&b,neo soul,6
 3FzdllHrMtoo9EMz9bhaMh,Running To You,Deitrick Haddon,r&b,urban contemporary,3
@@ -2460,7 +2460,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 0nNxFQDvrQdYZhqSpEwzlY,Clean the House,Fat Freddy's Drop,r&b,neo soul,1
 2rl644SDyLDBBKhUPSFucq,Warrior,Oriel Poole,pop,indie poptimism,15
 5BqvGsg4foTngD67rNlay1,"Class-Sikh Maut, Vol. II",Prabh Deep,rap,hip hop,2
-7pAFUKEZLgROw7CBtl9spL,It's Automatic,Freestyle,latin,latin hip hop,18
+7pAFUKEZLgROw7CBtl9spL,It's Automatic,Freestyle,latin,latin hip hop,19
 6dp3XPQJuC7qP7TaEFVgL5,Try Again,Aaliyah,r&b,new jack swing,0
 2DIKqQGSPFxCYIuovX2FYQ,Snake Charmer - 1930 Version,Parov Stelar,edm,electro house,0
 3VGC6YgNzDNztxmo5osBAX,Constantly 'N Danger,C-Murder,rap,southern hip hop,2
@@ -2471,7 +2471,7 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 5qFeMRz4TvetPmzjre9Dq7,No Es Justo,J Balvin,latin,reggaeton,7
 3eB9M6owEHwk4nNrZRNUwd,Mi Persona Favorita,Alejandro Sanz,latin,latin pop,10
 5sv9s4Ru1FbFv8BnNr3vww,Ratchet,DJ White Shadow,pop,post-teen pop,1
-1vNoA9F5ASnlBISFekDmg3,Zombie,Bad Wolves,rock,hard rock,19
+1vNoA9F5ASnlBISFekDmg3,Zombie,Bad Wolves,rock,hard rock,20
 2ZSCy3P1QzpJySCWA6NRIU,I Was Made For Lovin' You,KISS,rock,classic rock,9
 1i3zEm2BKa6N2aCtPx8br3,Alive,henrikz,pop,dance pop,3
 4XMRt4xFqLzGs4wDKkSSeu,Give Me Love (Give Me Peace On Earth),George Harrison,rock,permanent wave,12
@@ -2497,5 +2497,5 @@ track_id,track_name,track_artist,playlist_genre,playlist_subgenre,community
 7tUXZgLbOCvRJ9FBlairoU,Venom,Ghostemane,rap,gangster rap,13
 037yW9RzsLze4OmBYmcH4G,Save My Night - BlasterJaxx Remix,Armin van Buuren,edm,electro house,1
 12REd1n8PeiHHWOh066tpr,Never Be Like You,Flume,rap,trap,10
-7AyMywuWMMDyfZVArAnQ4E,Can't Stop,Vox Eagle,latin,latin pop,19
+7AyMywuWMMDyfZVArAnQ4E,Can't Stop,Vox Eagle,latin,latin pop,20
 5w00Xed2Okc8qZ9s5zOhbe,Latency,Martin Garrix,edm,electro house,3

@@ -14,6 +14,8 @@ connected component only.
 import networkx as nx
 import numpy as np
 import matplotlib.pyplot as plt
+import powerlaw
+import pandas as pd
 
 FIGURES_DIR = "figures"
 
@@ -41,7 +43,7 @@ def basic_stats(G: nx.Graph) -> dict:
     }
     return stats, giant
 
-
+"""
 def degree_distribution_plot(G: nx.Graph, path: str = f"{FIGURES_DIR}/degree_distribution.png"):
     degrees = [d for _, d in G.degree()]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
@@ -67,6 +69,261 @@ def degree_distribution_plot(G: nx.Graph, path: str = f"{FIGURES_DIR}/degree_dis
     fig.savefig(path, dpi=150)
     print(f"Saved {path}")
 
+"""
+
+def degree_distribution_fit(
+    G: nx.Graph,
+    path: str = f"{FIGURES_DIR}/degree_distribution_fit.png",
+) -> dict:
+    """
+    Test whether the degree distribution is better described by a power law
+    or an exponential, following Clauset, Shalizi & Newman (2009).
+
+    - Degree-0 isolates are dropped: they are not part of the connectivity
+      distribution and the power-law MLE requires k >= 1.
+    - The discrete power law's xmin is chosen by KS minimisation.
+    - The two models are compared with a log-likelihood-ratio (Vuong) test.
+
+    R = logL(power law) - logL(exponential):
+      R > 0 -> power law wins, R < 0 -> exponential wins.
+      p < 0.05 -> the winner is statistically significant.
+    """
+    degrees = np.array([d for _, d in G.degree() if d > 0])
+
+    fit = powerlaw.Fit(degrees, discrete=True, verbose=False)
+    R, p = fit.distribution_compare("power_law", "exponential")
+
+    result = {
+        "n_positive_degree_nodes": int(degrees.size),
+        "alpha": float(fit.alpha),
+        "xmin": float(fit.xmin),
+        "n_tail": int((degrees >= fit.xmin).sum()),
+        "ks_distance": float(fit.sigma),
+        "exponential_lambda": float(fit.exponential.parameter1),
+        "loglik_ratio_R": float(R),
+        "loglik_ratio_p": float(p),
+        "preferred_model": "power_law" if R > 0 else "exponential",
+    }
+
+    # CCDF on log-log axes is the standard way to inspect a heavy tail.
+    fig, ax = plt.subplots(figsize=(8, 5))
+    fit.plot_ccdf(ax=ax, color="black", marker="o", linestyle="none", label="empirical")
+    fit.power_law.plot_ccdf(
+        ax=ax, color="firebrick", linestyle="--",
+        label=f"power law (alpha={fit.alpha:.2f}, xmin={fit.xmin:g})",
+    )
+    fit.exponential.plot_ccdf(
+        ax=ax, color="steelblue", linestyle="-",
+        label=f"exponential (lambda={fit.exponential.parameter1:.3f})",
+    )
+    ax.set_xlabel("Degree k")
+    ax.set_ylabel("P(K >= k)")
+    ax.set_title("Degree distribution: power law vs exponential")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    print(f"Saved {path}")
+
+    return result
+
+
+def print_degree_fit_report(
+    fit_stats: dict,
+    G: nx.Graph = None,
+    k_cap: int = 10,
+) -> None:
+    """
+    Print the degree-distribution fit statistics plus a plain-language
+    explanation of *why* they came out the way they did.
+
+    Parameters
+    ----------
+    fit_stats : dict
+        Output of degree_distribution_fit().
+    G : nx.Graph, optional
+        The graph itself. Only used to describe the observed degree support
+        (range, mode, isolates). Skip it if you only have the stats dict.
+    k_cap : int
+        The k used to build the mutual kNN graph (phase3's K). Degree cannot
+        exceed this value, which is the main reason a power-law/exponential
+        fit is hard to interpret on this network.
+
+    The commentary is deliberately descriptive, not a verdict: with a bounded
+    degree distribution the likelihood-ratio test is weak evidence either way.
+    """
+    alpha = fit_stats["alpha"]
+    xmin = fit_stats["xmin"]
+    n_tail = fit_stats["n_tail"]
+    n_used = fit_stats["n_positive_degree_nodes"]
+    R = fit_stats["loglik_ratio_R"]
+    p = fit_stats["loglik_ratio_p"]
+
+    print("\n=== Degree-distribution fit: power law vs exponential ===")
+    print(f"Positive-degree nodes used : {n_used}")
+    print(f"Power-law alpha            : {alpha:.4f}")
+    print(f"Power-law xmin             : {xmin:g}")
+    print(f"Nodes in tail (k >= xmin)  : {n_tail}")
+    print(f"KS distance                : {fit_stats['ks_distance']:.4f}")
+    print(f"Exponential lambda         : {fit_stats['exponential_lambda']:.4f}")
+    print(f"Log-likelihood ratio R     : {R:+.4f}")
+    print(f"LR p-value                 : {p:.4f}")
+    print(f"Preferred model            : {fit_stats['preferred_model']}")
+
+    print("\n--- Why this result? ---")
+
+    # 1. What the exponent itself means.
+    if 2.0 <= alpha <= 3.0:
+        print(
+            f"* alpha = {alpha:.2f} sits in the 2-3 band often reported for\n"
+            "  heavy-tailed real networks, where the mean is finite but the\n"
+            "  variance may not be. Taken alone this looks power-law-ish."
+        )
+    elif alpha > 3.0:
+        print(
+            f"* alpha = {alpha:.2f} > 3: the fitted tail decays quickly, so it\n"
+            "  behaves more like an exponential/lognormal than a classic\n"
+            "  scale-free power law. A power law is not compelling here."
+        )
+    else:
+        print(
+            f"* alpha = {alpha:.2f} < 2: this is the infinite-variance regime,\n"
+            "  which is unusual and often a sign of too few points or a\n"
+            "  finite-size artifact rather than a real scale-free network."
+        )
+
+    # 2. How much data actually supports the tail fit.
+    tail_fraction = n_tail / n_used if n_used else 0.0
+    if n_tail < 50 or tail_fraction < 0.10:
+        print(
+            f"* Only {n_tail} of {n_used} nodes ({tail_fraction:.0%}) lie above\n"
+            f"  xmin = {xmin:g}. The fit is driven by very few distinct degree\n"
+            "  values, so alpha and the LR test are statistically fragile."
+        )
+    else:
+        print(
+            f"* {n_tail} of {n_used} nodes ({tail_fraction:.0%}) lie above\n"
+            f"  xmin = {xmin:g}, so the tail has a workable sample size."
+        )
+
+    # 3. What the likelihood-ratio test says, and whether it is conclusive.
+    if p < 0.05:
+        winner = "power law" if R > 0 else "exponential"
+        print(
+            f"* p = {p:.4f} < 0.05, so the {winner} is significantly preferred\n"
+            f"  (R = {R:+.3f}; sign gives the direction, p gives significance)."
+        )
+    else:
+        print(
+            f"* p = {p:.4f} >= 0.05, so the likelihood-ratio test cannot\n"
+            "  separate the two models. The data are compatible with both;\n"
+            "  do not claim one is the winner from this test alone."
+        )
+
+    # 4. Why the data look like this: bounded, peaked degree support.
+    if G is not None:
+        all_degrees = np.array([d for _, d in G.degree()])
+        n_isolates = int((all_degrees == 0).sum())
+        pos = all_degrees[all_degrees > 0]
+        if pos.size:
+            max_deg = int(pos.max())
+            counts = np.bincount(pos)
+            support = np.flatnonzero(counts)
+            mode = int(np.argmax(counts))
+            print(
+                f"* Observed positive-degree support is {support.min()}-{max_deg}\n"
+                f"  with mode {mode} and {n_isolates} isolates (degree 0)."
+            )
+            if max_deg <= k_cap:
+                print(
+                    f"* The graph is a mutual kNN graph, so degree cannot exceed\n"
+                    f"  k = {k_cap} (max observed = {max_deg}). Both the power law\n"
+                    "  and the exponential assume an unbounded, monotonically\n"
+                    "  decaying tail. Here the distribution is truncated and\n"
+                    "  peaked, so both models are structurally misspecified: the\n"
+                    "  KS routine pushes xmin upward and compares only the last\n"
+                    "  few degree values."
+                )
+            if mode > support.min():
+                print(
+                    f"* The histogram rises to a mode at k = {mode} and then falls.\n"
+                    "  Exponential and power-law densities are both monotone\n"
+                    "  decreasing, so this peaked shape is further evidence that\n"
+                    "  neither is the true generating process."
+                )
+
+    print(
+        "\nBottom line: treat the LR result as descriptive evidence only. On this\n"
+        "network the degree is capped by construction, so a 'power law vs\n"
+        "exponential' verdict is weak; report the bound and the peaked shape\n"
+        "next to alpha, R and p rather than declaring a winner."
+    )
+
+
+"""
+# 1. Prepare the degrees
+degrees = [d for n, d in G.degree() if d > 0]
+
+fit = pl.Fit(degrees, discrete=True)
+
+# Compare Power Law vs. Log-Normal
+R, p_value = fit.distribution_compare('power_law', 'lognormal')
+print(f"R value: {round(R, 3)}, p value: {round(p_value, 3)}")
+
+if R > 0 and p_value < 0.05:
+    print("Power Law is a better fit.")
+else:
+    print("Log-Normal or Truncated Power Law is likely a better fit.")
+
+# 2. Setup the Histogram data
+# density=True is mandatory to compare with PDF lines
+plt.figure(figsize=(10, 6))
+count, bins, ignored = plt.hist(degrees, bins=50, density=True, 
+                               alpha=0.4, color='gray', label='Empirical Degree')
+
+# 3. Define the X-range for the lines
+x = np.linspace(min(degrees), max(degrees), 200)
+
+# 4. Plot Normal Distribution Line
+mu, std = np.mean(degrees), np.std(degrees)
+p_normal = norm.pdf(x, mu, std)
+plt.plot(x, p_normal, 'r-', lw=2, label=f'Normal Dist (μ={mu:.1f})')
+
+# 5. Plot Truncated Power Law Line
+# We use xmin=min(degrees) so the line starts where your data starts
+fit = pl.Fit(degrees, discrete=True, xmin=min(degrees))
+
+# To match your histogram's density scale, we calculate the PDF manually 
+# using the fitted parameters: alpha (scaling) and lambda (cutoff)
+alpha = fit.truncated_power_law.alpha
+lmbda = fit.truncated_power_law.parameter2
+
+# Formula: P(k) ~ k^-alpha * exp(-lambda * k)
+p_truncated = [k**(-alpha) * np.exp(-lmbda * k) for k in x]
+
+# Normalize the truncated line to match the density scale of the plot
+p_truncated = np.array(p_truncated) * (max(p_normal) / max(p_truncated)) 
+plt.plot(x, p_truncated, 'b--', lw=2, label=f'Truncated PL (α={alpha:.1f})')
+
+# 6. Formatting
+plt.title("Degree Distribution Comparison: Infectious Dataset")
+plt.xlabel("Degree")
+plt.ylabel("Probability Density")
+plt.legend()
+plt.grid(axis='y', alpha=0.3)
+
+# If you want to see the "right-skew" better, you can uncomment these:
+# plt.xscale('log')
+# plt.yscale('log')
+print(f"--- Fitted Parameters ---")
+print(f"Truncated PL Alpha (scaling): {fit.truncated_power_law.alpha:.4f}")
+print(f"Truncated PL Lambda (cutoff): {fit.truncated_power_law.parameter2:.4f}")
+print(f"Normal Mean (mu): {mu:.4f}")
+print(f"Normal Std Dev: {std:.4f}")
+
+
+plt.show()
+
+"""
 
 def giant_component_path_stats(giant: nx.Graph) -> dict:
     avg_path_length = nx.average_shortest_path_length(giant, weight=None)
@@ -195,7 +452,9 @@ if __name__ == "__main__":
     for k, v in stats.items():
         print(f"{k}: {v}")
 
-    degree_distribution_plot(G)
+    fit_stats = degree_distribution_fit(G)
+    print_degree_fit_report(fit_stats, G)
+    pd.DataFrame([fit_stats]).to_csv("data/degree_fit_results.csv", index=False)
 
     print("\n=== Path-based stats (giant component only) ===")
     path_stats = giant_component_path_stats(giant)

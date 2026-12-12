@@ -1,0 +1,511 @@
+complex network presentation 
+
+
+
+-------------------------------------1
+
+Missing values per column:
+ track_name      4
+track_artist    4
+dtype: int64
+Shape: (28356, 15)
+                 track_id  ...    tempo
+0  75FpbthrwQmzHlBJLuGdC7  ...  121.956
+1  1e8PAfcKUYoKkxPhrHqw4x  ...  123.976
+2  2OAylPUDDfwRGfe0lYqlCQ  ...  112.648
+3  3eFJI470ALf1EYjywPRsJy  ...  121.984
+4  6e0CvGZf7CouOpYF8toXHC  ...  121.985
+
+[5 rows x 15 columns]
+
+Unique tracks: 28356
+
+Genre counts:
+ playlist_genre
+edm      5378
+rap      5068
+r&b      4635
+pop      4544
+latin    4429
+rock     4302
+Name: count, dtype: int64
+
+
+----------------------------------2
+
+Missing values per column:
+ track_name      4
+track_artist    4
+dtype: int64
+Sample shape: (2500, 15)
+
+Genre share in full data:
+ playlist_genre
+edm      0.189660
+rap      0.178728
+r&b      0.163457
+pop      0.160248
+latin    0.156193
+rock     0.151714
+Name: proportion, dtype: float64
+
+Genre share in sample:
+ playlist_genre
+edm      0.1896
+rap      0.1788
+r&b      0.1636
+pop      0.1604
+latin    0.1560
+rock     0.1516
+Name: proportion, dtype: float64
+
+---------------------------------3
+
+mutual=True, k=10
+Nodes: 2500
+Edges: 7229
+Degree: min=0 max=10 mean=5.78
+Number of connected components: 49
+Giant component size: 2436 (97.4% of nodes)
+Isolated nodes: 39
+
+
+----------------------------------4
+
+=== Basic stats (full graph) ===
+n_nodes: 2500
+n_edges: 7229
+density: 0.0023142056822729093
+n_components: 49
+giant_component_size: 2436
+giant_component_fraction: 0.9744
+average_clustering_full: 0.28097460317460315
+transitivity_full: 0.3012578763673842
+Saved figures/degree_distribution_fit.png
+
+=== Degree-distribution fit: power law vs exponential ===
+Positive-degree nodes used : 2461
+Power-law alpha            : 11.2373
+Power-law xmin             : 9
+Nodes in tail (k >= xmin)  : 442
+KS distance                : 0.4869
+Exponential lambda         : 1.2809
+Log-likelihood ratio R     : -12.9379
+LR p-value                 : 0.0000
+Preferred model            : exponential
+
+--- Why this result? ---
+* alpha = 11.24 > 3: the fitted tail decays quickly, so it
+  behaves more like an exponential/lognormal than a classic
+  scale-free power law. A power law is not compelling here.
+* 442 of 2461 nodes (18%) lie above
+  xmin = 9, so the tail has a workable sample size.
+* p = 0.0000 < 0.05, so the exponential is significantly preferred
+  (R = -12.938; sign gives the direction, p gives significance).
+* Observed positive-degree support is 1-10
+  with mode 7 and 39 isolates (degree 0).
+* The graph is a mutual kNN graph, so degree cannot exceed
+  k = 10 (max observed = 10). Both the power law
+  and the exponential assume an unbounded, monotonically
+  decaying tail. Here the distribution is truncated and
+  peaked, so both models are structurally misspecified: the
+  KS routine pushes xmin upward and compares only the last
+  few degree values.
+* The histogram rises to a mode at k = 7 and then falls.
+  Exponential and power-law densities are both monotone
+  decreasing, so this peaked shape is further evidence that
+  neither is the true generating process.
+
+Bottom line: treat the LR result as descriptive evidence only. On this
+network the degree is capped by construction, so a 'power law vs
+exponential' verdict is weak; report the bound and the peaked shape
+next to alpha, R and p rather than declaring a winner.
+
+=== Path-based stats (giant component only) ===
+giant_avg_path_length: 7.88003526837344
+giant_diameter: 20
+giant_avg_clustering: 0.2871250032580082
+
+=== Small-world comparison (giant component vs random graphs) ===
+C_real: 0.2871
+L_real: 7.8800
+C_random: 0.0022
+L_random: 4.5859
+sigma: 76.2555
+
+
+------------------------------------------------5
+
+
+--- Top 10 by degree_centrality ---
+0.0040  Still Learning - Halsey [edm] (popularity=70.0)
+0.0040  Lucero - Julia Zenko [latin] (popularity=15.0)
+0.0040  Wave Your Hands - Bassjackers [edm] (popularity=0.0)
+0.0040  Out Of Your Mind (feat. Swae Lee & Chris Brown) - French Montana [latin] (popularity=75.0)
+0.0040  Body (feat. brando) - Loud Luxury [pop] (popularity=63.0)
+0.0040  Let You Go - WALWIN [edm] (popularity=43.0)
+0.0040  Silent (Instrumental Version) - Aiyo [latin] (popularity=51.0)
+0.0040  Mike Tyson - Bonustrack - Kurdo [rap] (popularity=35.0)
+0.0040  Electric Energy - R3SPAWN [edm] (popularity=34.0)
+0.0040  Stick Talk - Future [rap] (popularity=62.0)
+
+--- Top 10 by strength ---
+6.4161  We Found Love - Rihanna [edm] (popularity=75.0)
+6.3767  Body (feat. brando) - Loud Luxury [pop] (popularity=63.0)
+6.3580  Right Here Right Now (Neon) - Extended Mix - Sander van Doorn [edm] (popularity=0.0)
+6.3567  Me Llevas Más Alto - DJ PV [latin] (popularity=29.0)
+6.3506  Not Ok - Frank Walker Remix - Kygo [edm] (popularity=66.0)
+6.3399  On The Floor - Jennifer Lopez [pop] (popularity=68.0)
+6.3336  Million Lights - Tungevaag & Raaban [pop] (popularity=61.0)
+6.2636  Nothing Else (When I Think Of You) - Steff da Campo Remix - Joe Stone [edm] (popularity=41.0)
+6.2607  Club Can't Handle Me (feat. David Guetta) - Flo Rida [pop] (popularity=72.0)
+6.2576  Azul - Cristian Castro [latin] (popularity=65.0)
+
+--- Top 10 by betweenness_centrality ---
+0.0684  Calibrator - Bellecour [edm] (popularity=38.0)
+0.0358  Electric Energy - R3SPAWN [edm] (popularity=34.0)
+0.0354  Rhythm - TV Noise [edm] (popularity=30.0)
+0.0341  Breathless - Dave Knud [edm] (popularity=35.0)
+0.0336  The Buzz - Original Mix Edit - New World Sound [edm] (popularity=0.0)
+0.0325  Circus - Diplo Circus Remix - Britney Spears [edm] (popularity=31.0)
+0.0283  Wild Wild West (feat. Gunna) - Offset [r&b] (popularity=60.0)
+0.0258  I Get The Bag (feat. Migos) - Gucci Mane [rap] (popularity=4.0)
+0.0256  Inception (Ultra Live Anthem 2019) - Lucas & Steve [edm] (popularity=50.0)
+0.0245  Something Shiny - Radio Edit - Tom Noize [edm] (popularity=23.0)
+
+--- Top 10 by closeness_centrality ---
+0.1539  Just A Stranger (feat. Steve Lacy) - Kali Uchis [r&b] (popularity=66.0)
+0.1532  Gemini Feed - BANKS [pop] (popularity=1.0)
+0.1521  Flame of Love - Reiji Kawaguchi [pop] (popularity=26.0)
+0.1517  What You Wanted - The Keymakers [edm] (popularity=32.0)
+0.1514  My Gang - Chester Nebro [rap] (popularity=21.0)
+0.1511  On Our Own - With Rap - Bobby Brown [r&b] (popularity=36.0)
+0.1510  No New Friends (feat. Sia, Diplo, and Labrinth) - Sia [latin] (popularity=75.0)
+0.1510  Phases - PRETTYMUCH [pop] (popularity=76.0)
+0.1508  What Is Hip? - Tower Of Power [r&b] (popularity=52.0)
+0.1508  Sway - Chainsmokers Remix - Anna of the North [pop] (popularity=53.0)
+
+--- Top 10 by eigenvector_centrality ---
+0.2455  Nothing Else (When I Think Of You) - Steff da Campo Remix - Joe Stone [edm] (popularity=41.0)
+0.2396  On The Floor - Jennifer Lopez [pop] (popularity=68.0)
+0.2349  Body (feat. brando) - Loud Luxury [pop] (popularity=63.0)
+0.2275  We Found Love - Rihanna [edm] (popularity=75.0)
+0.2101  Me Llevas Más Alto - DJ PV [latin] (popularity=29.0)
+0.2024  Right Here Right Now (Neon) - Extended Mix - Sander van Doorn [edm] (popularity=0.0)
+0.1852  Club Can't Handle Me (feat. David Guetta) - Flo Rida [pop] (popularity=72.0)
+0.1830  Azul - Cristian Castro [latin] (popularity=65.0)
+0.1814  We Got That Cool (feat. Afrojack & Icona Pop) - Robert Falcon & Jordan Jay Remix - Yves V [edm] (popularity=46.0)
+0.1804  By Your Side - Jonas Blue [latin] (popularity=9.0)
+
+--- Top 10 by pagerank ---
+0.0008  Electric Energy - R3SPAWN [edm] (popularity=34.0)
+0.0007  Keep Ya Head Up - 2Pac [r&b] (popularity=1.0)
+0.0007  Superhero - Original Mix - Kormac [edm] (popularity=1.0)
+0.0007  Уведи меня за собой - Chester Nebro [rap] (popularity=21.0)
+0.0007  Hipsta - Timmy Trumpet [edm] (popularity=49.0)
+0.0007  Sanctified - Rick Ross [rap] (popularity=0.0)
+0.0007  Snitchfoot - Karavelo [rap] (popularity=48.0)
+0.0007  What the F?! - Maurice West [edm] (popularity=38.0)
+0.0007  Sunday Afternoon - Oatmello [rap] (popularity=57.0)
+0.0007  Dark. Black. Heart. - Austin P. McKenzie [pop] (popularity=31.0)
+
+=== Correlation with track_popularity ===
+                metric  pearson_r  pearson_p  spearman_r  spearman_p
+     degree_centrality   0.025914   0.195226    0.026975    0.177561
+              strength   0.030962   0.121692    0.034573    0.083932
+betweenness_centrality   0.010704   0.592692    0.035992    0.071972
+  closeness_centrality   0.077945   0.000096    0.093698    0.000003
+eigenvector_centrality   0.026992   0.177275    0.072444    0.000289
+              pagerank   0.017346   0.385967    0.017892    0.371214
+Saved figures/closeness_centrality_vs_popularity.png
+Saved figures/centrality_histograms.png
+Saved figures/centrality_vs_popularity.png
+
+=== Pearson correlation (centralities + popularity) ===
+                        degree_centrality  strength  betweenness_centrality  closeness_centrality  eigenvector_centrality  pagerank  track_popularity
+degree_centrality                   1.000     0.959                   0.411                 0.543                   0.222     0.925             0.026
+strength                            0.959     1.000                   0.416                 0.642                   0.344     0.843             0.031
+betweenness_centrality              0.411     0.416                   1.000                 0.352                   0.087     0.406             0.011
+closeness_centrality                0.543     0.642                   0.352                 1.000                   0.265     0.372             0.078
+eigenvector_centrality              0.222     0.344                   0.087                 0.265                   1.000     0.144             0.027
+pagerank                            0.925     0.843                   0.406                 0.372                   0.144     1.000             0.017
+track_popularity                    0.026     0.031                   0.011                 0.078                   0.027     0.017             1.000
+
+=== Spearman correlation (centralities + popularity) ===
+                        degree_centrality  strength  betweenness_centrality  closeness_centrality  eigenvector_centrality  pagerank  track_popularity
+degree_centrality                   1.000     0.966                   0.626                 0.496                   0.471     0.928             0.027
+strength                            0.966     1.000                   0.637                 0.655                   0.647     0.855             0.035
+betweenness_centrality              0.626     0.637                   1.000                 0.568                   0.454     0.620             0.036
+closeness_centrality                0.496     0.655                   0.568                 1.000                   0.937     0.321             0.094
+eigenvector_centrality              0.471     0.647                   0.454                 0.937                   1.000     0.285             0.072
+pagerank                            0.928     0.855                   0.620                 0.321                   0.285     1.000             0.018
+track_popularity                    0.027     0.035                   0.036                 0.094                   0.072     0.018             1.000
+Saved figures/centrality_correlation_pearson.png
+Saved figures/centrality_correlation_spearman.png
+
+=== Mean centrality by genre ===
+                degree_centrality  strength  betweenness_centrality  closeness_centrality  eigenvector_centrality  pagerank  track_popularity
+playlist_genre                                                                                                                               
+edm                        0.0024    2.9782                  0.0035                0.1105                  0.0086    0.0004           32.5696
+latin                      0.0023    2.8292                  0.0027                0.1152                  0.0058    0.0004           43.8026
+pop                        0.0025    3.1063                  0.0029                0.1177                  0.0080    0.0004           42.8229
+r&b                        0.0023    2.6725                  0.0027                0.1102                  0.0014    0.0004           36.7335
+rap                        0.0021    2.3501                  0.0022                0.1038                  0.0014    0.0004           41.9239
+rock                       0.0022    2.7072                  0.0022                0.1095                  0.0018    0.0004           41.2586
+
+=== Pearson r with track_popularity, by genre ===
+playlist_genre   n  degree_centrality_r  strength_r  betweenness_centrality_r  closeness_centrality_r  eigenvector_centrality_r  pagerank_r
+           edm 474                0.042       0.053                     0.009                   0.136                     0.076       0.034
+         latin 390               -0.006      -0.008                     0.072                   0.054                    -0.018      -0.023
+           pop 401                0.060       0.089                    -0.002                   0.119                     0.065       0.039
+           r&b 409                0.047       0.053                     0.061                   0.050                     0.041       0.042
+           rap 447                0.037       0.049                     0.009                   0.051                     0.017       0.020
+          rock 379               -0.005      -0.011                     0.032                   0.033                     0.040       0.011
+
+-----------------------------------------------6
+
+1. Merging communities of ≤ 3 nodes
+merge_small_communities(G, communities, min_size=3):
+- Each small community inside the giant component is merged into the large community it shares the most edge weight with.
+- Small disconnected pieces (isolates, tiny separate components) have no large neighbour to join, so they're pooled into one misc community (honest — they carry no structural link to any cluster).
+- Result: 68 → 22 communities. The 57‑node misc group is the pooled leftovers; the 7‑node community stays because it's > 3. Modularity barely moves (0.7956 → 0.7956), so the cleanup doesn't damage the partition.
+2. Techniques for measuring if communities match genres
+Your confusion‑matrix instinct is correct, but it's worth separating three different questions. Different metrics answer different ones:
+Technique	Answers	Range	Chance‑corrected	Assumes 1‑to‑1
+NMI	mutual information between partitions	0–1	no	no
+AMI	NMI adjusted for chance	~0–1	yes	no
+ARI	pairwise co‑membership agreement	~0–1	yes	no
+Homogeneity	is each community genre‑pure?	0–1	no	no
+Completeness	does each genre stay in one community?	0–1	no	no
+V‑measure	harmonic mean of the two	0–1	no	no
+Purity	best many‑to‑one community→genre accuracy	0–1	no	no
+Assignment accuracy	best one‑to‑one genre↔community match	0–1	no	yes
+On your FP/FN idea specifically: for single‑label data, every misclassified song is simultaneously 1 false positive (for the predicted genre) and 1 false negative (for the true genre), so
+total FP = total FN = N − correct     ⇒     FP + FN = 2·(N − correct)
+Minimising total FP+FN is therefore exactly maximising the correct count — i.e. purity (assign each community its majority genre = optimal many‑to‑one map). If instead you demand that each genre correspond to exactly one community, that's a constrained assignment solved with the Hungarian algorithm (linear_sum_assignment), which is stricter and lower. Both are in the code:
+- evaluate_against_genre() → NMI, AMI, ARI, homogeneity, completeness, V‑measure, purity, one‑to‑one assignment accuracy, plus FP/FN counts.
+- genre_confusion_matrix() + print_genre_confusion() → the literal 6×6 multiclass confusion matrix (rows=true genre, cols=predicted = community's majority genre) with per‑genre precision/recall/FP/FN.
+- plot_contingency_heatmap() → row‑normalised community × genre heatmap (figures/community_genre_contingency.png).
+Why purity alone can mislead: it is not chance‑corrected and it inflates mechanically as the number of clusters grows (singleton clusters are trivially pure). That's the other reason merging tiny communities matters. The honest "do communities carry any genre information" numbers are AMI/ARI.
+3. Results on your network (after merging)
+NMI 0.112   AMI 0.104   ARI 0.058
+Homogeneity 0.148   Completeness 0.090   V-measure 0.112
+
+Purity (many-to-one)       0.382   FP=1544  FN=1544
+Assignment acc (one-to-one) 0.168   FP=2079  FN=2079
+Confusion matrix (correct = 956 / 2500 = 0.3824):
+true \ pred   edm  latin  pop  r&b  rap  rock
+edm           317    11    24   22   68   32
+latin          65    34    24   69  148   50
+pop           114    29    33   62   91   72
+r&b            30    19    27  114  149   70
+rap            37     9    25   42  316   18
+rock          126    22     1   55   33  142
+Interpretation:
+- Weak but real alignment. AMI ≈ 0.10 / ARI ≈ 0.06 means communities carry some genre signal, but far from genre‑defined. The audio features do not partition songs into clean genres.
+- Homogeneity (0.148) > Completeness (0.090). A community tends to lean one genre, but each genre is scattered across many communities — exactly your intuition that "communities won't necessarily represent any genre."
+- Purity 0.382 vs 0.190 majority baseline. ~2× the "always predict edm" baseline, but that's inflated by having 22 clusters; trust AMI/ARI for the fair comparison.
+- edm and rap are best recovered (recall 0.67 and 0.71). latin and pop are worst (recall 0.087 / 0.082) — they get absorbed into rap/edm communities.
+
+
+
+
+-----------------------------------------------7
+
+=== Assortativity ===
+degree_assortativity: 0.4019
+genre_assortativity: 0.2245
+
+Running targeted attack simulation...
+Loading cached targeted_attack result from data\cache\targeted_attack_n2500_m7229_approximate_diameter=True_checkpoint_step=25_diameter_step=100_max_fraction=0.9_seed=6_track_diameter=True.pkl
+Running random failure simulation (10 trials)...
+Loading cached random_failure result from data\cache\random_failure_n2500_m7229_approximate_diameter=True_checkpoint_step=25_diameter_step=100_max_fraction=0.9_n_trials=10_seed=6_track_diameter=True.pkl
+Running fc detection
+
+=== Critical fraction fc, several definitions (N = 2500 nodes) ===
+Attacks remove NODES, so fc = fraction of nodes removed.
+Diameter = approximate 2-sweep lower bound, sampled every 100 removals.
+
+Attack                giant<=1% N    giant<=50% N       diam<=50%
+-----------------------------------------------------------------
+Random failure    0.815  ( 81.5%) 0.440  ( 44.0%) 0.823  ( 82.3%)
+Targeted attack   0.444  ( 44.4%) 0.343  ( 34.3%) 0.485  ( 48.5%)
+PLotting robustness
+Saved figures/robustness.png
+
+
+-------------------------------------------------------8
+
+Building k=5...
+  edges=3481  clustering=0.194  components=232  path=14.27
+Building k=8...
+  edges=5736  clustering=0.257  components=88  path=9.07
+Building k=10...
+  edges=7229  clustering=0.281  components=49  path=7.88
+Building k=12...
+  edges=8754  clustering=0.298  components=34  path=7.01
+Building k=15...
+  edges=11060  clustering=0.313  components=16  path=6.25
+
+=== Basic stats by k ===
+ k  n_nodes  n_edges  density  mean_degree  max_degree  n_isolates  n_components  giant_fraction  avg_clustering  transitivity  giant_avg_path_length
+ 5     2500     3481   0.0011       2.7848           5         187           232          0.8732          0.1943        0.2500                14.2739
+ 8     2500     5736   0.0018       4.5888           8          70            88          0.9552          0.2573        0.2839                 9.0714
+10     2500     7229   0.0023       5.7832          10          39            49          0.9744          0.2810        0.3013                 7.8800
+12     2500     8754   0.0028       7.0032          12          26            34          0.9816          0.2982        0.3134                 7.0125
+15     2500    11060   0.0035       8.8480          15          14            16          0.9928          0.3125        0.3236                 6.2500
+Saved figures/k_comparison_stats.png
+
+Communities for k=5...
+  communities=271  modularity=0.889  NMI=0.155  ARI=0.025
+
+Communities for k=10...
+  communities=68  modularity=0.796  NMI=0.125  ARI=0.058
+
+Communities for k=15...
+  communities=33  modularity=0.748  NMI=0.115  ARI=0.058
+
+=== Community detection across k ===
+ k  n_communities  n_communities_size_ge_15  modularity  nmi_vs_genre  ari_vs_genre
+ 5            271                        41      0.8888        0.1548        0.0251
+10             68                        20      0.7956        0.1250        0.0580
+15             33                        17      0.7479        0.1147        0.0579
+
+=== Within-community stats (size >= 15) ===
+ k  community  size  internal_edges  density  avg_clustering dominant_genre  dominant_genre_share  n_genres
+ 5          0   110             171    0.029           0.272            edm                 0.709         6
+ 5          1   104             154    0.029           0.185          latin                 0.375         6
+ 5          2    93             132    0.031           0.245            r&b                 0.323         6
+ 5          3    90             133    0.033           0.289            r&b                 0.322         6
+ 5          4    88             124    0.032           0.177            edm                 0.455         6
+ 5          5    87             126    0.034           0.262            pop                 0.241         6
+ 5          6    86             124    0.034           0.245            rap                 0.512         5
+ 5          7    73              92    0.035           0.244            edm                 0.342         6
+ 5          8    66              95    0.044           0.288           rock                 0.561         6
+ 5          9    64              97    0.048           0.364            rap                 0.281         6
+ 5         10    64              90    0.045           0.193           rock                 0.297         6
+ 5         11    64              98    0.049           0.315            pop                 0.266         6
+ 5         12    62              98    0.052           0.318            edm                 0.339         6
+ 5         13    62              89    0.047           0.174            edm                 0.468         6
+ 5         14    59              77    0.045           0.256           rock                 0.508         6
+ 5         15    58              83    0.050           0.228            r&b                 0.259         6
+ 5         16    57              77    0.048           0.150            rap                 0.491         6
+ 5         17    56              75    0.049           0.278           rock                 0.357         6
+ 5         18    56              78    0.051           0.259          latin                 0.286         6
+ 5         19    55              81    0.055           0.313            edm                 0.364         6
+ 5         20    46              54    0.052           0.123            r&b                 0.239         6
+ 5         21    46              70    0.068           0.256            edm                 0.565         5
+ 5         22    42              58    0.067           0.290            edm                 0.452         6
+ 5         23    42              66    0.077           0.364           rock                 0.476         6
+ 5         24    42              54    0.063           0.202            rap                 0.500         5
+ 5         25    41              50    0.061           0.264            r&b                 0.341         5
+ 5         26    40              60    0.077           0.272           rock                 0.675         5
+ 5         27    39              57    0.077           0.280           rock                 0.359         6
+ 5         28    39              50    0.067           0.188            rap                 0.538         5
+ 5         29    38              59    0.084           0.296            edm                 0.421         5
+ 5         30    38              52    0.074           0.235            r&b                 0.316         6
+ 5         31    37              43    0.065           0.326            edm                 0.216         6
+ 5         32    37              50    0.075           0.188            rap                 0.514         6
+ 5         33    36              55    0.087           0.221          latin                 0.444         6
+ 5         34    35              55    0.092           0.364            rap                 0.457         5
+ 5         35    34              45    0.080           0.284            r&b                 0.324         5
+ 5         36    30              42    0.097           0.344            pop                 0.367         6
+ 5         37    27              31    0.088           0.153            pop                 0.333         6
+ 5         38    25              32    0.107           0.219            rap                 0.400         5
+ 5         39    16              19    0.158           0.167            rap                 0.750         3
+ 5         40    15              19    0.181           0.293           rock                 0.667         3
+10          0   243             626    0.021           0.375            rap                 0.420         6
+10          1   238             641    0.023           0.344            edm                 0.609         6
+10          2   222             529    0.022           0.355            rap                 0.419         6
+10          3   184             520    0.031           0.380            edm                 0.375         6
+10          4   184             508    0.030           0.344            edm                 0.359         6
+10          5   131             274    0.032           0.327            rap                 0.252         6
+10          6   127             314    0.039           0.375           rock                 0.354         6
+10          7   124             338    0.044           0.414          latin                 0.274         6
+10          8   113             305    0.048           0.411            r&b                 0.354         6
+10          9   113             293    0.046           0.392           rock                 0.283         6
+10         10   100             230    0.046           0.379            r&b                 0.230         6
+10         11    96             224    0.049           0.349            r&b                 0.375         6
+10         12    93             240    0.056           0.456           rock                 0.484         6
+10         13    86             177    0.048           0.437            rap                 0.453         6
+10         14    83             221    0.065           0.390            edm                 0.446         5
+10         15    75             193    0.070           0.372          latin                 0.240         6
+10         16    59             144    0.084           0.355            rap                 0.559         6
+10         17    59             145    0.085           0.405            pop                 0.254         5
+10         18    55             126    0.085           0.370            r&b                 0.273         6
+10         19    51             118    0.093           0.429           rock                 0.392         6
+15          0   310            1070    0.022           0.341            rap                 0.403         6
+15          1   273            1002    0.027           0.411            edm                 0.293         6
+15          2   241             983    0.034           0.405            edm                 0.602         6
+15          3   189             676    0.038           0.435            rap                 0.471         6
+15          4   171             625    0.043           0.412          latin                 0.269         6
+15          5   161             594    0.046           0.408            r&b                 0.385         6
+15          6   144             391    0.038           0.431            r&b                 0.354         6
+15          7   133             456    0.052           0.457            r&b                 0.241         6
+15          8   121             412    0.057           0.452           rock                 0.339         6
+15          9   108             427    0.074           0.474          latin                 0.361         6
+15         10   106             418    0.075           0.425            edm                 0.509         6
+15         11   102             416    0.081           0.413            edm                 0.422         6
+15         12   100             375    0.076           0.485           rock                 0.280         6
+15         13    89             312    0.080           0.490           rock                 0.472         6
+15         14    86             324    0.089           0.467          latin                 0.256         6
+15         15    84             312    0.090           0.451           rock                 0.393         6
+15         16    59             207    0.121           0.447            rap                 0.525         6
+Saved figures/k_community_networks.png
+Saved figures/within_community_stats.png
+
+
+
+----------------------------------------------------------
+
+
+
+1. Put every song in a feature space
+Each song becomes a point in 9 dimensions — the audio features from FEATURE_COLUMNS:
+danceability, energy, loudness, speechiness, acousticness,
+instrumentalness, liveness, valence, tempo
+Before measuring distances, standardize_features() z-scores them (StandardScaler, line 21–23). This matters because the raw features live on very different scales — tempo is ~0–200 while acousticness is 0–1. Without scaling, tempo would dominate every distance. After standardization each feature has mean 0 and std 1, so each one contributes comparably.
+2. Find each song's k nearest neighbors
+nbrs = NearestNeighbors(n_neighbors=k + 1, metric="euclidean").fit(X)
+distances, indices = nbrs.kneighbors(X)
+- NearestNeighbors(...).fit(X) builds a search structure over all songs.
+- .kneighbors(X) then asks, for every song, who are its nearest songs? It returns two arrays, one row per song:
+- indices — the row positions of the k+1 closest songs,
+- distances — the euclidean distance to each of them.
+Euclidean distance in the 9-D standardized space is the "dissimilarity": small = sounds alike, large = sounds different.
+k + 1 is used because a song is always its own nearest neighbor (distance 0). The code then drops the self-match explicitly:
+pairs = [(j, d) for j, d in zip(indices[i], distances[i]) if j != i]
+neighbors.append(pairs[:k])     # keep the k real neighbors
+It filters by j != i rather than blindly slicing [1:] because exact duplicate songs (re-releases with a different track_id) tie at distance 0 and can push the true self-match off position 0. With K = 10, each song ends up with up to 10 (neighbor_index, distance) pairs, closest first.
+3. Turn the neighbor lists into edges
+Nodes are added first — one per song, carrying metadata (track_name, track_artist, playlist_genre, …) as node attributes (lines 60–68). Then each neighbor pair becomes an edge:
+for i, pairs in enumerate(neighbors):
+    for j, dist in pairs:
+        if mutual and i not in neighbor_sets[j]:
+            continue
+        if G.has_edge(track_ids[i], track_ids[j]):
+            continue
+        G.add_edge(track_ids[i], track_ids[j],
+                   weight=1.0 / (1.0 + dist), distance=dist)
+Two things control the edge set:
+- Directed kNN lists → undirected graph. Song A listing B does not guarantee B lists A. MUTUAL = True means an edge is kept only if both songs chose each other (mutual kNN). If MUTUAL = False you get the union — an edge if either side chose the other.
+- G.has_edge(...) skip avoids adding the same undirected edge twice (A→B and B→A produce one edge) and avoids duplicate edges from ties.
+Why mutual? It produces a cleaner, less "hub-dominated" graph: mutual kNN tends to give denser, more cohesive clusters and fewer one-way links, at the cost of possibly disconnecting some nodes (which is why later phases use the giant component). Union kNN gives higher degree but lets a few central songs attach to everyone. That's the design trade-off baked into MUTUAL.
+4. How edges get weights
+Each edge stores two numbers derived from the same euclidean distance dist:
+attribute	formula	meaning
+weight	1 / (1 + dist)	similarity — higher = more alike
+distance	dist	raw euclidean distance — lower = more alike
+The weight is a monotonic decreasing squash of distance into (0, 1]:
+- dist = 0 → weight = 1.0 (identical songs)
+- dist = 1 → weight = 0.5
+- dist = 5 → weight ≈ 0.17
+- dist → ∞ → weight → 0
+It stays positive and bounded, which is exactly what the downstream weighted metrics need. The two attributes exist because different algorithms want opposite directions:
+- weight (similarity) → strength, eigenvector_centrality, pagerank, community — "stronger connection = more alike."
+- distance → betweenness, closeness, and the Kamada–Kawai layout — "shorter path = more alike." (This is also why phase 5's layout hit the zero-distance bug we fixed.)
+The whole pipeline in one line
+Standardize the 9 audio features → for each song find its 10 closest songs by euclidean distance → keep an edge only if the choice is mutual → label that edge with distance and a 1/(1+distance) similarity weight.
+Two small caveats worth knowing:
+- The graph is not a full distance matrix; it's a sparse kNN graph, so only the ~10-nearest relationships survive. Long-range similarities are never represented as edges.
+- Because of the self-duplicate handling and ties, a handful of edges can have dist = 0 — harmless for weights, but that's the zero that breaks Kamada–Kawai if used directly as a path length.
