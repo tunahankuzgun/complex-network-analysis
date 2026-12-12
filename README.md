@@ -46,16 +46,19 @@ each script.
 
 ```bash
 pip install -r requirements.txt
-python src/phase1_load_and_clean.py
-python src/phase2_sample.py
-python src/phase3_build_network.py
-python src/phase4_descriptive_stats.py
-python src/phase4b_visualize_network.py
-python src/phase5_centrality.py
-python src/phase6_community_detection.py
-python src/phase7_assortativity_robustness.py
-python src/phase8_k_sensitivity.py
+python -m src.phase1_load_and_clean
+python -m src.phase2_sample
+python -m src.phase3_build_network
+python -m src.phase4_descriptive_stats
+python -m src.phase4b_visualize_network
+python -m src.phase5_centrality
+python -m src.phase6_community_detection
+python -m src.phase7_assortativity_robustness
+python -m src.phase8_k_sensitivity
 ```
+
+Run the commands from the repository root. Each script is run as a module (`-m`)
+because the scripts import each other as `src.phaseN_...`.
 
 Each script reads the previous step's output from `data/` and writes its own
 outputs there, plus any figures to `figures/`.
@@ -66,7 +69,7 @@ results are pickled to `data/cache/` the first time they run and reused
 afterwards. Pass `--force` to recompute them:
 
 ```bash
-python src/phase7_assortativity_robustness.py --force
+python -m src.phase7_assortativity_robustness --force
 ```
 
 Set `TRACK_DIAMETER = False` to skip the diameter column, `USE_APPROX_DIAMETER

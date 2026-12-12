@@ -20,3 +20,6 @@ notes/
 
 # Phase 7 simulation cache (regenerate with the script, or --force)
 data/cache/
+
+# Spyder IDE project settings
+.spyproject/
