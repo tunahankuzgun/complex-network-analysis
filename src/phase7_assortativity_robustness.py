@@ -341,9 +341,5 @@ if __name__ == "__main__":
         **random_params,
     )
 
-    
-    print("Running fc detection")
     report_critical_fractions(random_result, targeted_result, G.number_of_nodes())
-
-    print("PLotting robustness")
     plot_robustness(random_result, targeted_result)

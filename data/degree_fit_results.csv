@@ -1,2 +1,2 @@
-n_positive_degree_nodes,alpha,xmin,n_tail,ks_distance,exponential_lambda,loglik_ratio_R,loglik_ratio_p,preferred_model
-2461,11.237333212454491,9.0,442,0.4869402838661405,1.2809362192622944,-12.93791947614043,6.765425178367214e-39,exponential
+n_positive_degree_nodes,alpha,xmin,n_tail,alpha_std_error,ks_distance,exponential_lambda,loglik_ratio_R,loglik_ratio_p,preferred_model
+2461,11.237333212454491,9.0,442,0.4869402838661405,0.06032503619410656,1.2809362192622944,-12.93791947614043,6.765425178367214e-39,exponential

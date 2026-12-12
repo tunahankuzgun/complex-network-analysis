@@ -290,8 +290,8 @@ def genre_confusion_matrix(df: pd.DataFrame) -> pd.DataFrame:
 
     Each community is labelled with its majority genre (the optimal
     many-to-one mapping), then rows = true genre and columns = predicted
-    genre. This is the multiclass confusion matrix you described; its
-    off-diagonal cells are exactly the false positives / false negatives.
+    genre. Its off-diagonal cells are exactly the false positives / false
+    negatives.
     """
     genres = sorted(df["playlist_genre"].unique())
     majority = df.groupby("community")["playlist_genre"].agg(

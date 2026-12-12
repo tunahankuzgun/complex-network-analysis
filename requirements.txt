@@ -4,4 +4,4 @@ networkx>=3.0
 scikit-learn
 matplotlib
 seaborn
-powerlaw
+powerlaw==1.5

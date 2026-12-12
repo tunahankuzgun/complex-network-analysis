@@ -176,4 +176,3 @@ def draw_layouts(G: nx.Graph, path: str = "figures/layout_comparison.png"):
 if __name__ == "__main__":
     G = load_graph()
     draw_network(G)
-    # draw_layouts(G)

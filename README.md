@@ -1,48 +1,57 @@
-# Song Similarity Network - Complex Network Analysis Project
+# Does Sound Define Genre? A Song-Similarity Network of Spotify Tracks
 
-A course project modeling a real-world complex system as a network and analyzing its
-structure with standard complex-network-analysis techniques (degree distribution,
-small-world testing, centrality, community detection, assortativity, and robustness
-simulation).
+Complex Network Analysis course project. We model 2,500 Spotify songs as a
+network in which **songs are nodes and two songs are linked when they sound
+alike**, then study how this "sonic landscape" relates to human-assigned genres,
+to popularity, and to a random network of the same size.
 
-## The system being modeled
+## Research questions
 
-**Nodes are songs. An edge connects two songs if they sound alike**, based on Spotify's
-audio features (danceability, energy, loudness, speechiness, acousticness,
-instrumentalness, liveness, valence, tempo). The result is a "sonic landscape" of
-popular music, where tightly-connected neighborhoods correspond to sonically similar
-songs, and we can ask how well that structure lines up with human-assigned genre labels.
+- **RQ1:** Do songs that sound alike form communities, and do those communities
+  match human-assigned genres?
+- **RQ2:** Is being a "typical-sounding" song (central in the network) related
+  to popularity?
+- **RQ3:** How does the structure of the song network differ from a random
+  network of the same size, and how resilient is it: does its connectivity
+  depend on a few hub songs?
 
-## Data source
+## Data
 
-[TidyTuesday Spotify Songs dataset](https://github.com/rfordatascience/tidytuesday/blob/master/data/2020/2020-01-21/readme.md)
-(originally collected via the [`spotifyr`](https://www.rcharlie.com/spotifyr/) package
-by Charlie Thompson, Josiah Parry, Donal Phipps, and Tom Wolff; genre curation by
-Kaylin Pavlik). See `data/readme.md` for the full data dictionary.
+[TidyTuesday Spotify Songs dataset](https://github.com/rfordatascience/tidytuesday/blob/master/data/2020/2020-01-21/readme.md),
+collected with the [`spotifyr`](https://www.rcharlie.com/spotifyr/) package
+(`data/spotify_songs.csv`; data dictionary in `data/readme.md`).
 
-- 32,833 track entries → 28,356 unique tracks after cleaning
-- 6 genres: pop, rap, rock, latin, r&b, edm
-- 2,500-track stratified sample used to build the network (see Methodology)
+- 32,833 rows (one per song–playlist pair) → 28,356 unique tracks after cleaning
+- 6 genres (EDM, latin, pop, r&b, rap, rock), 24 subgenres, 471 playlists
+- A 2,500-track sample, stratified by genre (random seed 6), is used to build
+  the network
 
-## Methodology / pipeline
+## Method
+
+Each song is a point in the space of 9 z-scored audio features (danceability,
+energy, loudness, speechiness, acousticness, instrumentalness, liveness,
+valence, tempo). Two songs are linked if each is among the other's 10 nearest
+neighbours by Euclidean distance (mutual kNN, k = 10). Every edge stores a
+similarity weight `1 / (1 + d)` and the distance `d`.
 
 | Script | What it does |
 |---|---|
-| `src/phase1_load_and_clean.py` | Load the CSV, deduplicate tracks (keep each track's most common genre label), select the 9 audio features |
-| `src/phase2_sample.py` | Draw a 2,500-song sample, stratified proportionally by genre |
-| `src/phase3_build_network.py` | Standardize features, build a mutual k-Nearest-Neighbors graph (k=10), weighted by similarity |
-| `src/phase4_descriptive_stats.py` | Degree distribution, density, clustering, path length, small-world coefficient, Erdős–Rényi comparison plots |
-| `src/phase4b_visualize_network.py` | Network drawing: edges colored by similarity, plus four layouts |
-| `src/phase5_centrality.py` | All centrality distributions, each vs popularity, correlation heatmaps, genre tables |
-| `src/phase6_community_detection.py` | Louvain community detection vs. true genre labels (NMI, ARI) |
-| `src/phase7_assortativity_robustness.py` | Degree/genre assortativity; robustness under random failure vs. targeted attack |
-| `src/phase8_k_sensitivity.py` | Basic stats for k = 5, 8, 10, 12, 15; within-community analysis for k = 5, 10, 15 |
+| `src/phase1_load_and_clean.py` | Load the CSV, keep one row per track (its most common genre), select the 9 audio features |
+| `src/phase2_sample.py` | Draw the 2,500-song sample, stratified by genre |
+| `src/phase3_build_network.py` | Standardise the features and build the weighted mutual kNN graph |
+| `src/phase4_descriptive_stats.py` | Basic statistics, degree-distribution fit (power law vs exponential), path lengths, small-world coefficient, Erdős–Rényi comparison |
+| `src/phase4b_visualize_network.py` | Drawing of the whole network |
+| `src/phase5_centrality.py` | Six centrality measures, their correlation with popularity (overall and per genre), genre comparisons, layouts coloured by centrality |
+| `src/phase6_community_detection.py` | Louvain communities compared with genres (NMI, AMI, ARI, homogeneity, completeness, purity, confusion matrix) |
+| `src/phase7_assortativity_robustness.py` | Degree and genre assortativity; random failure vs targeted attack; critical fractions |
+| `src/phase8_k_sensitivity.py` | Basic statistics for k = 5, 8, 10, 12, 15 and community detection for k = 5, 10, 15 |
 
-Full rationale for each design decision (sampling size, k-NN vs. threshold, mutual vs.
-union rule, handling of isolated nodes, etc.) is documented as docstrings/comments in
+The reasoning behind each design choice is documented in the docstrings of
 each script.
 
-### Running it
+## Running it
+
+Requires Python 3.10+. From the repository root:
 
 ```bash
 pip install -r requirements.txt
@@ -57,75 +66,69 @@ python -m src.phase7_assortativity_robustness
 python -m src.phase8_k_sensitivity
 ```
 
-Run the commands from the repository root. Each script is run as a module (`-m`)
-because the scripts import each other as `src.phaseN_...`.
+The scripts import each other as `src.phaseN_...`, so they must be run as
+modules (`-m`) from the repository root. Each script reads the previous step's
+output from `data/`, writes its tables to `data/` and its figures to `figures/`.
 
-Each script reads the previous step's output from `data/` and writes its own
-outputs there, plus any figures to `figures/`.
+Phase 1 only prints a summary; Phase 2 writes `data/sampled_tracks.csv` and
+Phase 3 writes the graph to `data/song_network.gexf`. The slowest steps are the
+betweenness centrality and the Kamada–Kawai layouts in Phase 5 and the attack
+simulations in Phase 7, each taking a few minutes. Phase 7 caches its
+simulation results in `data/cache/`; pass `--force` to recompute them.
 
-Phase 7's attack simulations are the slow part. By default they use an
-approximate (2-sweep) diameter, sampled every 100 node removals, and their
-results are pickled to `data/cache/` the first time they run and reused
-afterwards. Pass `--force` to recompute them:
+## Outputs
 
-```bash
-python -m src.phase7_assortativity_robustness --force
-```
+**Tables (`data/`)**
 
-Set `TRACK_DIAMETER = False` to skip the diameter column, `USE_APPROX_DIAMETER
-= False` for exact diameters, or change `DIAMETER_STEP` to sample more/less
-often. All of these are part of the cache key.
+| File | Contents |
+|---|---|
+| `sampled_tracks.csv` | The 2,500 sampled songs with their audio features |
+| `song_network.gexf` | The network (also opens in Gephi) |
+| `degree_fit_results.csv` | Power-law / exponential fit statistics |
+| `centrality_scores.csv` | All six centralities and popularity for every song |
+| `centrality_correlation_pearson.csv`, `centrality_correlation_spearman.csv` | Correlation matrices of centralities and popularity |
+| `centrality_by_genre.csv` | Mean centrality and popularity per genre |
+| `centrality_popularity_corr_by_genre.csv` | Centrality–popularity correlations within each genre |
+| `community_assignments.csv` | Louvain community of every song |
+| `k_comparison_stats.csv` | Basic statistics for each k |
+| `k_community_summary.csv` | Communities, modularity, NMI and ARI for k = 5, 10, 15 |
+| `within_community_stats.csv` | Size, density, clustering and genre mix of every large community |
 
-## Extra figures
+**Figures (`figures/`)**
 
 | Figure | What it shows |
 |---|---|
-| `figures/er_comparison_metrics.png` | Clustering and path length vs an Erdős–Rényi graph with the same size |
-| `figures/er_degree_distribution.png` | Degree distribution overlaid on Erdős–Rényi graphs |
-| `figures/network_overview.png` | Full network; node color = genre, edge color = similarity |
-| `figures/layout_comparison.png` | Same giant component drawn with spring, Kamada–Kawai, spectral, and circular layouts |
-| `figures/centrality_histograms.png` | Distribution of every centrality |
-| `figures/centrality_vs_popularity.png` | Every centrality against `track_popularity` |
-| `figures/centrality_correlation_pearson.png` | Pearson correlation of all centralities and popularity |
-| `figures/centrality_correlation_spearman.png` | Spearman correlation of the same metrics |
-| `figures/k_comparison_stats.png` | Basic stats for k = 5, 8, 10, 12, 15 |
-| `figures/k_community_networks.png` | k = 5, 10, 15 networks colored by community |
-| `figures/within_community_stats.png` | Internal density of the largest communities in those three graphs |
+| `network_overview.png` | The whole network; node colour = genre, edge colour = similarity |
+| `degree_distribution_fit.png` | Degree CCDF with power-law and exponential fits |
+| `er_comparison_metrics.png` | Clustering and path length vs an Erdős–Rényi graph |
+| `er_degree_distribution.png` | Degree distribution vs Erdős–Rényi graphs |
+| `er_graph_comparison.png` | Our network and an Erdős–Rényi graph side by side, coloured by degree |
+| `centrality_histograms.png` | Distribution of every centrality |
+| `centrality_vs_popularity.png` | Every centrality against popularity |
+| `closeness_centrality_vs_popularity.png` | The centrality most correlated with popularity |
+| `centrality_correlation_pearson.png`, `centrality_correlation_spearman.png` | Correlation heatmaps |
+| `centrality_by_genre_box.png`, `centrality_by_genre_violin.png` | Centrality distributions per genre |
+| `centrality_layout_<measure>.png` | The giant component coloured and sized by each centrality |
+| `community_vs_genre.png` | Detected communities next to the true genres |
+| `community_genre_contingency.png` | Community × genre heatmap |
+| `robustness.png` | Giant-component size under random failure and targeted attack |
+| `k_comparison_stats.png` | Basic statistics as a function of k |
+| `k_community_networks.png` | Networks for k = 5, 10, 15 coloured by community |
+| `within_community_stats.png` | Internal density of the largest communities |
 
-Genre breakdowns are tables, not plots: `data/centrality_by_genre.csv` and `data/centrality_popularity_corr_by_genre.csv`.
+## Main findings
 
-## Summary of findings
-
-We built a network of 2,500 songs where each song is connected to others that sound
-similar, based on its audio features (danceability, energy, tempo, etc.) rather than
-its playlist or genre label. The resulting network is shown in **Figure 1**
-(`figures/network_overview.png`), songs cluster into neighborhoods of similar sound,
-with EDM standing out as a visually distinct island, while pop, rock, latin, and r&b
-overlap heavily in the middle.
-
-Structurally, the network shows a classic **small-world pattern**: songs clump into
-tight local groups (clustering coefficient ~130x higher than a random network of the
-same size, see **Figure 2**, `figures/degree_distribution.png`, for the degree
-distribution behind this), yet any two songs are still typically only about 8 "similarity
-hops" apart. When we let an algorithm detect communities purely from the network's
-structure, without telling it any genre labels, it did find real clusters, but they only
-loosely matched the official genre categories (**Figure 3**,
-`figures/community_vs_genre.png`), again, with EDM as the one genre that is sonically
-distinctive, while the rest blend together. This suggests genre is more of a cultural/
-marketing label than something fully determined by these 9 audio measurements.
-
-We also checked whether being a structurally "typical" song (one with lots of similar
-neighbors) makes a song more popular. It doesn't, there is essentially no correlation
-between any centrality measure and `track_popularity` (**Figure 4**,
-`figures/closeness_centrality_vs_popularity.png`), meaning popularity is driven by
-factors outside of how the song sounds relative to its neighbors (e.g. artist fame,
-marketing, playlist placement).
-
-Finally, we tested how tough the network is to damage (**Figure 5**,
-`figures/robustness.png`). Removing songs at random barely affects it, the network
-stays mostly connected even after removing most songs randomly. But specifically
-removing the most "typical/well-connected" songs first causes the network to collapse
-rapidly after only about 30-40% of nodes are removed. This "robust to random failure,
-fragile to targeted attack" pattern is the same signature seen in real-world networks
-like the internet and power grids, a small set of hub-like songs is structurally
-load-bearing for keeping the whole network connected.
+- **Structure.** The network has 2,500 nodes and 7,229 edges; 97.4% of songs
+  are in one giant component. Degree is capped at k = 10 by construction, so
+  the network is not scale-free.
+- **RQ1.** Songs that sound alike form strong communities (modularity 0.80),
+  but these only weakly match genres (AMI 0.10, ARI 0.06, genre assortativity
+  0.22). EDM and rap are recovered best; latin and pop worst.
+- **RQ2.** None of the six centrality measures correlates with popularity
+  above 0.10, overall or within any genre.
+- **RQ3.** The network is a small world: about 130 times more clustered than an
+  Erdős–Rényi graph of the same size, with paths only 1.7 times longer
+  (σ ≈ 76), and it is assortative by degree (r = 0.40). Its giant component
+  survives random removal until about 82% of songs are gone, but targeted
+  removal of the highest-degree songs destroys it after 44%.
+- These conclusions hold for every k between 5 and 15.

@@ -62,18 +62,13 @@ def load_graph(path: str = "data/song_network.gexf") -> nx.Graph:
 
 def compute_centralities(G: nx.Graph) -> pd.DataFrame:
     degree_c = nx.degree_centrality(G)
-    print("degree cent calcualted")
     strength = dict(G.degree(weight="weight"))  # weighted degree ("strength")
-    print("strength calcualted")
+    print("Computing betweenness (the slow one)...")
     betweenness_c = nx.betweenness_centrality(G, weight="distance", normalized=True)
-    print("betweennes cent calcualted")
     closeness_c = nx.closeness_centrality(G, distance="distance")
-    print("closeness cent calcualted")
     eigenvector_c = nx.eigenvector_centrality(G, weight="weight", max_iter=1000)
-    print("eigenvector calcualted")
     pagerank_c = nx.pagerank(G, weight="weight")
-    print("pagerank calcualted")
-    
+
     rows = []
     for n in G.nodes():
         data = G.nodes[n]
@@ -313,7 +308,6 @@ def plot_centrality_layout(
     if genre_mode not in ("outline", "shape"):
         raise ValueError("genre_mode must be 'outline' or 'shape'")
     if pos is None:
-        # pos = _kamada_kawai_pos(giant)
         pos = nx.kamada_kawai_layout(giant)
     if path is None:
         path = f"figures/centrality_layout_{metric}.png"
@@ -401,7 +395,6 @@ def plot_genre_centrality_layout(
     the biggest bubbles are the hubs and their colour names the genre.
     """
     if pos is None:
-        # pos = _kamada_kawai_pos(giant)
         pos = nx.kamada_kawai_layout(giant)
 
     if path is None:
@@ -524,7 +517,7 @@ if __name__ == "__main__":
     G = load_graph()
     df = compute_centralities(G)
     df.to_csv("data/centrality_scores.csv", index=False)
-    """
+
     for metric in METRICS:
         print_top_n(df, metric, n=10)
 
@@ -535,36 +528,17 @@ if __name__ == "__main__":
     best_metric = corr_df.iloc[corr_df["pearson_r"].abs().idxmax()]["metric"]
     plot_centrality_vs_popularity(df, best_metric, f"figures/{best_metric}_vs_popularity.png")
     plot_all_centrality_figures(df, METRICS)
-    """
-    print("\n=== Kamada-Kawai centrality layouts ===")
-    giant = _giant_component(G)
-    # One layout, reused for every metric so the panels are comparable.
-    # kk_pos = _kamada_kawai_pos(giant)
-    kk_pos = nx.kamada_kawai_layout(giant)
-
-
-    # Colour = centrality, outline = genre (recommended default).
-    for metric in METRICS:
-        print("plotting centalities")
-        plot_centrality_layout(df, giant, metric, pos=kk_pos, genre_mode="shape")
-        # plot_centrality_layout(df, giant, metric, pos=kk_pos, genre_mode="outline")
+    correlation_tables(df, METRICS)
 
     # Which genre scores higher on each centrality? Box + violin grids.
     plot_centrality_by_genre_box(df, METRICS)
     plot_centrality_by_genre_violin(df, METRICS)
 
-    """
-    # Same idea with marker shape for genre, shown for one metric as an example.
-    plot_centrality_layout(
-        df, giant, "betweenness_centrality", pos=kk_pos, genre_mode="shape",
-        path="figures/centrality_layout_shape_betweenness.png",
-    )
+    print("\n=== Kamada-Kawai centrality layouts ===")
+    giant = _giant_component(G)
+    # One layout, reused for every metric so the panels are comparable.
+    kk_pos = nx.kamada_kawai_layout(giant)
 
-    # Alternative: colour = genre, size = centrality (best for "which genre
-    # are the central nodes?").
-    plot_genre_centrality_layout(
-        df, giant, "betweenness_centrality", pos=kk_pos,
-        path="figures/centrality_layout_genre_betweenness.png",
-    )
-    """
-    # correlation_tables(df, METRICS)
+    # Colour and size = centrality, marker shape = genre.
+    for metric in METRICS:
+        plot_centrality_layout(df, giant, metric, pos=kk_pos, genre_mode="shape")

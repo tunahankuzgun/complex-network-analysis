@@ -43,33 +43,6 @@ def basic_stats(G: nx.Graph) -> dict:
     }
     return stats, giant
 
-"""
-def degree_distribution_plot(G: nx.Graph, path: str = f"{FIGURES_DIR}/degree_distribution.png"):
-    degrees = [d for _, d in G.degree()]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
-
-    axes[0].hist(degrees, bins=range(0, max(degrees) + 2), color="steelblue", edgecolor="black")
-    axes[0].set_xlabel("Degree")
-    axes[0].set_ylabel("Number of songs")
-    axes[0].set_title("Degree distribution")
-
-    degree_counts = {}
-    for d in degrees:
-        degree_counts[d] = degree_counts.get(d, 0) + 1
-    xs = sorted(d for d in degree_counts if d > 0)
-    ys = [degree_counts[d] for d in xs]
-    axes[1].scatter(xs, ys, color="firebrick")
-    axes[1].set_xscale("log")
-    axes[1].set_yscale("log")
-    axes[1].set_xlabel("Degree (log)")
-    axes[1].set_ylabel("Count (log)")
-    axes[1].set_title("Degree distribution (log-log)")
-
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    print(f"Saved {path}")
-
-"""
 
 def degree_distribution_fit(
     G: nx.Graph,
@@ -98,7 +71,8 @@ def degree_distribution_fit(
         "alpha": float(fit.alpha),
         "xmin": float(fit.xmin),
         "n_tail": int((degrees >= fit.xmin).sum()),
-        "ks_distance": float(fit.sigma),
+        "alpha_std_error": float(fit.sigma),  # standard error of alpha
+        "ks_distance": float(fit.power_law.D),  # KS distance of the power-law fit
         "exponential_lambda": float(fit.exponential.parameter1),
         "loglik_ratio_R": float(R),
         "loglik_ratio_p": float(p),
@@ -163,6 +137,7 @@ def print_degree_fit_report(
     print(f"Power-law alpha            : {alpha:.4f}")
     print(f"Power-law xmin             : {xmin:g}")
     print(f"Nodes in tail (k >= xmin)  : {n_tail}")
+    print(f"Std. error of alpha        : {fit_stats['alpha_std_error']:.4f}")
     print(f"KS distance                : {fit_stats['ks_distance']:.4f}")
     print(f"Exponential lambda         : {fit_stats['exponential_lambda']:.4f}")
     print(f"Log-likelihood ratio R     : {R:+.4f}")
@@ -258,72 +233,6 @@ def print_degree_fit_report(
         "next to alpha, R and p rather than declaring a winner."
     )
 
-
-"""
-# 1. Prepare the degrees
-degrees = [d for n, d in G.degree() if d > 0]
-
-fit = pl.Fit(degrees, discrete=True)
-
-# Compare Power Law vs. Log-Normal
-R, p_value = fit.distribution_compare('power_law', 'lognormal')
-print(f"R value: {round(R, 3)}, p value: {round(p_value, 3)}")
-
-if R > 0 and p_value < 0.05:
-    print("Power Law is a better fit.")
-else:
-    print("Log-Normal or Truncated Power Law is likely a better fit.")
-
-# 2. Setup the Histogram data
-# density=True is mandatory to compare with PDF lines
-plt.figure(figsize=(10, 6))
-count, bins, ignored = plt.hist(degrees, bins=50, density=True, 
-                               alpha=0.4, color='gray', label='Empirical Degree')
-
-# 3. Define the X-range for the lines
-x = np.linspace(min(degrees), max(degrees), 200)
-
-# 4. Plot Normal Distribution Line
-mu, std = np.mean(degrees), np.std(degrees)
-p_normal = norm.pdf(x, mu, std)
-plt.plot(x, p_normal, 'r-', lw=2, label=f'Normal Dist (μ={mu:.1f})')
-
-# 5. Plot Truncated Power Law Line
-# We use xmin=min(degrees) so the line starts where your data starts
-fit = pl.Fit(degrees, discrete=True, xmin=min(degrees))
-
-# To match your histogram's density scale, we calculate the PDF manually 
-# using the fitted parameters: alpha (scaling) and lambda (cutoff)
-alpha = fit.truncated_power_law.alpha
-lmbda = fit.truncated_power_law.parameter2
-
-# Formula: P(k) ~ k^-alpha * exp(-lambda * k)
-p_truncated = [k**(-alpha) * np.exp(-lmbda * k) for k in x]
-
-# Normalize the truncated line to match the density scale of the plot
-p_truncated = np.array(p_truncated) * (max(p_normal) / max(p_truncated)) 
-plt.plot(x, p_truncated, 'b--', lw=2, label=f'Truncated PL (α={alpha:.1f})')
-
-# 6. Formatting
-plt.title("Degree Distribution Comparison: Infectious Dataset")
-plt.xlabel("Degree")
-plt.ylabel("Probability Density")
-plt.legend()
-plt.grid(axis='y', alpha=0.3)
-
-# If you want to see the "right-skew" better, you can uncomment these:
-# plt.xscale('log')
-# plt.yscale('log')
-print(f"--- Fitted Parameters ---")
-print(f"Truncated PL Alpha (scaling): {fit.truncated_power_law.alpha:.4f}")
-print(f"Truncated PL Lambda (cutoff): {fit.truncated_power_law.parameter2:.4f}")
-print(f"Normal Mean (mu): {mu:.4f}")
-print(f"Normal Std Dev: {std:.4f}")
-
-
-plt.show()
-
-"""
 
 def giant_component_path_stats(giant: nx.Graph) -> dict:
     avg_path_length = nx.average_shortest_path_length(giant, weight=None)
