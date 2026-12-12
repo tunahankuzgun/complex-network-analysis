@@ -61,6 +61,18 @@ Kamada-Kawai centrality-layout visualisations:
 - Added comments noting `node_size` is an area in points^2 and that the call
   sites override the function defaults.
 
+### Added — `src/phase4_descriptive_stats.py` (ER graph comparison)
+
+- `plot_er_graph_comparison()`: side-by-side node-link drawings of our network
+  and an Erdős–Rényi `G(n, m)` graph with the same `n` and `m`; node colour =
+  degree centrality on a shared `turbo` colour scale (single colorbar for both
+  panels). Colour and node size both scale with degree centrality using the
+  2nd–98th percentile (shared across panels), matching the phase-5 convention
+  so the full turbo range is used. Wired into `__main__`; output
+  `figures/er_graph_comparison.png`.
+- `_robust_size_scaler()`: percentile-clipped, gamma-compressed mapping from
+  centrality values to marker areas (gamma < 1 keeps low values visible).
+
 ### Added — `src/phase7_assortativity_robustness.py`
 
 - `PercolationResult` namedtuple (`removed_fracs`, `giant_fracs`,

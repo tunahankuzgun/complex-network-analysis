@@ -445,26 +445,117 @@ def plot_er_degree_overlay(
     print(f"Saved {path}")
 
 
+def _robust_size_scaler(
+    values, smin: float = 6.0, smax: float = 90.0, gamma: float = 0.5, pct=(2, 98)
+):
+    """
+    Map degree centralities to marker areas, matching phase 5: clip to the
+    2nd-98th percentile so a few hubs don't flatten everyone else, and use
+    gamma < 1 so small values stay visible.
+    """
+    v = np.asarray(values, dtype=float)
+    lo, hi = np.nanpercentile(v, pct)
+
+    def scale(x):
+        x = np.asarray(x, dtype=float)
+        if not np.isfinite(hi) or hi <= lo:
+            return np.full_like(x, (smin + smax) / 2.0)
+        t = np.clip((x - lo) / (hi - lo), 0.0, 1.0)
+        return smin + (smax - smin) * t**gamma
+
+    return scale
+
+
+def plot_er_graph_comparison(
+    G: nx.Graph,
+    path: str = f"{FIGURES_DIR}/er_graph_comparison.png",
+    seed: int = 6,
+):
+    """
+    Side-by-side node-link drawings of our network and an Erdős–Rényi G(n, m)
+    graph with the same number of nodes and edges.
+
+    Node colour = degree centrality on the ``turbo`` colour map, and node size
+    = degree centrality too. Like phase 5, colour and size are scaled to the
+    2nd-98th percentile (shared by both panels) so the full turbo range is used
+    and a few hubs do not crush everything else to one colour.
+    """
+    n = G.number_of_nodes()
+    m = G.number_of_edges()
+    R = nx.gnm_random_graph(n, m, seed=seed)
+
+    cent_real = nx.degree_centrality(G)
+    cent_rand = nx.degree_centrality(R)
+
+    # Shared, percentile-clipped scales so the two panels are comparable.
+    combined = np.concatenate([list(cent_real.values()), list(cent_rand.values())])
+    vmin, vmax = np.percentile(combined, [2, 98])
+    if vmax <= vmin:
+        vmin, vmax = float(combined.min()), float(combined.max())
+    cmap = plt.cm.turbo
+    norm = plt.Normalize(vmin=vmin, vmax=vmax)
+    size_scale = _robust_size_scaler(combined, smin=1.5, smax=20.0, gamma=0.5)
+
+    # Same layout parameters for a fair visual comparison.
+    pos_real = nx.kamada_kawai_layout(G)
+    pos_rand = nx.kamada_kawai_layout(R)
+
+    fig, axes = plt.subplots(1, 2, figsize=(20, 10))
+    panels = [
+        (axes[0], G, cent_real, pos_real, f"Our song network\n(n={n}, m={m})"),
+        (axes[1], R, cent_rand, pos_rand, f"Erdős–Rényi G(n, m)\n(n={n}, m={m})"),
+    ]
+    for ax, graph, cent, pos, title in panels:
+        nx.draw_networkx_edges(
+            graph, pos, ax=ax, edge_color="grey", width=0.3, alpha=0.45
+        )
+        nodes = list(graph.nodes())
+        values = [cent[node] for node in nodes]
+        nx.draw_networkx_nodes(
+            graph, pos, ax=ax, nodelist=nodes,
+            node_color=values,
+            cmap=cmap, vmin=vmin, vmax=vmax,
+            node_size=size_scale(values),
+            linewidths=0, alpha=0.9,
+        )
+        ax.set_title(title, fontsize=16)
+        ax.axis("off")
+
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    sm.set_array([])
+    cbar = fig.colorbar(sm, ax=axes, fraction=0.02, pad=0.01)
+    cbar.set_label("degree centrality (2nd-98th pct.)", fontsize=13)
+    cbar.ax.tick_params(labelsize=11)
+
+    fig.suptitle(
+        "Our network vs Erdős–Rényi: node colour & size = degree centrality (turbo)",
+        fontsize=18,
+    )
+    fig.savefig(path, dpi=150)
+    print(f"Saved {path}")
+
+
 if __name__ == "__main__":
     G = load_graph()
-    stats, giant = basic_stats(G)
-    print("=== Basic stats (full graph) ===")
-    for k, v in stats.items():
-        print(f"{k}: {v}")
+    # stats, giant = basic_stats(G)
+    # print("=== Basic stats (full graph) ===")
+    # for k, v in stats.items():
+    #     print(f"{k}: {v}")
 
-    fit_stats = degree_distribution_fit(G)
-    print_degree_fit_report(fit_stats, G)
-    pd.DataFrame([fit_stats]).to_csv("data/degree_fit_results.csv", index=False)
+    # fit_stats = degree_distribution_fit(G)
+    # print_degree_fit_report(fit_stats, G)
+    # pd.DataFrame([fit_stats]).to_csv("data/degree_fit_results.csv", index=False)
 
-    print("\n=== Path-based stats (giant component only) ===")
-    path_stats = giant_component_path_stats(giant)
-    for k, v in path_stats.items():
-        print(f"{k}: {v}")
+    # print("\n=== Path-based stats (giant component only) ===")
+    # path_stats = giant_component_path_stats(giant)
+    # for k, v in path_stats.items():
+    #     print(f"{k}: {v}")
 
-    print("\n=== Small-world comparison (giant component vs random graphs) ===")
-    sw_stats = small_world_comparison(giant)
-    for k, v in sw_stats.items():
-        print(f"{k}: {v:.4f}")
+    # print("\n=== Small-world comparison (giant component vs random graphs) ===")
+    # sw_stats = small_world_comparison(giant)
+    # for k, v in sw_stats.items():
+    #     print(f"{k}: {v:.4f}")
 
-    plot_er_metric_comparison(sw_stats)
-    plot_er_degree_overlay(G)
+    # plot_er_metric_comparison(sw_stats)
+    # plot_er_degree_overlay(G)
+    plot_er_graph_comparison(G)
