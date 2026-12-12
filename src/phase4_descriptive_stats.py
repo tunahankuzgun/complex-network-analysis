@@ -537,25 +537,25 @@ def plot_er_graph_comparison(
 
 if __name__ == "__main__":
     G = load_graph()
-    # stats, giant = basic_stats(G)
-    # print("=== Basic stats (full graph) ===")
-    # for k, v in stats.items():
-    #     print(f"{k}: {v}")
+    stats, giant = basic_stats(G)
+    print("=== Basic stats (full graph) ===")
+    for k, v in stats.items():
+        print(f"{k}: {v}")
 
-    # fit_stats = degree_distribution_fit(G)
-    # print_degree_fit_report(fit_stats, G)
-    # pd.DataFrame([fit_stats]).to_csv("data/degree_fit_results.csv", index=False)
+    fit_stats = degree_distribution_fit(G)
+    print_degree_fit_report(fit_stats, G)
+    pd.DataFrame([fit_stats]).to_csv("data/degree_fit_results.csv", index=False)
 
-    # print("\n=== Path-based stats (giant component only) ===")
-    # path_stats = giant_component_path_stats(giant)
-    # for k, v in path_stats.items():
-    #     print(f"{k}: {v}")
+    print("\n=== Path-based stats (giant component only) ===")
+    path_stats = giant_component_path_stats(giant)
+    for k, v in path_stats.items():
+        print(f"{k}: {v}")
 
-    # print("\n=== Small-world comparison (giant component vs random graphs) ===")
-    # sw_stats = small_world_comparison(giant)
-    # for k, v in sw_stats.items():
-    #     print(f"{k}: {v:.4f}")
+    print("\n=== Small-world comparison (giant component vs random graphs) ===")
+    sw_stats = small_world_comparison(giant)
+    for k, v in sw_stats.items():
+        print(f"{k}: {v:.4f}")
 
-    # plot_er_metric_comparison(sw_stats)
-    # plot_er_degree_overlay(G)
+    plot_er_metric_comparison(sw_stats)
+    plot_er_degree_overlay(G)
     plot_er_graph_comparison(G)
